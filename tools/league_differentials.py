@@ -36,7 +36,7 @@ MASTER = os.path.join(config.OUTPUTS_DIR, "players_master.csv")
 # (kept local because optimisation.py runs the optimiser at import — not import-safe). Fixture weight =
 # ownership x reliability, the optimiser's own combine. Keep in sync if the optimiser's change.
 OWNERSHIP_WEIGHTS = (1.0, 0.920, 0.846, 0.779, 0.716, 0.659, 0.606, 0.558)
-RELIABILITY_WEIGHTS = (1.0, 0.850, 0.710, 0.630, 0.550, 0.470, 0.400, 0.330)   # points-measured 2026-09-02
+RELIABILITY_WEIGHTS = (1.0, 0.826, 0.735, 0.675, 0.637, 0.605, 0.595, 0.563)   # points-measured 2026-27 GW1-13 (2026-12-10)
 # Bench weights are a display choice (Free-Hit-thin, so the weighted total barely credits subs).
 XP_BENCH_SLOT_WEIGHTS = (0.25, 0.05, 0.01)   # 3 outfield bench slots by XP order
 XP_GK_BENCH_WEIGHT = 0.001                    # bench GK, every fixture

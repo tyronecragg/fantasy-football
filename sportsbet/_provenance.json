@@ -1,72 +1,72 @@
 {
-  "gw": 11,
-  "updated": "2026-11-18T12:00:25",
+  "gw": 16,
+  "updated": "2026-12-13T13:54:30",
   "markets": {
     "sportsbet_win_draw_win_odds.csv": {
       "state": "real",
       "source": "betway",
       "detail": "20 priced",
-      "ts": "2026-11-17T16:50:13"
+      "ts": "2026-12-13T13:54:29"
     },
     "sportsbet_goalscorer_odds.csv": {
-      "state": "real",
-      "source": "betway",
-      "detail": "404 priced",
-      "ts": "2026-11-17T16:50:13"
+      "state": "synthetic",
+      "source": "build_synthetic_gw",
+      "detail": "seeded GW16",
+      "ts": "2026-12-12T23:07:24"
     },
     "sportsbet_two_goals_odds.csv": {
-      "state": "derived",
-      "source": "betway",
-      "detail": "Poisson curve off goalscorer (404 players); flips to real when Betway prices 2+",
-      "ts": "2026-11-17T16:50:13"
+      "state": "synthetic",
+      "source": "build_synthetic_gw",
+      "detail": "seeded GW16",
+      "ts": "2026-12-12T23:07:24"
     },
     "sportsbet_assist_odds.csv": {
-      "state": "real",
-      "source": "betway",
-      "detail": "278 priced, 114 synthetic kept",
-      "ts": "2026-11-17T16:50:13"
+      "state": "synthetic",
+      "source": "build_synthetic_gw",
+      "detail": "seeded GW16",
+      "ts": "2026-12-12T23:07:24"
     },
     "sportsbet_booking_odds.csv": {
-      "state": "real",
-      "source": "ladbrokes",
-      "detail": "672 players over 10 priced matches (game-max fill)",
-      "ts": "2026-11-18T12:00:25"
+      "state": "synthetic",
+      "source": "build_synthetic_gw",
+      "detail": "seeded GW16",
+      "ts": "2026-12-12T23:07:24"
     },
     "sportsbet_goalkeeper_saves_odds.csv": {
-      "state": "derived",
-      "source": "betway",
-      "detail": "29 keepers, Poisson off shots-on-target + clean-sheet anchor",
-      "ts": "2026-11-17T16:50:13"
+      "state": "synthetic",
+      "source": "build_synthetic_gw",
+      "detail": "seeded GW16",
+      "ts": "2026-12-12T23:07:24"
     },
     "sportsbet_clean_sheet_odds.csv": {
       "state": "real",
       "source": "betway",
       "detail": "20 priced",
-      "ts": "2026-11-17T16:50:13"
+      "ts": "2026-12-13T13:54:29"
     },
     "sportsbet_team_goals_odds.csv": {
       "state": "real",
       "source": "betway",
       "detail": "20 priced",
-      "ts": "2026-11-17T16:50:13"
+      "ts": "2026-12-13T13:54:29"
     },
     "sportsbet_two_assists_odds.csv": {
       "state": "derived",
       "source": "pipeline",
       "detail": "assist2 = ASSIST2_RATIO x assist at runtime (file cleared by the roll)",
-      "ts": "2026-11-08T22:07:17"
+      "ts": "2026-12-12T23:07:24"
     },
     "sportsbet_clean_sheet_odds_f2.csv": {
       "state": "real",
       "source": "betway",
       "detail": "20 priced (F2 / next gameweek)",
-      "ts": "2026-11-17T16:50:13"
+      "ts": "2026-12-13T13:54:29"
     },
     "sportsbet_team_goals_odds_f2.csv": {
       "state": "real",
       "source": "betway",
       "detail": "20 priced (F2 / next gameweek)",
-      "ts": "2026-11-17T16:50:13"
+      "ts": "2026-12-13T13:54:29"
     }
   }
 }

@@ -220,6 +220,11 @@ def main():
     tg1.to_csv(os.path.join(sb, "sportsbet_team_goals_odds.csv"), index=False)
     cs1.iloc[0:0].to_csv(os.path.join(sb, "sportsbet_clean_sheet_odds_f2.csv"), index=False)
     tg1.iloc[0:0].to_csv(os.path.join(sb, "sportsbet_team_goals_odds_f2.csv"), index=False)
+    # F3 files too: last week's F3 is this week's F2 - stale in the F3 slot. betway.py refills them.
+    cs1.iloc[0:0].to_csv(os.path.join(sb, "sportsbet_clean_sheet_odds_f3.csv"), index=False)
+    tg1.iloc[0:0].to_csv(os.path.join(sb, "sportsbet_team_goals_odds_f3.csv"), index=False)
+    pd.DataFrame(columns=["home_team", "away_team", "home_win_odds", "away_win_odds", "draw_odds"]).to_csv(
+        os.path.join(sb, "sportsbet_win_draw_win_odds_f3.csv"), index=False)
     # Two-assists is F1-only and Betway prices it rarely, so a copy from an earlier gameweek would
     # sit here and be read as THIS week's F1 Assist 2+ (players.py takes a real row before the
     # ratio - GW1 prices were still feeding GW3 on 2026-09-01). Clear it; the runtime

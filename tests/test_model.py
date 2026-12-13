@@ -151,3 +151,11 @@ def test_bonus_keeper_reserve_comes_off_the_pot_and_outfield_weights_reshape_the
     assert out[0] == 0.0                                            # keeper takes no share
     assert abs(out.sum() - (pot - config.BONUS_GK_PER_START)) < 1e-9   # outfielders share the remainder
     assert out[2] > out[1]                                          # forward weighted above midfielder
+
+
+def test_brace_curve_below_poisson_and_capped():
+    p1 = pd.Series([0.05, 0.25, 0.6, np.nan])
+    b = model.brace_score2(p1)
+    assert b.iloc[3] != b.iloc[3]                      # NaN stays NaN
+    assert (b.iloc[:3] <= p1.iloc[:3]).all() and (b.iloc[:3] > 0).all()
+    assert (b.iloc[:3] < model.poisson_score2(p1).iloc[:3]).all()

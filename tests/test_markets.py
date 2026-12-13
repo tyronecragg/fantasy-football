@@ -14,15 +14,16 @@ def test_recalibrate_round_trips_between_curves():
     assert np.allclose(same, want, atol=2e-4)
 
 
-def test_assist_curve_is_gentler_than_goals_and_ranks_preserved():
+def test_assist_curve_shape_and_ranks_preserved():
     from fpl_pipeline import config, markets
-    p = pd.Series([0.03, 0.06, 0.10, 0.20, 0.40])
+    p = pd.Series([0.03, 0.06, 0.085, 0.12, 0.20, 0.40])
     goals = markets.longshot_calibrate(p)
     assists = markets.longshot_calibrate(p, knots=config.LONGSHOT_CALIBRATION_ASSIST)
-    assert (assists >= goals).all() and (assists <= p + 1e-12).all()  # between the goals shrink and raw
+    assert (assists[:4] >= goals[:4]).all() and (assists <= p + 1e-12).all()  # gentler than goals below 15%, never above raw
     assert (np.diff(assists) > 0).all()                                 # monotone
     assert abs(assists[0] / p[0] - 0.80) < 1e-9                         # light trim at the very bottom...
-    assert abs(assists[2] - p[2]) < 1e-12 and abs(assists[4] - p[4]) < 1e-12   # ...and raw from 8% up
+    assert abs(assists[2] - p[2]) < 1e-12                               # ...raw at 8-9%...
+    assert abs(assists[4] / p[4] - 0.85) < 1e-9 and abs(assists[5] / p[5] - 0.85) < 1e-9   # ...x0.85 from 15% up (2026-11-18)
 
 from fpl_pipeline import markets
 

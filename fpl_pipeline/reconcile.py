@@ -189,8 +189,9 @@ if __name__ == "__main__":
     inputs["starting_lineups"]["Player"] = names.apply_player_names(
         inputs["starting_lineups"]["Player"])
     sportsbet = ingest.load_sportsbet()
-    rec = report(ingest.load_fpl_players(), inputs["starting_lineups"],
-                 markets.build_all(sportsbet, inputs, dedup_f2=True))
+    roster = ingest.load_fpl_players()
+    rec = report(roster, inputs["starting_lineups"],
+                 markets.build_all(sportsbet, inputs, dedup_f2=True, roster_names=roster["name"]))
     print_summary(rec)
     if not rec.empty:
         rec.to_csv("outputs/name_reconciliation.csv", index=False)

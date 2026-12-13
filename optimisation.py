@@ -135,8 +135,46 @@ def load_current_team(excel_file, sheet_name='GW Teams'):
 
     current_gw_column = df_teams.columns[last_col_idx]
     current_team_names = df_teams.iloc[:, last_col_idx].dropna().tolist()
+    if len(current_team_names) != 15:
+        raise SystemExit(f"gw_teams column {current_gw_column} has {len(current_team_names)} players, not 15 - "
+                         f"finish filling it (the rightmost non-empty column is read as the current squad)")
 
     return current_team_names, current_gw_column
+
+
+def _fold(name):
+    """Accent- and case-insensitive key for matching names ('Muharemović' == 'muharemovic')."""
+    import unicodedata
+    s = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode()
+    return " ".join(s.lower().split())
+
+
+def resolve_squad_names(master_names, names):
+    """Map each squad name to its EXACT master spelling, so every downstream lookup (which is exact:
+    sell prices, the timing plan, collapse_fungible_bench) finds him. Order: exact -> accent/case-folded
+    exact -> UNIQUE substring (plain text, folded). Unmatched or ambiguous names stop the run with the
+    candidates listed, instead of the optimiser silently working with 14 players ("No solutions found!")."""
+    master = pd.Series(list(master_names), dtype=str).str.strip()
+    folded = master.map(_fold)
+    out, problems = [], []
+    for nm in names:
+        n = str(nm).strip()
+        if (master == n).any():
+            out.append(n)
+            continue
+        hit = master[folded == _fold(n)].unique()
+        if len(hit) == 0:
+            hit = master[folded.str.contains(_fold(n), regex=False)].unique()
+        if len(hit) == 1:
+            print(f"  note: squad name '{n}' matched to master '{hit[0]}' (update gw_teams.csv / purchase_prices.csv)")
+            out.append(hit[0])
+        elif len(hit) == 0:
+            problems.append(f"'{n}' - not in the players master (left the league? renamed?)")
+        else:
+            problems.append(f"'{n}' - ambiguous: {', '.join(sorted(hit)[:6])}")
+    if problems:
+        raise SystemExit("squad names that don't resolve to exactly one player:\n  " + "\n  ".join(problems))
+    return out
 
 
 def _f1_gameweek_from_fixtures():
@@ -313,7 +351,7 @@ def display_current_team_analysis(current_team_df, analysis, num_fixtures, weigh
 
 # Outfield bench priced by sub order: slot 1 is the autosub workhorse (~25-30% of
 # weeks), slot 2 covers double absences (~5%), slot 3 almost never comes on.
-BENCH_SLOT_WEIGHTS = (0.30, 0.10, 0.05)
+BENCH_SLOT_WEIGHTS = (0.25, 0.05, 0.01)   # = the live call and tools/chip_history.py (re-tested 2026-12-13, tools/rotation_replay.py)
 
 # --- Fixture weights are TWO separate discounts, kept apart because they have
 # different causes, different evidence, and change on different schedules. ---
@@ -339,8 +377,15 @@ OWNERSHIP_WEIGHTS = (1.0, 0.920, 0.846, 0.779, 0.716, 0.659, 0.606, 0.558)
 #    rating/GBM/stack changes should lift F3-F6 a little) and in the mid-season regime only.
 #    Re-measure once the 2026-27 archive holds ~10 weeks. Old vector, for reference:
 #    (1.0, 0.850, 0.616, 0.578, 0.503, 0.498, 0.481, 0.472).
-F2_VS_F1 = 0.85                    # measured 0.853 (see above)
-RELIABILITY_WEIGHTS = (1.0, 0.850, 0.710, 0.630, 0.550, 0.470, 0.400, 0.330)
+#    RE-MEASURED 2026-12-10 on 2026-27 GW1-13 (current models; 49,533 forecast/outcome rows, F1 8,544
+#    ... F8 3,849): skill F1 0.356, F2 0.294, F3 0.262, F4 0.240, F5 0.227, F6 0.216, F7 0.212, F8 0.200
+#    -> relative 1.00, 0.83, 0.74, 0.68, 0.64, 0.61, 0.60, 0.56. Flatter than 2025-26 from F4 on (the
+#    newer rating/GBM models hold up further out), and F7/F8 are now measured, not extrapolated. The
+#    8-week forecast-ranking test can't separate the rows (Spearman 0.756 for all; top-30 share
+#    0.637-0.641), so this follows the direct skill measurement. Previous (2025-26) row, for reference:
+#    (1.0, 0.850, 0.710, 0.630, 0.550, 0.470, 0.400, 0.330).
+F2_VS_F1 = 0.83                    # measured 0.826 (2026-27, see above)
+RELIABILITY_WEIGHTS = (1.0, 0.826, 0.735, 0.675, 0.637, 0.605, 0.595, 0.563)
 
 
 def combine_fixture_weights(ownership=None, reliability=None, num_fixtures=8):
@@ -389,12 +434,13 @@ def _tc_best_squad(d, budget, obj, current_idx, max_transfers):
     prob.solve(pulp.PULP_CBC_CMD(msg=0))
     if pulp.LpStatus[prob.status] != "Optimal":
         return None, None
-    return ({i for i in idx if st[i].value() == 1}, {i for i in idx if sq[i].value() == 1})
+    return ({i for i in idx if (st[i].value() or 0) > 0.5}, {i for i in idx if (sq[i].value() or 0) > 0.5})
 
 
 def _tc_best_squad_rich(d, budget, fcols, w, g, current_idx, max_transfers,
                         bench_slot_weights, gk_bench_weights, max_def_per_team=2, pool_per_pos=40,
-                        gate=None, _values=False):
+                        gate=None, _values=False, exclude=None, base_values=None,
+                        force_in=None, force_out=None):
     """Best 15-squad (<= max_transfers from current_idx) maximising the WEIGHTED per-fixture value
     over fixtures g..N-1 WITH per-fixture captaincy (the top starter doubles each fixture) and
     bench-slot weights — the SAME objective gw_xp and the main optimiser use, so timing SELECTION
@@ -406,14 +452,21 @@ def _tc_best_squad_rich(d, budget, fcols, w, g, current_idx, max_transfers,
     `gate` = (min_f1_gain, min_total_gain, min_remaining_gain): the main run's min-gain gate, applied
     to THIS step's move against the squad it starts from — raw XI+captain at fixture g, weighted total
     incl bench over g..N-1, weighted XI+captain over g+1..N-1. A move that fails it (e.g. a signing who
-    would only sit on the bench this week) is not allowed; returns None when no move clears it."""
+    would only sit on the bench this week) is not allowed; returns None when no move clears it.
+
+    `exclude` = squads (15-sets of row indices) that may NOT be returned - used to list the next-best
+    distinct alternatives. `base_values` = a precomputed (total, f1, tail) for the no-move squad, so
+    repeated calls from the same squad/fixture don't re-solve the gate's baseline.
+    `force_in` / `force_out` = row indices that MUST / must NOT be in the returned squad (the main
+    run's force_include_players / force_exclude_players)."""
     N = len(w)
     rem = list(range(g, N))
     objcol = f"_obj{g}"
-    keep = set(current_idx)                                          # current squad always eligible
+    keep = set(current_idx) | set(force_in or [])                    # current squad + forced-in always eligible
     for pos in _TC_SQUAD:
         p = d.index[d["Position"] == pos]
         keep |= set(d.loc[p].nlargest(pool_per_pos, objcol).index)  # + strongest transfer targets
+    keep -= set(force_out or []) - set(current_idx)                   # an excluded non-owner never enters
     idx = sorted(keep)
     cur = set(current_idx)
     prob = pulp.LpProblem("tcr", pulp.LpMaximize)
@@ -447,12 +500,22 @@ def _tc_best_squad_rich(d, budget, fcols, w, g, current_idx, max_transfers,
             prob += pulp.lpSum(sq[i] for i in defo) <= max_def_per_team
     if max_transfers < 15:
         prob += pulp.lpSum(sq[i] for i in idx if i in cur) >= max(0, 15 - max_transfers)
+    for i in (force_out or []):
+        if i in sq:
+            prob += sq[i] == 0
+    for i in (force_in or []):
+        if i in sq:
+            prob += sq[i] == 1
+    for ex in (exclude or []):                                       # no repeat of an already-listed squad
+        ex_in = [i for i in ex if i in sq]
+        if len(ex_in) == 15:
+            prob += pulp.lpSum(sq[i] for i in ex_in) <= 14
 
     f1_expr = pulp.lpSum(d.loc[i, fcols[g]] * (st[g][i] + cap[g][i]) for i in idx)       # raw, fixture g
     tail_expr = pulp.lpSum(w[f] * d.loc[i, fcols[f]] * (st[f][i] + cap[f][i]) for f in rem[1:] for i in idx)
     if gate and any(gate) and max_transfers > 0:
-        base = _tc_best_squad_rich(d, budget, fcols, w, g, current_idx, 0, bench_slot_weights,
-                                   gk_bench_weights, max_def_per_team, pool_per_pos, _values=True)
+        base = base_values or _tc_best_squad_rich(d, budget, fcols, w, g, current_idx, 0, bench_slot_weights,
+                                                  gk_bench_weights, max_def_per_team, pool_per_pos, _values=True)
         if base is not None:
             min_f1, min_total, min_rem = gate
             base_total, base_f1, base_tail = base
@@ -498,7 +561,9 @@ def transfer_timing_check(excel_file, current_team_names, lookahead_gws, additio
                           free_transfers=1, max_per_gw=3, max_ft=5,
                           bench_slot_weights=None, gk_bench_weights=None, max_def_per_team=2,
                           num_fixtures=None, ownership_weights=None, reliability_weights=None,
-                          min_f1_gain=0.0, min_total_gain=0.0, min_remaining_gain=0.0):
+                          min_f1_gain=0.0, min_total_gain=0.0, min_remaining_gain=0.0,
+                          lookahead_solutions=1, force_exclude_players=None, force_include_players=None,
+                          min_rebuy_gap=4):
     """Transfer PLAN valued over the FULL 8-fixture horizon, where `lookahead_gws` only bounds WHEN
     transfers may be made (the timing window), NOT the evaluation window. It decides how many transfers
     to make each GW in F1..F{lookahead_gws} (0..max_per_gw, free-transfer accrual +1/GW capped at
@@ -515,7 +580,22 @@ def transfer_timing_check(excel_file, current_team_names, lookahead_gws, additio
 
     The main run's min-gain gate (min_f1_gain / min_total_gain / min_remaining_gain) applies to every
     step's move, measured against the squad that step starts from — so the plan can't bring a player
-    in this week only for him to sit on the bench (that move waits for the week he'd start)."""
+    in this week only for him to sit on the bench (that move waits for the week he'd start).
+
+    `lookahead_solutions` = N > 1 also lists the TOP-N DISTINCT multi-week plans: this week's move is
+    branched into its N best alternatives per transfer count (each excluding the squads already found),
+    every branch is then planned forward (best move per count each later GW), and the N highest-value
+    distinct plans are printed in one table with their moves per GW, free transfers left and bank.
+
+    `force_exclude_players` / `force_include_players` (the main run's lists) bind every TRANSFER step:
+    an excluded player is never bought (and an owned one is sold whenever a step transfers), an
+    included one is in every squad a transfer step picks. A no-transfer step keeps the squad as it is.
+
+    No short-term churn (`min_rebuy_gap`, default 4 GWs): a player the plan sells can't be bought back,
+    and a player it buys can't be sold again, until that many GWs later. The ban only removes those
+    plans - every other plan (incl. never making the sale) is still scored, so the best of the rest
+    wins. A buy-back after the gap costs his MARKET price, not the sell price the squad had him at.
+    (2026-12-11: it sold Rogers to keep Mbeumo for one fixture, then swapped them back next GW.)"""
     K = int(lookahead_gws)
     if K < 2:
         return                                                          # =1 (or less) -> off
@@ -524,19 +604,37 @@ def transfer_timing_check(excel_file, current_team_names, lookahead_gws, additio
     K = min(K, N)                                                        # transfers allowed only in GWs 0..K-1
     w = combine_fixture_weights(ownership_weights, reliability_weights, num_fixtures=N)
     bsw = _normalise_slot_weights(bench_slot_weights or BENCH_SLOT_WEIGHTS, N)   # (s1,s2,s3) per fixture
-    gkbw = list(gk_bench_weights or [0.10] * N)[:N]
-    gkbw += [gkbw[-1] if gkbw else 0.10] * (N - len(gkbw))              # pad short lists
+    gkbw = list(gk_bench_weights or [0.05] * N)[:N]
+    gkbw += [gkbw[-1] if gkbw else 0.05] * (N - len(gkbw))              # pad short lists
     fcols = [f"F{f} XP" for f in range(1, N + 1)]
     df = pd.read_csv(excel_file)
+    market = pd.to_numeric(df["Cost"], errors="coerce").copy()          # buy-back price for a sold owner (copy: apply_sell_prices edits Cost in place)
     apply_sell_prices(df, current_team_names, _purchase_csv(excel_file), quiet=True)
     d = df[["Player Name", "Position", "Team", "Cost"] + fcols].copy()
+    gap = max(1, int(min_rebuy_gap or 1))
     for c in fcols:
         d[c] = pd.to_numeric(d[c], errors="coerce").fillna(0.0)
     for g in range(K):                                                  # a GW-g move is kept for F{g+1}..F8
         d[f"_obj{g}"] = sum(w[i] * d[fcols[i]] for i in range(g, N))
     gate = (min_f1_gain, min_total_gain, min_remaining_gain)
+
+    def _resolve(names):
+        out = []
+        for nm in names or []:
+            hit = d.index[d["Player Name"].str.strip() == nm.strip()]
+            if len(hit) == 0:
+                hit = d.index[d["Player Name"].str.contains(nm.strip(), case=False, na=False, regex=False)]
+            if len(hit):
+                out.append(hit[0])
+            else:
+                print(f"  (timing plan: force player not found: {nm})")
+        return out
+    f_in, f_out = _resolve(force_include_players), _resolve(force_exclude_players)
     owned = {n.strip() for n in current_team_names}
     cur = frozenset(d.index[d["Player Name"].isin(owned)].tolist())
+    if len(cur) != len(owned):
+        missing = sorted(owned - set(d.loc[list(cur), "Player Name"]))
+        raise SystemExit(f"timing plan: owned players not in the master: {missing}")
     budget = float(d.loc[list(cur), "Cost"].sum()) + additional_budget
 
     def gw_xp(squad, f):                          # per-fixture value: (XI + captain) for display, +bench for objective
@@ -550,25 +648,78 @@ def transfer_timing_check(excel_file, current_team_names, lookahead_gws, additio
                 [d.loc[i, "Player Name"] for i in squad if i not in base])
 
     best_by_t0 = {}                               # this-GW transfer count -> best plan starting with it
+    S = max(1, int(lookahead_solutions or 1))
+    leaves = []                                   # every complete plan (for the top-N table)
+    _solve_cache, _base_cache = {}, {}
+    found_now = [cur]                             # this-GW squads already listed (top-N alternatives)
 
-    def search(squad, g, ft, wacc, plan, raw):
+    def _locks(g, sold, bought):                  # (no-buy, must-keep, re-priced) at step g under the gap
+        no_buy = frozenset(i for i, s in sold if g - s < gap)
+        keep = frozenset(i for i, s in bought if g - s < gap)
+        repriced = frozenset(i for i, s in sold if g - s >= gap and i in cur)
+        return no_buy, keep, repriced
+
+    def _priced(repriced):
+        if not repriced:
+            return d
+        dd = d.copy()
+        dd.loc[list(repriced), "Cost"] = market.loc[list(repriced)].values
+        return dd
+
+    def best_squad(squad, g, t, exclude=(), sold=frozenset(), bought=frozenset()):
+        no_buy, keep, repriced = _locks(g, sold, bought)
+        key = (squad, g, t, exclude, no_buy, keep, repriced)
+        if key not in _solve_cache:
+            dd = _priced(repriced)
+            base = None
+            if any(gate):
+                if (squad, g) not in _base_cache:
+                    _base_cache[(squad, g)] = _tc_best_squad_rich(d, budget, fcols, w, g, list(squad), 0, bsw,
+                                                                  gkbw, max_def_per_team, _values=True)
+                base = _base_cache[(squad, g)]
+            _solve_cache[key] = _tc_best_squad_rich(dd, budget, fcols, w, g, list(squad), t, bsw, gkbw,
+                                                    max_def_per_team, gate=gate, exclude=list(exclude),
+                                                    base_values=base, force_in=list(f_in) + sorted(keep),
+                                                    force_out=list(f_out) + sorted(no_buy))
+        return _solve_cache[key]
+
+    def search(squad, g, ft, wacc, plan, raw, sold=frozenset(), bought=frozenset()):
+        # sold / bought = {(player, step)} this plan already moved; min_rebuy_gap blocks a quick buy-back
+        # or re-sale (churn that spends a transfer to dodge one fixture)
         if g == K:                                                      # no more transfers; squad is final
             wtotal = wacc + sum(w[f] * gw_xp(squad, f)[1] for f in range(K, N))   # tail F{K+1}..F8, rich value
             t0 = plan[0][0]
             if t0 not in best_by_t0 or wtotal > best_by_t0[t0]["wtotal"]:
                 best_by_t0[t0] = {"wtotal": wtotal, "plan": list(plan), "raw": list(raw)}
+            rebought = {i for i, _ in sold if i in squad and i in cur}
+            spent = float(d.loc[list(squad), "Cost"].sum()) + float((market.loc[list(rebought)]
+                                                                      - d.loc[list(rebought), "Cost"]).sum())
+            leaves.append({"wtotal": wtotal, "plan": list(plan), "raw": list(raw), "ft": ft, "squad": squad,
+                           "bank": budget - spent})
             return
         for t in range(0, min(ft, max_per_gw) + 1):                    # transfers this GW
             if t == 0:
-                sq_t, mv = squad, ([], [])
+                options = [(squad, ([], []))]
             else:                                                       # captaincy+bench-aware squad, <= t transfers
-                sq = _tc_best_squad_rich(d, budget, fcols, w, g, list(squad), t, bsw, gkbw, max_def_per_team,
-                                         gate=gate)
-                if sq is None:
-                    continue
-                sq_t, mv = frozenset(sq), moves(frozenset(sq), squad)
-            xc, rich = gw_xp(sq_t, g)                                   # fixture index g, post-transfer squad
-            search(sq_t, g + 1, min(ft - t + 1, max_ft), wacc + w[g] * rich, plan + [(t, mv)], raw + [xc])
+                options = []
+                sq = best_squad(squad, g, t, (), sold, bought)          # the best (unchanged behaviour)
+                if sq is not None:
+                    options.append(frozenset(sq))
+                    if g == 0 and frozenset(sq) not in found_now:
+                        found_now.append(frozenset(sq))
+                if g == 0 and S > 1:                                    # next-best DISTINCT this-GW moves
+                    for _ in range(S - 1):
+                        alt = best_squad(squad, g, t, tuple(found_now), sold, bought)
+                        if alt is None:
+                            break
+                        found_now.append(frozenset(alt))
+                        options.append(frozenset(alt))
+                options = [(o, moves(o, squad)) for o in options]
+            for sq_t, mv in options:
+                xc, rich = gw_xp(sq_t, g)                               # fixture index g, post-transfer squad
+                used = len(mv[0])                                       # FTs actually spent (a <=t squad may use fewer)
+                search(sq_t, g + 1, min(ft - used + 1, max_ft), wacc + w[g] * rich, plan + [(t, mv)], raw + [xc],
+                       sold | {(i, g) for i in squad - sq_t}, bought | {(i, g) for i in sq_t - squad})
 
     search(cur, 0, free_transfers, 0.0, [], [])
     if not best_by_t0:
@@ -583,6 +734,9 @@ def transfer_timing_check(excel_file, current_team_names, lookahead_gws, additio
     hr1 = gw_xp(cur, 1)[0] if N > 1 else 0.0
     print(f"\n{'=' * 66}\nTransfer-timing plan — value over FULL F1..F{N}, transfers within F1..F{K} "
           f"(start {free_transfers} FT, <= {max_per_gw}/GW, cap {max_ft}):")
+    if f_out or f_in:
+        print(f"  (force exclude: {', '.join(d.loc[f_out, 'Player Name']) or '-'}; "
+              f"force include: {', '.join(d.loc[f_in, 'Player Name']) or '-'})")
     if any(gate):
         print(f"  (each move must clear the min-gain gate: GW XI +{min_f1_gain}, tail +{min_remaining_gain}, "
               f"total +{min_total_gain})")
@@ -602,6 +756,46 @@ def transfer_timing_check(excel_file, current_team_names, lookahead_gws, additio
     verdict = ("BANK your free transfer this GW" if best_t0 == 0
                else f"MAKE {best_t0} transfer{'s' if best_t0 > 1 else ''} this GW")
     print(f"  -> {verdict}\n{'=' * 66}")
+    if S > 1:
+        _print_top_plans(leaves, S, d, budget, hold_all, K, N, free_transfers)
+
+
+def _top_plans(leaves, n):
+    """The n highest-value DISTINCT plans (distinct = different players moved in some GW)."""
+    seen, top = set(), []
+    for rec in sorted(leaves, key=lambda r: -r["wtotal"]):
+        sig = tuple((g, tuple(sorted(o)), tuple(sorted(i))) for g, (t, (o, i)) in enumerate(rec["plan"]) if o or i)
+        if sig in seen:
+            continue
+        seen.add(sig)
+        top.append(rec)
+        if len(top) == n:
+            break
+    return top
+
+
+def _print_top_plans(leaves, n, d, budget, hold_all, K, N, free_transfers):
+    """Clean table of the top-n distinct multi-week plans: value, moves per GW, FTs left, bank."""
+    top = _top_plans(leaves, n)
+    tags = ["now"] + [f"GW+{g}" for g in range(1, K)]
+    width = 100
+    print(f"\n{'=' * width}\nTOP {len(top)} LOOKAHEAD PLANS - value over F1..F{N} (weighted, incl bench), "
+          f"transfers {tags[0]}..{tags[-1]}, start {free_transfers} FT\n{'=' * width}")
+    print(f" {'#':>2}  {'Value':>7}  {'vs hold':>7}  {'Moves':>5}  {'FT after':>8}  {'Bank':>6}   "
+          + "  ".join(f"{t + ' XP':>9}" for t in tags))
+    print("-" * width)
+    for k, rec in enumerate(top, 1):
+        n_moves = sum(len(o) for _, (o, _) in rec["plan"])
+        bank = rec.get("bank", budget - float(d.loc[list(rec["squad"]), "Cost"].sum()))
+        print(f" {k:>2}  {rec['wtotal']:7.2f}  {rec['wtotal'] - hold_all:+7.2f}  {n_moves:>5}  {rec['ft']:>8}  "
+              f"£{bank:4.1f}m   " + "  ".join(f"{x:9.2f}" for x in rec["raw"]))
+        for g, (t, (out, inn)) in enumerate(rec["plan"]):
+            if out or inn:
+                print(f"       {tags[g]:<6} {', '.join(out)} -> {', '.join(inn)}")
+        if not n_moves:
+            print("       (no transfers - bank everything)")
+        print()
+    print("=" * width)
 
 
 def _normalise_slot_weights(spec, num_fixtures):
@@ -651,13 +845,25 @@ def bench_points_for_fixture(df, bench_indices, fixture_col, bench_slot_weights,
     return total
 
 
+# Chance a player plays ZERO minutes (the only case where FPL hands the armband to the vice), as a
+# function of his start chance s: max(FLOOR, SHARE x (1 - s)). Measured 2026-12-10 on 2026-27 GW1-13
+# (3,739 archived F1 starts vs FPL minutes): a non-starter comes off the bench ~57% of the time, so only
+# ~43% of non-starts are zero-minute games (ratio .35-.48 across start bands); nailed starters still
+# miss ~3% (late knocks). The old rule counted every non-start as zero minutes, which over-rewarded
+# rotation-risk captains (GW14: Mbeumo at 91% out-scored Tavernier at 96% on cover alone).
+ZERO_MIN_SHARE = 0.43
+ZERO_MIN_FLOOR = 0.03
+
+
 def _miss_chance(df, fixture):
-    """Chance each player does NOT start `fixture` (1 - '{fixture} Start'); 0 when the column is
-    absent (e.g. a legacy workbook), which reduces vice-captain cover to the old XP-only captaincy."""
+    """Chance each player plays 0 minutes in `fixture`: max(ZERO_MIN_FLOOR, ZERO_MIN_SHARE x
+    (1 - '{fixture} Start')). 0 when the column is absent (e.g. a legacy workbook), which reduces
+    vice-captain cover to the old XP-only captaincy."""
     col = f'{fixture} Start'
     if col not in df.columns:
         return pd.Series(0.0, index=df.index)
-    return (1.0 - pd.to_numeric(df[col], errors='coerce').fillna(1.0)).clip(0.0, 1.0)
+    not_start = (1.0 - pd.to_numeric(df[col], errors='coerce').fillna(1.0)).clip(0.0, 1.0)
+    return (ZERO_MIN_SHARE * not_start).clip(lower=ZERO_MIN_FLOOR, upper=1.0)
 
 
 def lineup_col(df, fixture):
@@ -667,15 +873,16 @@ def lineup_col(df, fixture):
     return "F1 XP Raw" if fixture == "F1" and "F1 XP Raw" in df.columns else f"{fixture} XP"
 
 
-def captain_and_vice(xi, df, fixture, cover=True):
+def captain_and_vice(xi, df, fixture, cover=True, col=None):
     """Captain, vice-captain and the vice's expected armband points for a fixed XI.
 
     FPL doubles the vice-captain when the captain plays 0 minutes. A captain's XP already
     shrinks for his chance of not starting, so the armband's real value is
-    captain XP + (chance he doesn't start) x vice XP, with the vice = best other starter.
+    captain XP + (chance he plays 0 minutes, _miss_chance) x vice XP, with the vice = best other starter.
     Pick the captain maximising that (cover=False -> plain max XP, the old rule). Treats the
     two players' availability as independent. Returns (captain, vice, cover_points)."""
-    xp = {i: float(df.loc[i, lineup_col(df, fixture)]) for i in xi}
+    col = col or lineup_col(df, fixture)
+    xp = {i: float(df.loc[i, col]) for i in xi}
     miss = _miss_chance(df, fixture) if cover else None
     best = None
     for c in xi:
@@ -717,7 +924,7 @@ def _vice_cover_expr(prob, xp, miss, captain_f, starting_f, indices, tag, max_ca
     return pulp.lpSum(terms)
 
 
-def pure_xp_lineup(squad_indices, df, fixture_col, vice_cover=True):
+def pure_xp_lineup(squad_indices, df, fixture_col, vice_cover=True, raw_pick=True):
     """Max-XP legal XI, bench, and captain for one fixture, chosen PURELY on expected points
     from a fixed 15-man squad. Applied after the squad is decided so the ownership tie-break
     only ever shapes transfers/squad selection -- never who you field. Formation: 1 GK,
@@ -725,7 +932,8 @@ def pure_xp_lineup(squad_indices, df, fixture_col, vice_cover=True):
     vice-captain cover (captain_and_vice) unless vice_cover=False.
     """
     fixture = fixture_col[:-len(' XP')]
-    fixture_col = lineup_col(df, fixture)          # unadjusted F1 XP when fixture risk is active
+    if raw_pick:
+        fixture_col = lineup_col(df, fixture)      # unadjusted F1 XP when fixture risk is active
     pos = {k: [] for k in ('GK', 'DEF', 'MID', 'FWD')}
     for i in squad_indices:
         pos[df.loc[i, 'Position']].append(i)
@@ -737,7 +945,7 @@ def pure_xp_lineup(squad_indices, df, fixture_col, vice_cover=True):
     xi += rest[:4]
     xi_set = set(xi)
     bench = [i for i in squad_indices if i not in xi_set]
-    captain, _, _ = captain_and_vice(xi, df, fixture, cover=vice_cover)
+    captain, _, _ = captain_and_vice(xi, df, fixture, cover=vice_cover, col=fixture_col)
     return xi, bench, captain
 
 
@@ -872,19 +1080,19 @@ def calculate_optimised_baseline(df, current_team_indices, fixtures, weights, be
         weight = weights[i]
 
         for player_idx in current_team_indices:
-            if starting_vars[fixture][player_idx].varValue == 1:
+            if (starting_vars[fixture][player_idx].varValue or 0) > 0.5:
                 total_starting_points += df.loc[player_idx, fixture_col] * weight
                 if i == 0:  # F1
                     f1_starting += df.loc[player_idx, fixture_col]
 
-            if captain_vars[fixture][player_idx].varValue == 1:
+            if (captain_vars[fixture][player_idx].varValue or 0) > 0.5:
                 total_captain_points += df.loc[player_idx, fixture_col] * weight
                 if i == 0:  # F1
                     f1_captain += df.loc[player_idx, fixture_col]
 
         if vice_captain_cover:           # the vice's armband share, for the LP's own captain
-            xi = [p for p in current_team_indices if starting_vars[fixture][p].varValue == 1]
-            cap = next((p for p in current_team_indices if captain_vars[fixture][p].varValue == 1), None)
+            xi = [p for p in current_team_indices if (starting_vars[fixture][p].varValue or 0) > 0.5]
+            cap = next((p for p in current_team_indices if (captain_vars[fixture][p].varValue or 0) > 0.5), None)
             if cap is not None and len(xi) > 1:
                 vice_xp = max(df.loc[p, fixture_col] for p in xi if p != cap)
                 cover_pts = float(_miss_chance(df, fixture)[cap]) * vice_xp
@@ -892,7 +1100,7 @@ def calculate_optimised_baseline(df, current_team_indices, fixtures, weights, be
                 if i == 0:
                     f1_captain += cover_pts
 
-        bench_idx = [p for p in current_team_indices if bench_vars[fixture][p].varValue == 1]
+        bench_idx = [p for p in current_team_indices if (bench_vars[fixture][p].varValue or 0) > 0.5]
         fixture_bench_points = bench_points_for_fixture(
             df, bench_idx, fixture_col, bench_slot_weights[i], gk_bench_weights[i])
         total_bench_points += fixture_bench_points * weight
@@ -942,6 +1150,8 @@ def optimise_transfers_multi(excel_file, current_team_names, max_transfers=2, nu
     df = load_sheet(excel_file, players_sheet)
     df.columns = df.columns.str.strip()
     apply_dgw_adjustment(df)  # TEMPORARY
+    _xp_cols = [c for c in df.columns if c.startswith('F') and c.endswith(' XP')]
+    df[_xp_cols] = df[_xp_cols].apply(pd.to_numeric, errors='coerce').fillna(0.0)   # a NaN XP would poison the LP
     apply_sell_prices(df, current_team_names, _purchase_csv(excel_file), quiet=True)
 
     # Define fixture columns and fixtures
@@ -980,6 +1190,9 @@ def optimise_transfers_multi(excel_file, current_team_names, max_transfers=2, nu
             player_idx = matches.index[0]
             current_team_indices.append(player_idx)
             current_team_cost += df.loc[player_idx, 'Cost']
+        else:
+            raise SystemExit(f"owned player '{player_name}' is not in the optimiser's player pool - "
+                             f"check the master / unavailable_players.csv")
 
     # Resolve force INCLUDE / EXCLUDE against the finalised pool (NOT just the current team, so you
     # can EXCLUDE a player you don't own or INCLUDE one you already have). These are squad-MEMBERSHIP
@@ -1096,6 +1309,8 @@ def optimise_transfers_multi(excel_file, current_team_names, max_transfers=2, nu
                     objective_terms.append(weight * cover)
 
         xp_expr = pulp.lpSum(objective_terms)
+        gate_xp_expr = xp_expr   # XP-only objective (no chip value, no value_weight) - what the min-gain gate
+                                 # compares with the hold baseline, which carries neither
 
         # Chip planning (optional, mainly for wildcard runs): shape the squad partly for the best
         # single-gameweek Bench Boost / Triple Captain it enables in the next `num_fixtures`, valued at
@@ -1319,7 +1534,7 @@ def optimise_transfers_multi(excel_file, current_team_names, max_transfers=2, nu
                 prob += n_in <= max_transfers * made      # made=0 => zero transfers (hold)
                 bigM = 1e4
                 if min_total_gain > 0:
-                    prob += xp_expr - base_total >= min_total_gain - bigM * (1 - made)
+                    prob += gate_xp_expr - base_total >= min_total_gain - bigM * (1 - made)
                 if min_f1_gain > 0:
                     f1 = fixtures[0]
                     f1_expr = pulp.lpSum(df.loc[i, f'{f1} XP'] * (starting_vars[f1][i] + captain_vars[f1][i])
@@ -1342,7 +1557,7 @@ def optimise_transfers_multi(excel_file, current_team_names, max_transfers=2, nu
         # Chip planning adds big-M integer structure that can make CBC run long or exhaust memory on
         # this large model, so bound it: a time limit + small optimality gap returns the incumbent
         # instead of crashing. Off-chips runs keep the exact solver as before (no behaviour change).
-        _solver = (pulp.PULP_CBC_CMD(msg=0, timeLimit=900, gapRel=0.01)
+        _solver = (pulp.PULP_CBC_CMD(msg=0, timeLimit=900, gapRel=0.002)
                    if (plan_bench_boost or plan_triple_captain) else pulp.PULP_CBC_CMD(msg=0))
 
         # Two-stage tie-break (optional): find the XP ceiling once, then among squads within
@@ -1381,17 +1596,17 @@ def optimise_transfers_multi(excel_file, current_team_names, max_transfers=2, nu
         # Extract results
         final_squad_indices = []
         for i in df.index:
-            if squad_vars[i].varValue == 1:
+            if (squad_vars[i].varValue or 0) > 0.5:
                 final_squad_indices.append(i)
 
         transfers_out = []
         for i in current_team_indices:
-            if transfer_out_vars[i].varValue == 1:
+            if (transfer_out_vars[i].varValue or 0) > 0.5:
                 transfers_out.append(i)
 
         transfers_in = []
         for i in transfer_in_vars:
-            if transfer_in_vars[i].varValue == 1:
+            if (transfer_in_vars[i].varValue or 0) > 0.5:
                 transfers_in.append(i)
 
         # Add this combination to excluded list
@@ -1418,6 +1633,13 @@ def optimise_transfers_multi(excel_file, current_team_names, max_transfers=2, nu
             captains[fixture] = cap
             vice_captains[fixture] = vice
             cover_points[fixture] = cover_pts
+        # SCORING uses the same basis as the baseline/gate: XI picked on the adjusted 'F1 XP'. Only differs
+        # from the fielded lineup above when fixture risk is active (F1 XP Raw present).
+        s_xi, s_bench, s_cap, s_cover = dict(starting_lineups), dict(bench_players), dict(captains), dict(cover_points)
+        if "F1 XP Raw" in df.columns and fixtures and fixtures[0] == "F1":
+            xi, bench, _ = pure_xp_lineup(final_squad_indices, df, 'F1 XP', raw_pick=False)
+            cap, _, cover_pts = captain_and_vice(xi, df, 'F1', cover=vice_captain_cover, col='F1 XP')
+            s_xi['F1'], s_bench['F1'], s_cap['F1'], s_cover['F1'] = xi, bench, cap, cover_pts
 
         # Chip plan (reported on the ACTUAL fielded lineup, RAW per-fixture XP): the fixture where a
         # Triple Captain / Bench Boost would score most across the horizon.
@@ -1453,17 +1675,17 @@ def optimise_transfers_multi(excel_file, current_team_names, max_transfers=2, nu
             weight = weights[i]
 
             # Starting points
-            for player_idx in starting_lineups[fixture]:
+            for player_idx in s_xi[fixture]:
                 total_starting_points += df.loc[player_idx, fixture_col] * weight
 
             # Captain bonus points (+ the vice's share when the captain might not play)
-            if fixture in captains:
-                captain_idx = captains[fixture]
-                total_captain_points += (df.loc[captain_idx, fixture_col] + cover_points[fixture]) * weight
+            if fixture in s_cap:
+                captain_idx = s_cap[fixture]
+                total_captain_points += (df.loc[captain_idx, fixture_col] + s_cover[fixture]) * weight
 
             # Bench points - outfielders by sub order, GK separately
             total_bench_points += weight * bench_points_for_fixture(
-                df, bench_players[fixture], fixture_col, bench_slot_weights[i], gk_bench_weights[i])
+                df, s_bench[fixture], fixture_col, bench_slot_weights[i], gk_bench_weights[i])
 
         final_points = total_starting_points + total_captain_points + total_bench_points
 
@@ -1476,15 +1698,15 @@ def optimise_transfers_multi(excel_file, current_team_names, max_transfers=2, nu
         f1_captain_points = 0
         f1_bench_points = 0
 
-        for player_idx in starting_lineups[f1_fixture]:
+        for player_idx in s_xi[f1_fixture]:
             f1_starting_points += df.loc[player_idx, 'F1 XP']
 
-        if f1_fixture in captains:
-            captain_idx = captains[f1_fixture]
-            f1_captain_points += df.loc[captain_idx, 'F1 XP'] + cover_points[f1_fixture]
+        if f1_fixture in s_cap:
+            captain_idx = s_cap[f1_fixture]
+            f1_captain_points += df.loc[captain_idx, 'F1 XP'] + s_cover[f1_fixture]
 
         f1_bench_points = bench_points_for_fixture(
-            df, bench_players[f1_fixture], 'F1 XP', bench_slot_weights[0], gk_bench_weights[0])
+            df, s_bench[f1_fixture], 'F1 XP', bench_slot_weights[0], gk_bench_weights[0])
 
         f1_starting_xi_points = f1_starting_points + f1_captain_points
         f1_total_points = f1_starting_xi_points + f1_bench_points
@@ -2307,6 +2529,22 @@ def display_starting_lineup_from_solution(solution, fixture_num=1):
         sp = player.get(f'{fixture} Start')
         return f" ({points / sp:.2f} if starts)" if pd.notna(sp) and 0 < sp < 0.995 else ""
 
+    def _bench_if_nailed(idx, player):
+        """Bench player not nailed: would he make the XI if certain to start, and who would he replace?
+        Re-picks the XI with his XP scaled to 100% (same picker and column as the real lineup)."""
+        sp = player.get(f'{fixture} Start')
+        if not (pd.notna(sp) and 0 < sp < 0.995):
+            return ""
+        col = lineup_col(final_squad, fixture)
+        trial = final_squad.copy()
+        trial.loc[idx, col] = float(player[col]) / float(sp)
+        xi, _, _ = pure_xp_lineup(list(trial.index), trial, f'{fixture} XP', vice_cover=False)
+        if idx not in xi:
+            return " - stays on bench even at 100%"
+        out = [i for i in starting_lineup if i not in xi]
+        who = ", ".join(f"{final_squad.loc[i, 'Player Name']} ({final_squad.loc[i, col]:.2f})" for i in out)
+        return f" - at 100% he STARTS, replacing {who}" if who else " - at 100% he STARTS"
+
     total_starting_points = 0
     captain_bonus = 0
 
@@ -2335,12 +2573,12 @@ def display_starting_lineup_from_solution(solution, fixture_num=1):
         points = player[f'{fixture} XP']
         total_bench_value += points
         start_prob = f" ({player[f'{fixture} Start']:.0%})" if f'{fixture} Start' in player else ""
-        print(f"  GK  {player['Player Name']:<25} {player['Team']:<8} £{player['Cost']:.1f}m  {points:.2f} pts{start_prob}{_if_starts(player, points)}")
+        print(f"  GK  {player['Player Name']:<25} {player['Team']:<8} £{player['Cost']:.1f}m  {points:.2f} pts{start_prob}{_if_starts(player, points)}{_bench_if_nailed(_, player)}")
     for slot, (_, player) in enumerate(outfield_bench.iterrows(), start=1):
         points = player[f'{fixture} XP']
         total_bench_value += points
         start_prob = f" ({player[f'{fixture} Start']:.0%})" if f'{fixture} Start' in player else ""
-        print(f"  {slot}.  {player['Player Name']:<25} {player['Team']:<8} £{player['Cost']:.1f}m  {points:.2f} pts{start_prob}{_if_starts(player, points)}")
+        print(f"  {slot}.  {player['Player Name']:<25} {player['Team']:<8} £{player['Cost']:.1f}m  {points:.2f} pts{start_prob}{_if_starts(player, points)}{_bench_if_nailed(_, player)}")
 
     print(f"\nFIXTURE {fixture_num} SUMMARY:")
     print(f"  Starting XI Points: {total_starting_points + captain_bonus:.2f}")
@@ -2385,21 +2623,24 @@ def main_multi_transfer_optimiser(excel_file="outputs/players_master.csv", max_t
                                   compute_solutions=20, show_frequency_analysis=True,
                                   min_frequency=2, max_defensive_players_per_team=3,
                                   ownership_weights=None, reliability_weights=None,
-                                  bank_lookahead_gws=None, value_weight=0.0,
+                                  bank_lookahead_gws=None, lookahead_solutions=1, value_weight=0.0,
                                   plan_bench_boost=False, plan_triple_captain=False,
                                   min_f1_gain=0.0, min_total_gain=0.0, min_remaining_gain=0.0,
-                                  wildcard_f1=False, vice_captain_cover=True):
+                                  wildcard_f1=False, vice_captain_cover=True, min_rebuy_gap=4):
     # Fixture weights come from the two components unless one is passed explicitly
     # (an explicit fixture_weights still wins, so old call sites keep working).
-    derived = combine_fixture_weights(ownership_weights, reliability_weights, num_fixtures)
     if fixture_weights is None:
-        fixture_weights = derived
+        fixture_weights = combine_fixture_weights(ownership_weights, reliability_weights, num_fixtures)
 
     if bench_slot_weights is None:
         bench_slot_weights = BENCH_SLOT_WEIGHTS
 
     if gk_bench_weights is None:
-        gk_bench_weights = [0.10, 0.10, 0.08, 0.06, 0.04, 0.02]
+        gk_bench_weights = [0.05]
+    gk_bench_weights = list(gk_bench_weights)
+    gk_bench_weights += [gk_bench_weights[-1]] * max(0, num_fixtures - len(gk_bench_weights))   # pad short lists
+    if len(fixture_weights) < num_fixtures:
+        raise SystemExit(f"need {num_fixtures} fixture weights, got {len(fixture_weights)}")
 
     weights = fixture_weights[:num_fixtures]
     gk_bench_weights_used = gk_bench_weights[:num_fixtures]
@@ -2407,6 +2648,7 @@ def main_multi_transfer_optimiser(excel_file="outputs/players_master.csv", max_t
     try:
         # Load current team
         current_team_names, gameweek = load_current_team(excel_file)
+        current_team_names = resolve_squad_names(load_sheet(excel_file, 'Players')['Player Name'], current_team_names)
 
         if show_current_analysis:
             # Analyze current team
@@ -2508,7 +2750,11 @@ def main_multi_transfer_optimiser(excel_file="outputs/players_master.csv", max_t
                                   num_fixtures=num_fixtures, ownership_weights=ownership_weights,
                                   reliability_weights=reliability_weights,
                                   min_f1_gain=min_f1_gain, min_total_gain=min_total_gain,
-                                  min_remaining_gain=min_remaining_gain)
+                                  min_remaining_gain=min_remaining_gain,
+                                  lookahead_solutions=lookahead_solutions,
+                                  force_exclude_players=force_exclude_players,
+                                  force_include_players=force_include_players,
+                                  min_rebuy_gap=min_rebuy_gap)
 
         # This week's moves last, then the loud flag on any outgoing player under 100% to start F1-F3
         display_transfer_recap(solutions_to_display)
@@ -2526,48 +2772,53 @@ def main_multi_transfer_optimiser(excel_file="outputs/players_master.csv", max_t
         return None
 
 
-result = main_multi_transfer_optimiser(
-    excel_file="outputs/players_master.csv",
-    max_transfers=0,
-    additional_budget=3.6,
-    num_fixtures=10,
-    compute_solutions=1,
-    # bank_lookahead_gws=4,
-    # Weighted-XP charged per £1.0m of squad value: prefers cheaper squads/transfers, trading XP for
-    # bank at this rate. 0.0 = pure XP (off). e.g. 1.0 -> accept 0.5 lower weighted XP to save £0.5m.
-    # value_weight=1.0,
-    # How fast the squad churns
-    # ownership_weights=[1.0, 0.92, 0.846, 0.78, 0.716, 0.66, 0.606, 0.56, 0.51, 0.47, 0.434, 0.4, 0.37, 0.338, 0.31],
-    ownership_weights=[1.0, 0.95, 0.90, 0.86, 0.81, 0.77, 0.74, 0.70, 0.66, 0.63, 0.60, 0.57, 0.54, 0.51, 0.49],
-    # How much the projection is trusted
-    reliability_weights=[1.0, 0.85, 0.71, 0.63, 0.55, 0.47, 0.4, 0.34, 0.29, 0.25, 0.22, 0.19, 0.16, 0.14, 0.12],
-    bench_slot_weights=(0.25, 0.05, 0.01),
-    # bench_slot_weights=[(1.0, 1.0, 1.0)] + [(0.25, 0.05, 0.01)]*14,
-    # bench_slot_weights=[(0.25, 0.05, 0.01)] * 2 + [(0.3, 0.1, 0.05)] * 2 + [(0.35, 0.15, 0.1)] * 11,
-    # bench_slot_weights=[(0.35, 0.10, 0.02)] * 2 + [(0.40, 0.20, 0.05)] * 2 + [(0.45, 0.25, 0.08)] * 11,
-    # bench_slot_weights=(0.15, 0.001, 0.001),
-    # bench_slot_weights=(0.001, 0.001, 0.001),
-    # gk_bench_weights=[0.001]*15,
-    gk_bench_weights=[0.05]*15,
-    # gk_bench_weights=[1.0] + [0.01]*14,
-    max_defensive_players_per_team=3,
-    num_solutions_display=1,
-    show_all_details=False,
-    show_detailed_f1=False,
-    show_current_analysis=False,
-    # compact=True,
-    min_f1_gain=0.1,
-    min_total_gain=1.0,
-    min_remaining_gain=1.0,
-    # force_exclude_players=[],
-    # force_include_players=[],
-    # tie_breaker="ownership",
-    # tie_break_mode="differential",
-    # xp_tolerance=1.0,
-    # plan_bench_boost=True,
-    # plan_triple_captain=True,
-    # wildcard_f1=True,
-)
+def _live_run():   # the weekly call - edit the arguments below; runs only when this file is executed, not on import
+    return main_multi_transfer_optimiser(
+        excel_file="outputs/players_master.csv",
+        max_transfers=1,
+        additional_budget=0.2,
+        num_fixtures=10,
+        compute_solutions=1,
+        num_solutions_display=1,
+        # bank_lookahead_gws=3,
+        # lookahead_solutions=2,
+        # Timing plan: GWs before a player it sold can be bought back (or a signing sold again). 4 = default.
+        # min_rebuy_gap=4,
+        # Weighted-XP charged per £1.0m of squad value: prefers cheaper squads/transfers, trading XP for
+        # bank at this rate. 0.0 = pure XP (off). e.g. 1.0 -> accept 0.5 lower weighted XP to save £0.5m.
+        # value_weight=1.0,
+        # How fast the squad churns
+        ownership_weights=[1.0, 0.92, 0.846, 0.78, 0.716, 0.66, 0.606, 0.56, 0.51, 0.47, 0.434, 0.4, 0.37, 0.338, 0.31],
+        # ownership_weights=[1.0, 0.95, 0.90, 0.86, 0.81, 0.77, 0.74, 0.70, 0.66, 0.63, 0.60, 0.57, 0.54, 0.51, 0.49],
+        # How much the projection is trusted
+        reliability_weights=[1.0, 0.826, 0.735, 0.675, 0.637, 0.605, 0.595, 0.563, 0.54, 0.515, 0.49, 0.465, 0.44, 0.415, 0.39],   # F1-F8 measured 2026-12-10; F9+ extend at -0.025/wk
+        bench_slot_weights=(0.25, 0.05, 0.01),
+        # bench_slot_weights=[(1.0, 1.0, 1.0)] + [(0.25, 0.05, 0.01)]*14,
+        # bench_slot_weights=[(0.25, 0.05, 0.01)] * 2 + [(0.3, 0.1, 0.05)] * 2 + [(0.35, 0.15, 0.1)] * 11,
+        # bench_slot_weights=[(0.35, 0.10, 0.02)] * 2 + [(0.40, 0.20, 0.05)] * 2 + [(0.45, 0.25, 0.08)] * 11,
+        # bench_slot_weights=(0.15, 0.001, 0.001),
+        # bench_slot_weights=(0.001, 0.001, 0.001),
+        # gk_bench_weights=[0.001]*15,
+        gk_bench_weights=[0.05]*15,
+        # gk_bench_weights=[1.0] + [0.01]*14,
+        max_defensive_players_per_team=3,
+        show_all_details=False,
+        show_detailed_f1=False,
+        show_current_analysis=False,
+        # compact=True,
+        min_f1_gain=0.1,
+        min_total_gain=1.0,
+        min_remaining_gain=1.0,
+        # force_exclude_players=[],
+        # force_include_players=[],
+        # tie_breaker="ownership",
+        # tie_break_mode="differential",
+        # xp_tolerance=1.0,
+        # plan_bench_boost=True,
+        # plan_triple_captain=True,
+        # wildcard_f1=True,
+    )
+
 
 if __name__ == "__main__":
-    pass
+    result = _live_run()

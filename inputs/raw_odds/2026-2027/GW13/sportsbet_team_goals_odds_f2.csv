@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5
+Chelsea vs. Liverpool FC,2026-12-05T12:30:00,Chelsea,Liverpool,2.06,1.62,,,2.06,1.62,,
+Chelsea vs. Liverpool FC,2026-12-05T12:30:00,Liverpool,Chelsea,1.69,1.96,,,1.69,1.96,,
+Aston Villa vs. Crystal Palace,2026-12-05T15:00:00,Aston Villa,Crystal Palace,1.52,2.27,4.3,1.15,1.52,2.27,4.3,1.15
+Aston Villa vs. Crystal Palace,2026-12-05T15:00:00,Crystal Palace,Aston Villa,2.85,1.33,,,2.85,1.33,,
+AFC Bournemouth vs. Hull City,2026-12-05T15:00:00,Bournemouth,Hull City,1.41,2.55,4.0,1.18,1.41,2.55,4.0,1.18
+AFC Bournemouth vs. Hull City,2026-12-05T15:00:00,Hull City,Bournemouth,3.8,1.19,,,3.8,1.19,,
+Leeds United vs. Ipswich Town,2026-12-05T15:00:00,Leeds,Ipswich Town,1.54,2.22,,,1.54,2.22,,
+Leeds United vs. Ipswich Town,2026-12-05T15:00:00,Ipswich Town,Leeds,3.6,1.22,,,3.6,1.22,,
+Manchester United vs. Coventry City,2026-12-05T15:00:00,Man Utd,Coventry City,1.38,2.65,3.8,1.19,1.38,2.65,3.8,1.19
+Manchester United vs. Coventry City,2026-12-05T15:00:00,Coventry City,Man Utd,2.9,1.32,,,2.9,1.32,,
+Nottingham Forest vs. Brighton,2026-12-05T17:30:00,Nott'm Forest,Brighton,2.25,1.53,,,2.25,1.53,,
+Nottingham Forest vs. Brighton,2026-12-05T17:30:00,Brighton,Nott'm Forest,2.09,1.61,,,2.09,1.61,,
+Brentford FC vs. Manchester City,2026-12-05T20:00:00,Brentford,Man City,2.25,1.52,,,2.25,1.52,,
+Brentford FC vs. Manchester City,2026-12-05T20:00:00,Man City,Brentford,1.65,2.03,,,1.65,2.03,,
+Everton FC vs. Fulham FC,2026-12-06T14:00:00,Everton,Fulham,2.15,1.57,,,2.15,1.57,,
+Everton FC vs. Fulham FC,2026-12-06T14:00:00,Fulham,Everton,2.46,1.44,,,2.46,1.44,,
+Newcastle United vs. Sunderland AFC,2026-12-06T14:00:00,Newcastle,Sunderland,1.77,1.87,,,1.77,1.87,,
+Newcastle United vs. Sunderland AFC,2026-12-06T14:00:00,Sunderland,Newcastle,2.9,1.33,,,2.9,1.33,,
+Tottenham vs. Arsenal,2026-12-06T16:30:00,Spurs,Arsenal,2.7,1.37,,,2.7,1.37,,
+Tottenham vs. Arsenal,2026-12-06T16:30:00,Arsenal,Spurs,1.96,1.7,,,1.96,1.7,,

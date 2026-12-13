@@ -166,6 +166,17 @@ def poisson_score2(p1):
     return (1.0 - np.exp(-lam) * (1.0 + lam)).where(p1.notna())
 
 
+def brace_score2(p1):
+    """P(score 2+) from the CALIBRATED P(score 1+): a x poisson_score2(p1)^b (config.BRACE_CURVE),
+    capped at p1. Falls back to plain poisson_score2 when the curve is off."""
+    curve = getattr(config, "BRACE_CURVE", None)
+    p2 = poisson_score2(p1)
+    if not curve:
+        return p2
+    a, b = curve
+    return (a * p2.clip(lower=0.0) ** b).clip(upper=p1).where(p1.notna())
+
+
 def poisson_score3(p1):
     """Smooth P(score 3+) from P(score 1+), Poisson-consistent."""
     lam = _poisson_lambda(p1)

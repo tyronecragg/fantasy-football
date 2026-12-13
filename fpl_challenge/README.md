@@ -40,18 +40,24 @@ hands a prepared table to the shared engine, which does the actual optimisation.
 | `gw8.py` | Legends | ≥5 years at club score **×2** | 1 | double players on the Legends list |
 | `gw9.py` | Trick or Treat | **+3** per successful dribble, **−1** each time tackled | 1 | add `start × (3·dribbles/90 − tackled/90)` |
 | `gw10.py` | Spectacular | **+1** per outside-box shot on target, **+5** per outside-box goal | 1 | add `start × (1·obox SoT/90 + 5·obox xG/90)` |
-| `gw11.py` | Make the Call | substitutes score **×3** | 1 | add `3 × P(comes on) × pts per sub appearance` |
+| `gw11.py` | Make the Call | substitutes score **×3** | 1 | add `3 × P(comes on) × (1 + goal/assist pts per start × cameo mins ÷ 80)` |
 | `gw12.py` | Wonderkids | aged ≤23 at the final GW12 deadline score **×2** | 1 | double players not yet 24 on 29 Nov 2026 |
 | `gw13.py` | Dribbling: 20 | **+1** per dribble, **+5** once for 3+ | 1 | add `start × (λ + 5·P(3+))`, Poisson λ = dribbles/90 × 85/90 |
+| `gw14.py` | Striker Deal | FWDs at **£6.5m or under** on 5 Dec score **×2** | 1 | double qualifying forwards (`cut_price.py`) |
+| `gw15.py` | Value Creators | MIDs at **£6.5m or under** on 12 Dec score **×2** | 1 | double qualifying midfielders (`cut_price.py`) |
+| `gw16.py` | Winger Wonderland | **+2** per successful open-play cross | 1 | add `start × 2 × open-play crosses/90 × 85/90` |
+| `gw17.py` | Three Wise Picks | **3-1-1 only**, DEFs score **×2** | 1 | `only_formations("3-1-1")`, double defenders |
+| `gw18.py` | Special Delivery | **+6** per Big Chance Created | 1 | add `start × 6 × big chances created/90 × 85/90` |
+| `gw19.py` | Looking Forward | **1-1-3 only**, FWDs score **×2** | 1 | `only_formations("1-1-3")`, double forwards |
 
 Three kinds of twist:
 
-- **"Double these players" (GW1, GW2, GW4, GW7, GW8, GW12).** A set of players gets ×2. The captain
+- **"Double these players" (GW1, GW2, GW4, GW7, GW8, GW12, GW14, GW15, GW17, GW19).** A set of players gets ×2. The captain
   stacks on top, so a captained doubled player scores **×4**. If a week does *not* stack the
   two doublers, pass `--no-stack` and a captained doubled player counts ×3 instead.
 - **"Change the points" (GW3, GW5).** The scoring itself changes for everyone — the effective
   points are recomputed and the captain then doubles that boosted total.
-- **"Add a bespoke term" (GW6, GW9, GW10, GW11, GW13).** A per-player expected-points term is added on top of
+- **"Add a bespoke term" (GW6, GW9, GW10, GW11, GW13, GW16, GW18).** A per-player expected-points term is added on top of
   normal XP (winning-goal value; dribble/dispossession value), then captain-doubled.
 
 ---
@@ -136,15 +142,32 @@ GW6/GW9 add a bespoke expected-points term:
   Premier League minutes. Goals use outside-box **xG**, not actual goals (rare and swingy). Same
   two-season blend as GW9 (last season at half weight, by minutes), shrunk by 270 pseudo-minutes.
   Refresh with `python build_longrange.py` (cached; `--refresh` re-fetches everyone).
-- **GW11** adds `3 × P(comes on) × points per sub appearance`, where P = available (FPL status flag) ×
-  (1 − start) × sub-on rate when not starting. Rates from FPL per-gameweek data (`build_subs.py`: a sub
-  appearance = minutes > 0 with no start), two seasons with last at half weight, steadied toward position
-  averages. `confirmed_bench` keeps benched players in the pool at 0% start; the watchlist and
-  contingency sections are switched off (`show_watchlist` / `show_contingency` in `solve_and_report`),
-  since starting can be worth less than coming off the bench.
+- **GW11** adds `3 × P(comes on) × sub points`, where P = available (FPL status flag) × (1 − start) ×
+  sub-on rate when not starting, and sub points = 1 appearance + this week's goal/assist points per start
+  × his usual cameo minutes ÷ 80 (no clean sheet/DefCon/bonus). Sub-on rate and cameo minutes from FPL
+  per-gameweek data (`build_subs.py`: a sub appearance = minutes > 0 with no start; the rate only counts
+  weeks he was available), two seasons with last at half weight, steadied toward position averages — or,
+  for a player confirmed on the bench, toward the bench rate (subs used per team-match ÷ 8 seats, ~52%,
+  tilted by position). `confirmed_bench` keeps benched players in the pool at 0% start. The late-swap sections use
+  GW11 values: "bring in if they start" values a starter at his full-start XP with no sub route
+  (`cond_eff` / `cond_cap`), and "if a pick doesn't start" keeps a benched pick at his off-the-bench
+  value (`if_out_eff`), printing "keep him" when that still wins. Out of the squad entirely: just swap.
 - **GW12** doubles players not yet 24 on the last GW12 kickoff (strictest reading of "final deadline").
   Birth dates from FPL's API (`build_ages.py` → `fpl_challenge_birthdates.csv`); 24th birthdays near the
   window are printed to check in-game; no birth date = not eligible.
+- **GW14 / GW15** (`cut_price.py`) double forwards / midfielders priced £6.5m or under on the qualifying
+  date. Price = the master's `Cost` (matches live FPL). Run `python gw14.py --freeze` (or gw15) on/after the
+  date to lock that day's prices in `inputs/fpl_challenge_prices_gwN.csv`; until then players within one
+  price change of the line are printed to check against the in-game filter.
+- **GW16** adds `start × 2 × accurate crosses/90 × 85/90` from FPL-Core-Insights match stats (two seasons,
+  last at half weight, steadied with 270 pseudo-minutes). Those counts include set-piece deliveries, so
+  FPL's main corner/indirect-FK taker (live API order = 1) has 0.8/90 taken off, never below 40% of his rate.
+- **GW17 / GW19** fix the shape with `cc.only_formations(...)` (applies to the pick, watchlist and
+  contingency) and double DEFs / FWDs.
+- **GW18** adds `start × 6 × big chances created/90 × 85/90`. Big chances created are FotMob season totals
+  pasted as `Name;total` into `raw/fotmob_bigchances.txt` (this season) and `raw/fotmob_bigchances_last.txt`;
+  minutes from FPL-Core-Insights; last season half weight; steadied with 450 pseudo-minutes. Names match
+  like `build_dribbles.py` (same ALIASES / NOT_SAME). Refresh this season's paste before the deadline.
 - **GW13** adds `start × (λ + 5 × chance of 3+ dribbles)`, dribbles per match as a Poisson around GW9's
   blended dribbles/90 over 85 minutes. Refresh the FotMob paste and `build_dribbles.py` first.
 
@@ -260,7 +283,7 @@ If you'd prefer them to take a `--gw N` argument and read the matching `Fn` colu
 | File | Purpose |
 |---|---|
 | `challenge_core.py` | shared engine: player loading, name matching, confirmed-lineup handling, formation ILP, reporting, the goal/assist/DefCon helpers, and the "bring in if they start" watchlist |
-| `gw1.py` … `gw13.py` | one week each; each builds `eff_xp` / `cap_bonus` / `boosted` and calls the engine |
+| `gw1.py` … `gw19.py` | one week each; each builds `eff_xp` / `cap_bonus` / `boosted` and calls the engine |
 | `../inputs/fpl_challenge_new_signings.csv` | GW1 double-points list |
 | `../inputs/fpl_challenge_legends.csv` | GW8 Legends list (5+ years at club), from the in-game filter |
 | `../inputs/fpl_challenge_dribbles.csv` | GW9 this-season dribbles per 90 |

@@ -82,7 +82,8 @@ def _fixture_check(markets):
             ov = len(pairs & wp) / len(pairs)
             if ov > best_overlap:
                 best_gw, best_overlap = gw, ov
-        expected = cur_gw + 1 if fname.endswith("_f2.csv") else cur_gw   # _f2 files hold the NEXT gameweek (F2)
+        # _f2 files hold the NEXT gameweek (F2), _f3 files the one after (F3)
+        expected = cur_gw + (2 if fname.endswith("_f3.csv") else 1 if fname.endswith("_f2.csv") else 0)
         if best_gw != expected or best_overlap < 0.5:
             where = f"looks like GW{best_gw}" if best_gw and best_overlap >= 0.5 else "matches no fixture in the current window"
             flags.append((f"{provenance.FRIENDLY[fname]} (expected GW{expected})", where))

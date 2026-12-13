@@ -1,0 +1,21 @@
+match_name,date,team_name,clean_sheet_yes,clean_sheet_no
+Chelsea vs. Liverpool FC,2026-12-05T12:30:00,Chelsea,4.6,1.13
+Chelsea vs. Liverpool FC,2026-12-05T12:30:00,Liverpool,3.55,1.22
+Aston Villa vs. Crystal Palace,2026-12-05T15:00:00,Aston Villa,2.6,1.4
+Aston Villa vs. Crystal Palace,2026-12-05T15:00:00,Crystal Palace,5.4,1.09
+AFC Bournemouth vs. Hull City,2026-12-05T15:00:00,Bournemouth,2.08,1.62
+AFC Bournemouth vs. Hull City,2026-12-05T15:00:00,Hull City,6.0,1.07
+Leeds United vs. Ipswich Town,2026-12-05T15:00:00,Leeds,2.17,1.57
+Leeds United vs. Ipswich Town,2026-12-05T15:00:00,Ipswich Town,5.2,1.1
+Manchester United vs. Coventry City,2026-12-05T15:00:00,Man Utd,2.55,1.42
+Manchester United vs. Coventry City,2026-12-05T15:00:00,Coventry City,6.2,1.06
+Nottingham Forest vs. Brighton,2026-12-05T17:30:00,Nott'm Forest,3.5,1.23
+Nottingham Forest vs. Brighton,2026-12-05T17:30:00,Brighton,3.25,1.26
+Brentford FC vs. Manchester City,2026-12-05T20:00:00,Brentford,4.7,1.12
+Brentford FC vs. Manchester City,2026-12-05T20:00:00,Man City,3.2,1.27
+Everton FC vs. Fulham FC,2026-12-06T14:00:00,Everton,2.95,1.31
+Everton FC vs. Fulham FC,2026-12-06T14:00:00,Fulham,3.4,1.24
+Newcastle United vs. Sunderland AFC,2026-12-06T14:00:00,Newcastle,2.55,1.41
+Newcastle United vs. Sunderland AFC,2026-12-06T14:00:00,Sunderland,4.3,1.15
+Tottenham vs. Arsenal,2026-12-06T16:30:00,Spurs,3.75,1.2
+Tottenham vs. Arsenal,2026-12-06T16:30:00,Arsenal,2.7,1.36

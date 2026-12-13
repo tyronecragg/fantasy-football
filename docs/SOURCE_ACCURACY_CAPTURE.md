@@ -53,26 +53,25 @@ Prints each source's hit rate (of the 11 it predicted per team, how many actuall
 derives actual starters from `player_gameweek_stats.csv` `starts==1` (the current FPL-Core-Insights
 dumps ship no `lineups.csv`).
 
-## How much to trust each source (after GW8, 2026-10-28)
-Season hit rates (GW1–8, scored weeks only):
+## How much to trust each source (after GW12, 2026-11-30)
+Season hit rates (GW1–12, scored weeks only):
 
-| Source | GW1 | GW2 | GW3 | GW4 | GW5 | GW6 | GW7 | GW8 |
-|---|---|---|---|---|---|---|---|---|
-| Curated | 88.6 | 87.7 | 90.9 | – | 90.9 | 85.9 | 85.9 | 86.4 |
-| FFS | 89.5 | 90.0 | 90.5 | 89.1 | 90.5 | 84.5 | 84.1 | 87.7 |
-| RotoWire | – | – | 89.1 | 88.2 | 90.0 | 84.1 | 84.5 | 85.0 |
-| FFP | – | 85.5 | 89.1 | – | – | 85.9 | 82.7 | 81.8 |
+| Source | GW1 | GW2 | GW3 | GW4 | GW5 | GW6 | GW7 | GW8 | GW9 | GW10 | GW11 | GW12 | Season |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Curated | 88.6 | 87.7 | 90.9 | – | 90.9 | 85.9 | 85.9 | 86.4 | 88.6 | 90.5 | 85.9 | 83.2 | 87.7 |
+| FFS | 89.5 | 90.0 | 90.5 | 89.1 | 90.5 | 84.5 | 84.1 | 87.7 | 90.0 | 87.3 | 85.0 | 85.9 | 87.8 |
+| RotoWire | – | – | 89.1 | 88.2 | 90.0 | 84.1 | 84.5 | 85.0 | 89.5 | 89.1 | 85.5 | 84.5 | 87.0 |
+| FFP | – | 85.5 | 89.1 | – | – | 85.9 | 82.7 | 81.8 | 85.9 | 90.0 | 82.3 | 80.0 | 84.8 |
 
-- **Head to head (weeks both captured):** Curated ≈ FFS (88.0 vs 88.1, 4–3 in weeks). Curated beat
-  RotoWire 5–0 and FFP 4–0. FFS beat RotoWire 5–1. One point ≈ 2 players a week across 220, so the
-  gaps are small.
-- **Agreement matters more than any one source (GW3–8):** a player picked by both FFS and RotoWire
-  started 90% of the time (1,233 picks). When they disagreed, FFS's pick started 55% of the time
-  (87) and RotoWire's 41% (87). With FFP too: all three agree 91%; FFS + RotoWire but not FFP 67%;
-  any two including FFP 61%; only one of three 31%.
-- **Use:** if FFS and RotoWire agree, ~0.9. When they split, lean towards FFS (about 55/45, not a
-  verdict). FFP is a tie-breaker that lags slightly (bottom in GW7 and GW8). A lone source's pick is
-  about 30%.
+- **Head to head (weeks both captured):** Curated = FFS (87.7 v 87.7, 6–5 in weeks). Curated beat RotoWire 7–2
+  and FFP 8–0–1. FFS beat RotoWire 7–3 and FFP 7–2. One point ≈ 2 players a week across 220.
+- **Agreement (GW3–12):** FFS + RotoWire both → 90% start (2,040 picks). When they split, FFS's pick 53%,
+  RotoWire's 46% (160 each) — closer than at GW8 (55/41). With FFP: all three 91%; FFS + RotoWire but not FFP
+  71%; FFS + FFP 66%; RotoWire + FFP 53%; one of three 33% — a lone FFP pick only **21%** (94), lone FFS 43%,
+  lone RotoWire 39%.
+- **Use:** FFS and RotoWire agree → ~0.9. Split → lean FFS only slightly (~0.53/0.47). FFP stays as a
+  tie-breaker (it moves a split ~10 pts toward the side it backs) but never on its own: a lone FFP pick ≈ 0.2.
+  FFP is consistently bottom (84.8), so it stays a cross-check, not a main source. Re-check ~GW19.
 
 ## History
 - **GW3 scored** (from the ledger): Curated 90.9%, FFS 90.5%, RotoWire 89.1%, FFP 89.1%.

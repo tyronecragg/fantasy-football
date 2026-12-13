@@ -83,8 +83,8 @@ def player_market(df, calibrate=False, roster_names=None, knots=None):
 def yellow_market(df, roster_names=None, improved=False):
     """Booking CSV: match_name, date, player_name, odds_decimal.
 
-    Bet365-sourced and collected by hand, so names are resolved independently of the
-    roster-side name_mappings the Betway markets rely on: the Bet365-only mapping first
+    Ladbrokes-sourced (Bet365 originally), so names are resolved independently of the
+    roster-side name_mappings the Betway markets rely on: the card-only mapping first
     (genuine spelling/form differences), then an accent/case-insensitive match to the roster,
     so a stray accent can't silently drop a card. Improved mode only — parity keeps the exact
     passthrough and the MARGIN_PLAYER divisor so its output stays byte-identical. The card
@@ -93,7 +93,7 @@ def yellow_market(df, roster_names=None, improved=False):
     margin = config.MARGIN_PLAYER
     if improved:
         margin = config.MARGIN_CARD
-        names_col = names.apply_bet365_names(names_col)
+        names_col = names.apply_card_names(names_col)
         if roster_names is not None:
             names_col = names.resolve_to_roster(names_col, roster_names)
     return pd.DataFrame({
@@ -152,6 +152,16 @@ def f2_yellow_market(df):
     })
 
 
+def _f3_market(sportsbet, key, builder):
+    """F3 (gameweek after next) team market from its optional file; empty -> an empty frame with
+    the builder's columns, so every F3 lookup is NaN and the model projects F3 as before."""
+    raw = sportsbet.get(key, pd.DataFrame())
+    if raw is None or raw.empty or raw.shape[1] < 4:
+        cols = ["team", "prob"] if builder is clean_sheet_market else ["team", "prob2", "prob4"]
+        return pd.DataFrame(columns=cols)
+    return builder(raw)
+
+
 def _without_f1_duplicate(f1_raw, f2_raw, label):
     """A single-gameweek scrape used to make the old Sportsbet scraper write the F1 odds into the F2
     files verbatim (tail(20) of a 20-row frame). Wrong-fixture odds are worse than no
@@ -180,5 +190,7 @@ def build_all(sportsbet, inputs, dedup_f2=True, calibrate=None, roster_names=Non
         "gk_saves": gk_saves_market(sportsbet["gk_saves"]),
         "f2_clean_sheet": clean_sheet_market(f2_cs),
         "f2_concede": concede_market(f2_tg, derive_missing4=dedup_f2),
+        "f3_clean_sheet": _f3_market(sportsbet, "f3_clean_sheet", clean_sheet_market),
+        "f3_concede": _f3_market(sportsbet, "f3_team_goals", lambda d: concede_market(d, derive_missing4=dedup_f2)),
         "f2_yellow": f2_yellow_market(inputs["f2_yellow"]),
     }

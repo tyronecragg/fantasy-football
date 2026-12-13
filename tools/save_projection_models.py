@@ -71,6 +71,14 @@ def _prep(df, feats):
 # (saves3: 123 keepers, a one-tree fit) keeps the existing model file instead.
 TRAIN_SEASONS = ("2025-2026", config.SEASON)
 MIN_TREES = 20
+# 2026-11-30: tree count by CROSS-VALIDATION for these stats - for each of the last CV_WEEKS resolved current-season
+# weeks v, train on everything before v and early-stop on v; take the MEDIAN best tree count, then refit on ALL
+# resolved rows (the newest week included) with that fixed count. Leak-free test, 2026-27 target weeks 9-13, served
+# value vs the one-week early stop: clean_sheet MSE -8.4%, score1 -7.7%, yellow -4.3% (player bootstrap P = 1.00
+# each, rank match up). saves3 (-1.5%, P 0.86) and concede2 (+2.9%, one bad week) were not clear wins -> stay on
+# the one-week early stop. Early-stopping on the last 3 weeks POOLED (dropping them from training) lost everywhere.
+CV_TREE_STATS = {"clean_sheet", "score1", "yellow"}
+CV_WEEKS = 3
 
 
 def train_one(stat, params):
@@ -87,6 +95,20 @@ def train_one(stat, params):
         cut = weeks[-VAL_WEEKS]
         tr, va = df["gw_from"] < cut, df["gw_from"] >= cut
     p = {**FIXED, **params, "num_leaves": 2 ** params["max_depth"] - 1}
+    if stat in CV_TREE_STATS and cur.any():
+        weeks = sorted(df.loc[cur, "gw_to"].unique())[-CV_WEEKS:]
+        best = []
+        for v in weeks:                      # train on everything resolved before v, early-stop on v
+            vv = cur & (df["gw_to"] == v)
+            tv = ~cur | (df["gw_to"] < v)
+            m = lgb.LGBMRegressor(**p).fit(X[tv], y[tv], eval_set=[(X[vv], y[vv])], eval_metric="l2",
+                                           callbacks=[lgb.early_stopping(50, verbose=False)])
+            best.append(max(int(m.best_iteration_ or 1), 1))
+        n = int(np.median(best))
+        allr = ~(cur & (df["gw_to"] > weeks[-1]))
+        model = lgb.LGBMRegressor(**{**p, "n_estimators": n}).fit(X[allr], y[allr])
+        print(f"  {stat}: CV tree counts {dict(zip(map(int, weeks), best))} -> median {n}, refit on all resolved rows")
+        return model, n, int(allr.sum()), 0
     model = lgb.LGBMRegressor(**p)
     model.fit(X[tr], y[tr], eval_X=X[va], eval_y=y[va], eval_metric="l2",   # squared error (was l1 until 2026-10-23)
               callbacks=[lgb.early_stopping(50, verbose=False)])

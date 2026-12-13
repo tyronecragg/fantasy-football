@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5
+Coventry City vs. Ipswich Town,2026-12-01T20:00:00,Coventry City,Ipswich Town,1.94,1.71,,,1.94,1.71,,
+Coventry City vs. Ipswich Town,2026-12-01T20:00:00,Ipswich Town,Coventry City,2.06,1.63,,,2.06,1.63,,
+Chelsea vs. Crystal Palace,2026-12-02T19:30:00,Chelsea,Crystal Palace,1.43,2.5,4.1,1.17,1.43,2.5,4.1,1.17
+Chelsea vs. Crystal Palace,2026-12-02T19:30:00,Crystal Palace,Chelsea,2.75,1.35,,,2.75,1.35,,
+Hull City vs. Nottingham Forest,2026-12-02T19:30:00,Hull City,Nott'm Forest,2.85,1.34,,,2.85,1.34,,
+Hull City vs. Nottingham Forest,2026-12-02T19:30:00,Nott'm Forest,Hull City,1.93,1.72,,,1.93,1.72,,
+Liverpool FC vs. Sunderland AFC,2026-12-02T19:30:00,Liverpool,Sunderland,1.33,2.85,3.5,1.23,1.33,2.85,3.5,1.23
+Liverpool FC vs. Sunderland AFC,2026-12-02T19:30:00,Sunderland,Liverpool,4.3,1.16,,,4.3,1.16,,
+Manchester City vs. Leeds United,2026-12-02T19:30:00,Man City,Leeds,1.54,2.22,,,1.54,2.22,,
+Manchester City vs. Leeds United,2026-12-02T19:30:00,Leeds,Man City,2.85,1.33,,,2.85,1.33,,
+Aston Villa vs. Everton FC,2026-12-02T20:15:00,Aston Villa,Everton,1.77,1.87,,,1.77,1.87,,
+Aston Villa vs. Everton FC,2026-12-02T20:15:00,Everton,Aston Villa,2.55,1.42,,,2.55,1.42,,
+AFC Bournemouth vs. Brighton,2026-12-02T20:15:00,Bournemouth,Brighton,1.81,1.82,,,1.81,1.82,,
+AFC Bournemouth vs. Brighton,2026-12-02T20:15:00,Brighton,Bournemouth,2.26,1.52,,,2.26,1.52,,
+Brentford FC vs. Arsenal,2026-12-02T20:15:00,Brentford,Arsenal,2.75,1.36,,,2.75,1.36,,
+Brentford FC vs. Arsenal,2026-12-02T20:15:00,Arsenal,Brentford,1.78,1.86,,,1.78,1.86,,
+Newcastle United vs. Manchester United,2026-12-02T20:15:00,Newcastle,Man Utd,1.71,1.93,,,1.71,1.93,,
+Newcastle United vs. Manchester United,2026-12-02T20:15:00,Man Utd,Newcastle,1.89,1.75,,,1.89,1.75,,
+Tottenham vs. Fulham FC,2026-12-03T20:00:00,Spurs,Fulham,1.68,1.98,,,1.68,1.98,,
+Tottenham vs. Fulham FC,2026-12-03T20:00:00,Fulham,Spurs,3.2,1.27,,,3.2,1.27,,

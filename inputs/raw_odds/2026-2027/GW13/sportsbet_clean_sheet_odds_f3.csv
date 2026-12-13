@@ -1,0 +1,21 @@
+match_name,date,team_name,clean_sheet_yes,clean_sheet_no
+Fulham FC vs. Brentford FC,2026-12-12T15:00:00,Fulham,4.0,1.18
+Fulham FC vs. Brentford FC,2026-12-12T15:00:00,Brentford,3.35,1.25
+Ipswich Town vs. Newcastle United,2026-12-12T15:00:00,Ipswich Town,4.3,1.15
+Ipswich Town vs. Newcastle United,2026-12-12T15:00:00,Newcastle,3.45,1.24
+Liverpool FC vs. Leeds United,2026-12-12T15:00:00,Liverpool,2.75,1.35
+Liverpool FC vs. Leeds United,2026-12-12T15:00:00,Leeds,4.8,1.12
+Manchester City vs. Chelsea,2026-12-12T17:30:00,Man City,2.85,1.33
+Manchester City vs. Chelsea,2026-12-12T17:30:00,Chelsea,5.8,1.08
+Arsenal vs. AFC Bournemouth,2026-12-13T14:00:00,Arsenal,2.19,1.55
+Arsenal vs. AFC Bournemouth,2026-12-13T14:00:00,Bournemouth,4.8,1.12
+Brighton vs. Everton FC,2026-12-13T14:00:00,Brighton,2.45,1.45
+Brighton vs. Everton FC,2026-12-13T14:00:00,Everton,4.7,1.13
+Sunderland AFC vs. Nottingham Forest,2026-12-13T14:00:00,Sunderland,3.3,1.26
+Sunderland AFC vs. Nottingham Forest,2026-12-13T14:00:00,Nott'm Forest,2.85,1.34
+Coventry City vs. Aston Villa,2026-12-13T16:30:00,Coventry City,5.0,1.11
+Coventry City vs. Aston Villa,2026-12-13T16:30:00,Aston Villa,3.05,1.29
+Crystal Palace vs. Manchester United,2026-12-13T19:00:00,Crystal Palace,5.0,1.11
+Crystal Palace vs. Manchester United,2026-12-13T19:00:00,Man Utd,3.3,1.25
+Hull City vs. Tottenham,2026-12-14T20:00:00,Hull City,5.0,1.11
+Hull City vs. Tottenham,2026-12-14T20:00:00,Spurs,2.5,1.43

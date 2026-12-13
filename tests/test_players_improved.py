@@ -64,9 +64,9 @@ def test_f2_clean_sheet_uses_factor_baseline(master):
     assert np.isclose(row["F2 Clean Sheet"], min(max(expected, 0.0), 1.0))
 
 
-def test_score_curves_are_poisson_in_improved_mode(master):
+def test_score_curves_use_brace_curve_in_improved_mode(master):
     got = master["F3 Score 2+"]
-    expected = model.poisson_score2(master["F3 Score 1+"])
+    expected = model.brace_score2(master["F3 Score 1+"])
     pd.testing.assert_series_equal(got, expected, check_names=False)
 
 

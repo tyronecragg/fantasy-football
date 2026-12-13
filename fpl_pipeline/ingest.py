@@ -102,7 +102,16 @@ def _merge_external_prior(prior):
     path = config.EXTERNAL_DC_PRIOR
     if not os.path.exists(path):
         return prior
-    ext = pd.read_csv(path).dropna(subset=["dc90"]).drop_duplicates(subset="name").set_index("name")
+    ext = pd.read_csv(path).dropna(subset=["dc90"])
+    # same name fixes as the roster (name_mappings, then the card mappings that carry the external-league
+    # spellings, then accent-folding): 'Kaine Andrews' was silently missing 'Kai Andrews' (2026-12-13)
+    from .names import apply_card_names, resolve_to_roster
+    ext["name"] = apply_card_names(_apply_name_changes(ext["name"]))
+    try:
+        ext["name"] = resolve_to_roster(ext["name"], list(load_fpl_players()["name"]))
+    except Exception:
+        pass
+    ext = ext.drop_duplicates(subset="name").set_index("name")
     new = ext[~ext.index.isin(prior.index)][["minutes", "team", "dc90"]]
     keep = [c for c in ["minutes", "team", "dc90", "starts", "start_minutes", "full_starts"] if c in prior.columns]
     return pd.concat([prior[keep], new]) if len(new) else prior
@@ -217,6 +226,56 @@ def load_defensive_contributions():
             .sort_values("name")
             .reset_index(drop=True)
         )
+    out["opp_index"] = load_dc_opponent_index(config.FPL_DATA_DIR)
+    return out
+
+
+def load_dc_opponent_index(data_dir):
+    """{position: Series(team -> index)}: how much DefCon players of that position produce AGAINST each
+    team this season, relative to the league (1.10 = 10% more than average), shrunk toward 1.0 with
+    config.DC_OPPONENT_SHRINK_MATCHES pseudo-matches. Per-match components (FPL definition: DEF = CBIT,
+    MID = CBIT + recoveries), every player with minutes. {} when the per-match files are missing."""
+    import glob, re
+    k = float(getattr(config, "DC_OPPONENT_SHRINK_MATCHES", 6))
+    try:
+        pl = pd.read_csv(os.path.join(data_dir, "players.csv"))
+        teams = pd.read_csv(os.path.join(data_dir, "teams.csv")).set_index("code")["name"]
+        rows = []
+        for gdir in glob.glob(os.path.join(data_dir, "By Gameweek", "GW*")):
+            mp, pp = os.path.join(gdir, "matches.csv"), os.path.join(gdir, "playermatchstats.csv")
+            if not (os.path.exists(mp) and os.path.exists(pp)):
+                continue
+            mt = pd.read_csv(mp)
+            mt = mt[mt["match_id"].astype(str).str.contains("-prem-")
+                    & (mt["finished"].astype(str).str.lower() == "true")]
+            if mt.empty:
+                continue
+            p = pd.read_csv(pp, usecols=["player_id", "match_id", "minutes_played", "tackles", "interceptions",
+                                         "blocks", "clearances", "recoveries"])
+            rows.append(p.merge(mt[["match_id", "home_team", "away_team"]], on="match_id"))
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"  DefCon opponent index skipped: {exc}")
+        return {}
+    if not rows:
+        return {}
+    d = pd.concat(rows).drop_duplicates(["player_id", "match_id"])
+    d = d[d["minutes_played"] > 0].merge(pl[["player_id", "team_code", "position"]], on="player_id", how="left")
+    d["pos"] = d["position"].map(config.POSITION_MAP)
+    home, away = d["team_code"] == d["home_team"], d["team_code"] == d["away_team"]
+    d = d[home | away].copy()                                   # drops rows a mid-season mover can't place
+    d["opp"] = _apply_team_names(d["away_team"].where(home[home | away], d["home_team"]).astype(int).map(teams))
+    comp = d[["tackles", "interceptions", "blocks", "clearances"]].fillna(0).sum(axis=1)
+    d["dc"] = comp + d["recoveries"].fillna(0).where(d["pos"] != "DEF", 0)
+    d["m"] = d["minutes_played"].clip(0, 90)
+    out = {}
+    for pos in ("DEF", "MID"):
+        x = d[d["pos"] == pos]
+        if x.empty or x["m"].sum() <= 0:
+            continue
+        lg = x["dc"].sum() / x["m"].sum() * 90
+        vs = x.groupby("opp").agg(dc=("dc", "sum"), m=("m", "sum"), n=("match_id", "nunique"))
+        idx = (vs["dc"] / vs["m"] * 90) / lg
+        out[pos] = ((vs["n"] * idx + k) / (vs["n"] + k)).rename("index")
     return out
 
 
@@ -232,13 +291,24 @@ SPORTSBET_FILES = {
     "gk_saves": "sportsbet_goalkeeper_saves_odds.csv",
     "f2_clean_sheet": "sportsbet_clean_sheet_odds_f2.csv",
     "f2_team_goals": "sportsbet_team_goals_odds_f2.csv",
+    "f3_wdw": "sportsbet_win_draw_win_odds_f3.csv",
+    "f3_clean_sheet": "sportsbet_clean_sheet_odds_f3.csv",
+    "f3_team_goals": "sportsbet_team_goals_odds_f3.csv",
 }
+# F3 files are optional: absent (older checkouts, tests) -> empty frame -> F3 stays model-projected
+OPTIONAL_SPORTSBET = {"f3_wdw", "f3_clean_sheet", "f3_team_goals"}
 
 
 def load_sportsbet(base_dir=None):
     base_dir = base_dir or config.SPORTSBET_DIR
-    return {key: read_csv_tolerant(os.path.join(base_dir, fname))
-            for key, fname in SPORTSBET_FILES.items()}
+    out = {}
+    for key, fname in SPORTSBET_FILES.items():
+        path = os.path.join(base_dir, fname)
+        if key in OPTIONAL_SPORTSBET and not os.path.exists(path):
+            out[key] = pd.DataFrame()
+        else:
+            out[key] = read_csv_tolerant(path)
+    return out
 
 
 # Optional inputs: absent file -> empty frame with these columns (no error)

@@ -33,6 +33,17 @@ YELLOW_CALIBRATION = 0.85
 # calibration shrinking the small 2+ numbers, which is provisional for 2+ markets (see #25).
 ASSIST2_RATIO = 0.088
 
+# 2+ GOALS (braces) when no bookmaker 2+ price exists (Betway has none in 2026-27): P(2+) = a x
+# poisson_score2(P1)^b on the CALIBRATED anytime chance (model.brace_score2), used for F1 and F2-F8.
+# Replaces (2026-12-12) two biased paths: F1 = longshot curve applied to Poisson off the RAW anytime
+# price (2026-27, 2,585 player-games of 60+ min: 14.9 braces predicted vs 27; 15-35% anytime band 7 vs 17,
+# P ~0.001) and F2-F8 = plain Poisson off the calibrated chance (1.4x over in 2026-27, 1.7x in 2025-26).
+# Fitted on both seasons by log loss (walk-forward on 2026-27: 22.8 vs 27, every anytime band close,
+# log loss P .81, Brier a coin flip). Cuts the very top (anytime 60%: F1 .234 -> .162) on thin evidence
+# (22 games at 45%+ in 2026-27). Real Ladbrokes 2+ prices run ~2x actual, so not usable without a fit.
+# Re-check ~GW19 (scratch tails*.py; TODO). None = plain Poisson.
+BRACE_CURVE = (0.75, 1.05)
+
 # Longshot calibration for PLAYER attacking markets (goalscorer / 2+ goals / assists).
 # A flat MARGIN_PLAYER cannot be right: the total load on Betway's goalscorer market
 # measures ~3.5x (tools/margin_goals.py) while the favourite's price is already near fair,
@@ -45,6 +56,8 @@ ASSIST2_RATIO = 0.088
 # multiplier), interpolated in log-probability space and clamped monotone so ranking is
 # preserved. Set to None to disable.
 #
+# Re-tested 2026-11-18 on 2026-27 GW1-10 (1,851 genuine-priced player-games, 60+ min): this curve beat raw,
+# half and 3/4 strength and a walk-forward refit; a top-band trim was a coin flip (59%) - kept as is.
 # PROVISIONAL — see the "Longshot calibration" section of README.md for what is still
 # outstanding before this should be trusted for anything but experimentation.
 LONGSHOT_FLOOR = 0.15        # never shrink below this; a fitted 0.00 would say "impossible"
@@ -69,7 +82,11 @@ LONGSHOT_CALIBRATION = [
 # curve is now a light trim there and nothing above 8%: pooled 1.05x, bands 1.03 / 0.88 / 1.01 / 1.19 /
 # 1.03. (The >30% band reads 1.7x over on 14 rows / 3 assists - too thin to act on.) The old half curve
 # was: [(p, round(m ** 0.5, 3)) for p, m in LONGSHOT_CALIBRATION]. Re-check ~GW9.
-LONGSHOT_CALIBRATION_ASSIST = [(0.04, 0.80), (0.08, 1.00)]
+# 2026-11-18, GW1-10 (1,840 player-games of 60+ min, genuine prices): the 12-25% raw bands ran 1.21x /
+# 1.25x over (778 rows) and the pool 1.12x. A trim of x0.85 from 15% up (fitted walk-forward each week
+# GW4-10 on prior weeks only: x0.77-0.88 every week) beat the old curve on Brier/log loss (81% of
+# bootstrap resamples) and brings the pool to 0.99x. Was [(0.04, 0.80), (0.08, 1.00)]. Re-check ~GW16.
+LONGSHOT_CALIBRATION_ASSIST = [(0.04, 0.80), (0.08, 1.00), (0.09, 1.00), (0.15, 0.85)]
 # The ARCHIVE stores each week's F1 Assist as calibrated AT THE TIME, and the forward assist factor is a
 # trailing median over those weeks (history.season_weekly_factors) - so every change of curve would leave
 # the median anchored to the old regime for the rest of the season. The archive is never rewritten;
@@ -79,6 +96,7 @@ LONGSHOT_CALIBRATION_ASSIST = [(0.04, 0.80), (0.08, 1.00)]
 ASSIST_CURVE_REGIMES = [
     ("2026-2027", 1, 3, LONGSHOT_CALIBRATION),                                             # full goals curve
     ("2026-2027", 4, 5, [(p, round(m ** 0.5, 3)) for p, m in LONGSHOT_CALIBRATION]),      # half strength
+    ("2026-2027", 6, 10, [(0.04, 0.80), (0.08, 1.00)]),                                   # bottom trim only
 ]
 MARGIN_WDW = 1.03      # win-draw-win
 MARGIN_SEASON = 1.08   # title / relegation / top-6
@@ -142,7 +160,10 @@ PROJECTION_MODEL_STATS = {"clean_sheet": "Clean Sheet", "concede2": "Concede 2+ 
 # pure model. Three one-week leak-free folds (2026-27 gw_to 5-7, models retrained on 2025-26 + earlier 2026-27):
 # clean_sheet pure 0.0251 -> 0.0233 at w=0.75 (-7%); concede2 0.0340 -> 0.0309 at 0.65 (-9%); saves3 0.0652 ->
 # 0.0631 at 0.80 (-3%). Stats absent here are served pure. Re-fit with the models.
-DEFENSIVE_MODEL_WEIGHT = {"clean_sheet": 0.75, "concede2": 0.65, "saves3": 0.80}
+# 2026-11-30 (GBMs retrained on data to GW13): leak-free walk-forward, target weeks 11-13 (14k rows/stat): the
+# models earned more weight as current-season data grew - squared error clean_sheet .00144 -> .00133 at 0.90,
+# concede2 .00246 -> .00222, saves3 .00457 -> .00443 (all P >= .98); curves flat 0.9-1.0, so 0.90 not the top.
+DEFENSIVE_MODEL_WEIGHT = {"clean_sheet": 0.90, "concede2": 0.90, "saves3": 0.90}
 # STACKED stats (2026-09-02): the GBM does not beat the F1-blend on its own for goals / yellow, but
 # w*model + (1-w)*blend does - like-for-like walk-forward with player bootstrap
 # (tools/assist_walkforward.py, set E: rating win/opp + expected goals + the baseline as a feature +
@@ -150,7 +171,9 @@ DEFENSIVE_MODEL_WEIGHT = {"clean_sheet": 0.75, "concede2": 0.65, "saves3": 0.80}
 # yellow stack -7.1% (P=1.00). Weights = the VAL-fitted stack weights; re-checked 2026-10-17 on 2026-27 folds
 # after the retrain (score1 best 0.65, yellow flat 0.60-0.70) - unchanged. Assists are NOT stacked: the
 # in-season gain (~+2.5%) reversed on the cross-season fold (-4% to -18%).
-PROJECTION_STACK = {"score1": ("Score 1+", 0.65), "yellow": ("Yellow Card", 0.70)}
+# 2026-11-30 re-check (same folds as above): yellow 0.70 -> 0.90 (.00194 -> .00185, P=1.00, rank .770 -> .78);
+# score1 0.65 -> 0.75 (smaller win, P=.90, rank +.002; curve flat 0.7-0.8).
+PROJECTION_STACK = {"score1": ("Score 1+", 0.75), "yellow": ("Yellow Card", 0.90)}
 # A stack is only applied once the season archive holds this many real weeks (yellow leans on
 # 10-week odds form and had no cross-season fold to prove itself; goals passed that fold, so 0).
 PROJECTION_STACK_MIN_WEEKS = {"score1": 0, "yellow": 6}
@@ -278,6 +301,16 @@ DC_FAVOURITE_CURVE = {"DEF": (0.50, 0.85, 0.65), "MID": (0.55, 0.85, 0.91)}
 # upcoming fixture's multiplier is then applied to that neutral-fixture rate. Prior-season rates use the
 # prior club. No PL matches for a team (Championship/foreign priors) -> 1.0. False = no neutralisation.
 DC_NEUTRALISE_FIXTURE_MIX = True
+# Opponent effect, ON since 2026-12-13 (Tyrone: add it at 95%). Each fixture's DC rate is also scaled by
+# (opponent index) ** strength, where the index is how much DefCon that position produces AGAINST the
+# opponent this season vs the league, shrunk with DC_OPPONENT_SHRINK_MATCHES pseudo-matches
+# (ingest.load_dc_opponent_index). Three-season walk-forward (tools/dc_threeseason_*, 13,847 starts):
+# better than live with 95% confidence overall (DEF 96%), better in 2024-25 and 2025-26 but slightly
+# worse in 2026-27 so far; strengths picked walk-forward. Typical change ~0.03 pts per player-week.
+# Correcting history for opponents already faced was tested too - no gain (schedules average out).
+# FWD: untested, no effect. {} = off. Re-check at season end.
+DC_OPPONENT_STRENGTH = {"DEF": 0.75, "MID": 0.5}
+DC_OPPONENT_SHRINK_MATCHES = 6
 
 # Predicted match odds (F2 fallback + F3-F8): win_pred and opp_win_pred are fitted INDEPENDENTLY,
 # so the implied draw (1 - win - opp) is an unconstrained residual that balloons when both fits

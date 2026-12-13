@@ -16,7 +16,7 @@ fill + upsert, and mark the bookings market REAL in the provenance manifest.
 
 Names arrive as 'Surname Given...' (and occasionally already 'Given Surname'); each is resolved
 by trying candidate word-orders against the roster, then the shared card name-map
-(inputs/bet365_name_mappings.csv) and an accent/case match. The two teams in a match are inferred
+(inputs/card_name_mappings.csv) and an accent/case match. The two teams in a match are inferred
 from the resolved players themselves, so no team-name parsing is needed. Upserts by player: the
 pipeline never reads match_name, so only the player and price matter.
 """
@@ -47,6 +47,34 @@ FETCH_HEADERS = {
 }
 ROSTER_CSV = os.path.join(config.OUTPUTS_DIR, "fpl_players.csv")
 MIN_PLAYERS = 8   # fewer resolved than this -> treat the match as incomplete, leave it synthetic
+UNMATCHED_CSV = os.path.join(config.OUTPUTS_DIR, "card_unmatched.csv")
+SUSPECT_SIMILARITY = 0.80   # closest-roster similarity at/above which an unmatched name is flagged loudly
+
+
+def _unmatched_report(unmatched, ros, write=True):
+    """Closest roster player (same two clubs as the match, both name orders) for every unmatched card
+    name; written to outputs/card_unmatched.csv so a misspelt real player is visible after the run, not
+    only in the console (he otherwise just gets the match's longest price). Returns the frame."""
+    import difflib
+    by_team = ros.groupby("team")["name"].apply(list).to_dict()
+    out = []
+    for match, raw in sorted(set(unmatched)):
+        home, _, away = match.partition(" v ")
+        pool = [n for t, ns in by_team.items() for n in ns
+                if names._norm(t) in (names._norm(home), names._norm(away))
+                or names._norm(home) in names._norm(t) or names._norm(away) in names._norm(t)] or list(ros["name"])
+        best, score = "", 0.0
+        for cand in candidates(raw):
+            for n in pool:
+                s = difflib.SequenceMatcher(None, names._norm(cand), names._norm(n)).ratio()
+                if s > score:
+                    best, score = n, s
+        out.append({"match": match, "ladbrokes_name": raw, "closest_roster": best,
+                    "similarity": round(score, 3)})
+    df = pd.DataFrame(out).sort_values("similarity", ascending=False)
+    if write:
+        df.to_csv(UNMATCHED_CSV, index=False)
+    return df
 
 MATCH_SPLIT = 'event-name prematch-name"><span>'
 TEAMS_RE = re.compile(r"^([^<]+)</span><span>([^<]+)</span>")
@@ -87,7 +115,7 @@ def make_resolver(roster_names):
 
     def resolve(raw):
         for cand in candidates(raw):
-            mapped = names.apply_bet365_names(pd.Series([cand])).iloc[0]
+            mapped = names.apply_card_names(pd.Series([cand])).iloc[0]
             hits = norm_map.get(names._norm(mapped))
             if hits and len(hits) == 1:
                 return hits[0]
@@ -179,7 +207,12 @@ def main():
         if not matches:
             sys.exit("Fetched OK but no yellow-card market found (endpoint or betId 12064 changed?).")
 
-    ros = pd.read_csv(ROSTER_CSV)
+    try:                                        # live roster, so new signings resolve before the next pipeline run
+        from fpl_pipeline import ingest
+        ros = ingest.load_fpl_players()[["name", "team"]]
+    except Exception as e:
+        print(f"  note: live roster unavailable ({e}) - using {os.path.basename(ROSTER_CSV)}")
+        ros = pd.read_csv(ROSTER_CSV)
     resolve = make_resolver(list(ros["name"]))
     team_players = ros.groupby("team")["name"].apply(list).to_dict()
 
@@ -188,7 +221,7 @@ def main():
         resolved = []
         for raw, odds in players:
             hit = resolve(raw)
-            (resolved.append((hit, odds)) if hit else unmatched.append(raw))
+            (resolved.append((hit, odds)) if hit else unmatched.append((f"{home} v {away}", raw)))
         label = f"{home} v {away}"
         if len(resolved) < MIN_PLAYERS:
             print(f"  SKIP  {label:40} incomplete ({len(resolved)} players) -> stays synthetic")
@@ -209,11 +242,18 @@ def main():
               f"({', '.join(two_teams)})")
 
     if unmatched:
-        uniq = sorted(set(unmatched))
-        print(f"\n  UNMATCHED ({len(uniq)}) - non-FPL depth, or a spelling needing a mapping:")
-        for u in uniq:
-            print(f"    {u}")
-        print("  If any SHOULD be an FPL player, add a row to inputs/bet365_name_mappings.csv and re-run.")
+        miss = _unmatched_report(unmatched, ros, write=not args.dry_run)
+        print(f"\n  UNMATCHED ({len(miss)}) - non-FPL depth, or a spelling needing a mapping "
+              + ("" if args.dry_run else f"(saved to {os.path.relpath(UNMATCHED_CSV)})") + ":")
+        for r in miss.itertuples():
+            print(f"    {r.ladbrokes_name:32} closest: {r.closest_roster} ({r.similarity:.2f})")
+        sus = miss[miss["similarity"] >= SUSPECT_SIMILARITY]
+        if len(sus):
+            print(f"\n  !! POSSIBLE MISSPELLED FPL PLAYERS ({len(sus)}) - these roster players got the match's "
+                  "LONGEST price (game-max fill), not their own:")
+            for r in sus.itertuples():
+                print(f"     {r.ladbrokes_name!r} -> {r.closest_roster!r} ({r.match})")
+        print("  If any SHOULD be an FPL player, add a row to inputs/card_name_mappings.csv and re-run.")
 
     new = pd.DataFrame({"match_name": "Ladbrokes GW", "date": "",
                         "player_name": list(rows), "odds_decimal": list(rows.values())})

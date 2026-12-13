@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5
+Brentford FC vs. Newcastle United,2026-12-19T12:30:00,Brentford,Newcastle,1.57,2.16,,,1.57,2.16,,
+Brentford FC vs. Newcastle United,2026-12-19T12:30:00,Newcastle,Brentford,2.34,1.49,,,2.34,1.49,,
+AFC Bournemouth vs. Coventry City,2026-12-19T15:00:00,Bournemouth,Coventry City,1.43,2.5,4.1,1.17,1.43,2.5,4.1,1.17
+AFC Bournemouth vs. Coventry City,2026-12-19T15:00:00,Coventry City,Bournemouth,3.4,1.24,,,3.4,1.24,,
+Leeds United vs. Fulham FC,2026-12-19T15:00:00,Leeds,Fulham,1.9,1.74,,,1.9,1.74,,
+Leeds United vs. Fulham FC,2026-12-19T15:00:00,Fulham,Leeds,3.25,1.27,,,3.25,1.27,,
+Manchester City vs. Hull City,2026-12-19T15:00:00,Man City,Hull City,1.21,3.7,2.65,1.39,1.21,3.7,2.65,1.39
+Manchester City vs. Hull City,2026-12-19T15:00:00,Hull City,Man City,4.5,1.14,,,4.5,1.14,,
+Liverpool FC vs. Tottenham,2026-12-19T17:30:00,Liverpool,Spurs,1.63,2.06,,,1.63,2.06,,
+Liverpool FC vs. Tottenham,2026-12-19T17:30:00,Spurs,Liverpool,2.65,1.39,,,2.65,1.39,,
+Brighton vs. Ipswich Town,2026-12-20T14:00:00,Brighton,Ipswich Town,1.39,2.6,3.9,1.19,1.39,2.6,3.9,1.19
+Brighton vs. Ipswich Town,2026-12-20T14:00:00,Ipswich Town,Brighton,3.6,1.22,,,3.6,1.22,,
+Nottingham Forest vs. Everton FC,2026-12-20T14:00:00,Nott'm Forest,Everton,2.09,1.61,,,2.09,1.61,,
+Nottingham Forest vs. Everton FC,2026-12-20T14:00:00,Everton,Nott'm Forest,3.0,1.31,,,3.0,1.31,,
+Sunderland AFC vs. Crystal Palace,2026-12-20T14:00:00,Sunderland,Crystal Palace,2.08,1.62,,,2.08,1.62,,
+Sunderland AFC vs. Crystal Palace,2026-12-20T14:00:00,Crystal Palace,Sunderland,2.85,1.33,,,2.85,1.33,,
+Arsenal vs. Manchester United,2026-12-20T16:30:00,Arsenal,Man Utd,1.45,2.44,4.3,1.16,1.45,2.44,4.3,1.16
+Arsenal vs. Manchester United,2026-12-20T16:30:00,Man Utd,Arsenal,3.35,1.25,,,3.35,1.25,,
+Chelsea vs. Aston Villa,2026-12-21T20:00:00,Chelsea,Aston Villa,1.66,2.0,,,1.66,2.0,,
+Chelsea vs. Aston Villa,2026-12-21T20:00:00,Aston Villa,Chelsea,2.31,1.5,,,2.31,1.5,,

@@ -54,7 +54,7 @@ def _xp_pre_future(m, w, ow, home):
     for key, fcol in STAT_FACTORS.items():
         s[key] = (m[fcol] * model.baseline(key, w, ow, pos, home)).clip(lower=0)
     s["score1"] = s["score1"].clip(upper=0.95)
-    s["score2"], s["score3"] = model.poisson_score2(s["score1"]), model.poisson_score3(s["score1"])
+    s["score2"], s["score3"] = model.brace_score2(s["score1"]), model.poisson_score3(s["score1"])
     s["assist2"] = s["assist"] * config.ASSIST2_RATIO
     s["dc_def"] = m["F1 Defensive Contribution - DEF"]
     s["dc_mid"] = m["F1 Defensive Contribution - MID"]

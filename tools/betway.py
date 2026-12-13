@@ -4,6 +4,10 @@
     python tools/betway.py --har betway.har # parse a saved capture instead
     python tools/betway.py --dry-run        # show what WOULD be written
 
+F1/F2 are assigned from the pipeline's own schedule (inputs/fixtures.csv, current + next GW), so
+leftover matches from the gameweek in play (after rolling mid-week) and later gameweeks are
+ignored automatically - no --skip-fixture needed. --no-schedule restores the kickoff-order split.
+
 Why Betway rather than Sportsbet or bet365:
   * plain `requests` works — no VPN, no TLS impersonation, no browser, no session token
     (bet365 gates its content APIs behind a WebSocket-bound token; Sportsbet 403s from
@@ -103,9 +107,14 @@ def player_name(raw):
 
 
 def get(path, **params):
-    r = requests.get(f"{BASE}/{path}", params={**COMMON, **params}, headers=HEADERS, timeout=30)
-    r.raise_for_status()
-    return r.json() if r.content else {}
+    for attempt in range(1, 5):          # Betway's API throws brief 502/503/504s while the site stays up
+        r = requests.get(f"{BASE}/{path}", params={**COMMON, **params}, headers=HEADERS, timeout=30)
+        if r.status_code in (502, 503, 504) and attempt < 4:
+            print(f"  Betway {r.status_code} on {path} (attempt {attempt}); retrying in {5 * attempt}s")
+            time.sleep(5 * attempt)
+            continue
+        r.raise_for_status()
+        return r.json() if r.content else {}
 
 
 def fixtures(limit=None, region="england", league="premier-league"):
@@ -160,6 +169,57 @@ def fixtures(limit=None, region="england", league="premier-league"):
 
 
 PER_GW = 10        # a Premier League gameweek is ten fixtures
+
+
+def schedule_pairings(n=2):
+    """F1, F2 (and with n=3, F3) pairings from inputs/fixtures.csv's first Opponent columns (the
+    current, next and following gameweek of the rolled window), or Nones if unavailable."""
+    fpath = os.path.join(config.ROOT, "inputs", "fixtures.csv")
+    if not os.path.exists(fpath):
+        return (None,) * n
+    cols = [c for c in pd.read_csv(fpath, nrows=0).columns if c.endswith("Opponent")] + [None] * n
+    return tuple(_scheduled_pairings(c) if c else None for c in cols[:n])
+
+
+def assign_by_schedule(rows, f1_pairs, f2_pairs, f3_pairs=None):
+    """Tag each fixture F1/F2 by the pipeline's OWN schedule (inputs/fixtures.csv), not by
+    kickoff position: a match is F1 if its pairing is in the current gameweek, F2 if in the next,
+    otherwise it is ignored (a leftover earlier-GW match Betway still lists, or a later GW). No
+    --skip-fixture needed mid-gameweek, and a later gameweek can't creep into the F2 block.
+    F3 (the gameweek after next) is tagged too when f3_pairs is given: Betway prices its team
+    markets (1X2, clean sheets, team goals) and they land in the *_f3 files.
+    Returns (gw_of, ordered_rows) like assign_f1_f2: the F1 block first, then F2, then F3."""
+    f1, f2, f3, ignored = [], [], [], []
+    for r in rows:
+        pair = split_teams(r[1])
+        key = frozenset(pair) if all(pair) else None
+        if key is not None and key in f1_pairs:
+            f1.append(r)
+        elif key is not None and f2_pairs and key in f2_pairs:
+            f2.append(r)
+        elif key is not None and f3_pairs and key in f3_pairs:
+            f3.append(r)
+        else:
+            ignored.append(r)
+    gw_of = {label: "f1" for _, label, _ in f1}
+    gw_of.update({label: "f2" for _, label, _ in f2})
+    gw_of.update({label: "f3" for _, label, _ in f3})
+    print(f"  current GW (F1): {len(f1)} of {len(f1_pairs)} scheduled fixtures listed")
+    if f2_pairs:
+        print(f"  next GW    (F2): {len(f2)} of {len(f2_pairs)} scheduled fixtures listed"
+              + ("" if len(f2) == len(f2_pairs) else " - the rest stay model-projected until priced"))
+    if f3_pairs:
+        print(f"  GW after   (F3): {len(f3)} of {len(f3_pairs)} scheduled fixtures listed"
+              + ("" if len(f3) == len(f3_pairs) else " - the rest stay model-projected until priced"))
+    for _, label, iso in ignored:
+        print(f"  ignored (not in this window's GW schedule): {label}  [{(iso or '')[:16]}]")
+    for tag, chunk, sched in (("F1", f1, f1_pairs), ("F2", f2, f2_pairs or set())):
+        missing = sched - {frozenset(split_teams(m)) for _, m, _ in chunk}
+        if missing and tag == "F1":
+            print(f"  WARNING: F1 is missing {len(missing)} scheduled fixture(s): "
+                  + ", ".join(" v ".join(sorted(p)) for p in missing)
+                  + " - the pipeline reads the first 10 rows as F1, so check before trusting F1.")
+    return gw_of, f1 + f2 + f3
 
 
 def assign_f1_f2(rows, per_gw=PER_GW):
@@ -333,6 +393,7 @@ def collect(fixture_rows, gw_of, delay=3.0):
     player_rows = defaultdict(list)      # score1 / score2 / assist / assist2 / yellow
     team_goals, clean_sheet, saves, sot = [], [], [], []
     team_goals_f2, clean_sheet_f2 = [], []
+    team_goals_f3, clean_sheet_f3 = [], []
     ladder_scales = []
     ladder_raw = defaultdict(list)   # goals/assists ladder rungs (match, player, level, odds)
     sot_ladder_raw = []              # shots-on-target ladder rungs, likewise
@@ -355,7 +416,7 @@ def collect(fixture_rows, gw_of, delay=3.0):
         # the fixture team's first word against the market string: Betway's official names
         # ("Tottenham Hotspur", "Nottingham Forest") share no first word with the roster names
         # ("Spurs", "Nott'm Forest"), which silently dropped exactly those two clean sheets.
-        cs_bucket = clean_sheet if gw == "f1" else clean_sheet_f2
+        cs_bucket = {"f1": clean_sheet, "f2": clean_sheet_f2, "f3": clean_sheet_f3}[gw]
         for k in by_market:
             kl = k.lower()
             if "clean sheet" not in kl or "1st half" in kl or " to keep" not in kl:
@@ -395,7 +456,7 @@ def collect(fixture_rows, gw_of, delay=3.0):
                 if side.startswith(("over", "under")) and line:
                     team_tot[(tname, line.group(1))][side.split()[0]] = odds
         if any(t in (home, away) for t, _ in team_tot):
-            tg_bucket = team_goals if gw == "f1" else team_goals_f2
+            tg_bucket = {"f1": team_goals, "f2": team_goals_f2, "f3": team_goals_f3}[gw]
             for a, b in ((home, away), (away, home)):
                 row = {"Match": match, "Date": date, "Team": a, "Opponent": b}
                 # Team_Over/Under for BOTH lines first (concede_market reads cols 4-5 = 1.5,
@@ -411,7 +472,7 @@ def collect(fixture_rows, gw_of, delay=3.0):
                 tg_bucket.append(row)
 
         if gw != "f1":
-            print(f"  [F2] {match:<32} {len(rows):>5} selections, {len(by_market):>3} markets")
+            print(f"  [{gw.upper()}] {match:<32} {len(rows):>5} selections, {len(by_market):>3} markets")
             time.sleep(delay)
             continue
 
@@ -541,6 +602,10 @@ def collect(fixture_rows, gw_of, delay=3.0):
         out["clean_sheet_f2"] = pd.DataFrame(clean_sheet_f2)
     if team_goals_f2:
         out["team_goals_f2"] = pd.DataFrame(team_goals_f2)
+    if clean_sheet_f3:
+        out["clean_sheet_f3"] = pd.DataFrame(clean_sheet_f3)
+    if team_goals_f3:
+        out["team_goals_f3"] = pd.DataFrame(team_goals_f3)
     if saves:
         out["gk_saves_raw"] = pd.DataFrame(saves)
     if sot:
@@ -723,6 +788,12 @@ FILES = {"assist2": "sportsbet_two_assists_odds.csv",
 # model fallback projects F2 clean sheets / concede from the F2 win odds (see players.py).
 F2_FILES = {"clean_sheet_f2": "sportsbet_clean_sheet_odds_f2.csv",
             "team_goals_f2": "sportsbet_team_goals_odds_f2.csv"}
+# The gameweek after next (F3): Betway lists it ~10 days out with full team markets. Its 1X2 goes
+# in its OWN file (not appended to the positional F1/F2 win file). Header-only when unpriced ->
+# the pipeline's rating/model projects F3 as before.
+F3_FILES = {"wdw_f3": "sportsbet_win_draw_win_odds_f3.csv",
+            "clean_sheet_f3": "sportsbet_clean_sheet_odds_f3.csv",
+            "team_goals_f3": "sportsbet_team_goals_odds_f3.csv"}
 
 # Betway prices whole matches at a time, so a partial scrape must NOT wipe the synthetic rows for
 # the matches it didn't price. Upsert each market: real where Betway prices it, synthetic
@@ -834,6 +905,15 @@ def write(frames, dry_run=False, current_matches=None):
             print(f"  WRITE  {fname:<40} {len(frames[key]):>5} rows  (next gameweek)")
         else:
             print(f"  keep   {fname:<40} header-only — F2 model-projected")
+    for key, fname in F3_FILES.items():
+        path = os.path.join(config.SPORTSBET_DIR, fname)
+        if key in frames:
+            if not dry_run:
+                frames[key].to_csv(path, index=False)
+                provenance.mark(fname, "real", "betway", f"{len(frames[key])} priced (F3 / gameweek after next)")
+            print(f"  WRITE  {fname:<40} {len(frames[key]):>5} rows  (gameweek after next)")
+        else:
+            print(f"  keep   {fname:<40} as is — F3 model-projected where unpriced")
     for key, fname, note in (
             ("gk_saves_raw", "betway_saves_raw.csv",
              "saves market appeared — raw dump for mapping"),
@@ -890,6 +970,10 @@ if __name__ == "__main__":
                          "BEFORE the F1/F2 split — use to ignore a stray earlier-gameweek match "
                          "Betway still lists (repeatable). The kickoff-order split then lands the "
                          "first 10 remaining on F1 and the next 10 on F2.")
+    ap.add_argument("--no-schedule", action="store_true",
+                    help="split F1/F2 by kickoff order (first 10 / next 10) instead of by the "
+                         "inputs/fixtures.csv schedule (the default, which ignores any match outside "
+                         "the current and next gameweek on its own)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-fill", action="store_true",
                     help="write only what Betway priced; do not derive the gaps")
@@ -930,16 +1014,23 @@ if __name__ == "__main__":
             if not any(t.lower() in d.lower() for d in dropped):
                 print(f"  WARNING: --skip-fixture '{t}' matched no fixture label "
                       f"(Betway adds 'FC' to some clubs, e.g. 'Liverpool FC', 'Everton FC', 'Brentford FC')")
-    gw_of, fx = assign_f1_f2(fx_all)
-    crosscheck_split([r for r in fx if gw_of.get(r[1]) == "f1"],
-                     [r for r in fx if gw_of.get(r[1]) == "f2"])
+    f1_pairs, f2_pairs, f3_pairs = (None, None, None) if args.no_schedule else schedule_pairings(3)
+    if f1_pairs:                                         # default: split by inputs/fixtures.csv
+        gw_of, fx = assign_by_schedule(fx_all, f1_pairs, f2_pairs, f3_pairs)
+    else:                                                # fallback: kickoff-order split + advisory check
+        gw_of, fx = assign_f1_f2(fx_all)
+        crosscheck_split([r for r in fx if gw_of.get(r[1]) == "f1"],
+                         [r for r in fx if gw_of.get(r[1]) == "f2"])
     write_kickoffs(fx_all, gw_of, args.dry_run)
     frames, seen = collect(fx, gw_of, delay=args.delay)
     if not wdw.empty:
         # Order the win/draw/win frame as [F1 block][F2 block] and drop the helper 'match'
         # column, so the pipeline's positional split (iloc[:10]=F1, iloc[10:20]=F2) lands
         # on the right gameweeks. Fixtures past F2 are dropped — never read from odds.
-        order = {m: i for i, (_, m, _) in enumerate(fx)}
+        order = {m: i for i, (_, m, _) in enumerate(fx) if gw_of.get(m) in ("f1", "f2")}
+        f3_wdw = wdw[wdw["match"].map(gw_of) == "f3"]
+        if len(f3_wdw):                                  # F3 1X2 -> its own file (not positional)
+            frames["wdw_f3"] = f3_wdw.drop(columns=["match"]).reset_index(drop=True)
         wdw = wdw[wdw["match"].isin(order)].copy()
         wdw["__o"] = wdw["match"].map(order)
         wdw = (wdw.sort_values("__o").drop(columns=["match", "__o"]).reset_index(drop=True))

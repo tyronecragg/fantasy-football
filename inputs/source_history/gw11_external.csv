@@ -1,0 +1,661 @@
+Source,Team,Player
+FFS,Arsenal,David Raya
+FFS,Arsenal,Jurrien Timber
+FFS,Arsenal,Ezri Konsa
+FFS,Arsenal,Gabriel Magalhaes
+FFS,Arsenal,Riccardo Calafiori
+FFS,Arsenal,Declan Rice
+FFS,Arsenal,Myles Lewis-Skelly
+FFS,Arsenal,Noni Madueke
+FFS,Arsenal,Martin Odegaard
+FFS,Arsenal,Christos Tzolis
+FFS,Arsenal,Kai Havertz
+FFS,Aston Villa,Zion Suzuki
+FFS,Aston Villa,Aaron Wan-Bissaka
+FFS,Aston Villa,Victor Lindelof
+FFS,Aston Villa,Pau Torres
+FFS,Aston Villa,Ian Maatsen
+FFS,Aston Villa,Boubacar Kamara
+FFS,Aston Villa,Leon Goretzka
+FFS,Aston Villa,Alysson Edward Franco da Rocha dos Santos
+FFS,Aston Villa,John McGinn
+FFS,Aston Villa,Johan Manzambi
+FFS,Aston Villa,Nicolas Jackson
+FFS,Bournemouth,Djordje Petrovic
+FFS,Bournemouth,Adam Smith
+FFS,Bournemouth,James Hill
+FFS,Bournemouth,António João Pereira de Albuquerque Tavares da Silva
+FFS,Bournemouth,Adrien Truffert
+FFS,Bournemouth,Tyler Adams
+FFS,Bournemouth,Ryan Christie
+FFS,Bournemouth,Rayan
+FFS,Bournemouth,Justin Kluivert
+FFS,Bournemouth,Marcus Tavernier
+FFS,Bournemouth,Evanilson
+FFS,Brentford,Caoimhin Kelleher
+FFS,Brentford,Michael Kayode
+FFS,Brentford,Sepp van den Berg
+FFS,Brentford,Kristoffer Ajer
+FFS,Brentford,Keane Lewis-Potter
+FFS,Brentford,Vitaly Janelt
+FFS,Brentford,Mamadou Sangaré
+FFS,Brentford,Dango Ouattara
+FFS,Brentford,Mathias Jensen
+FFS,Brentford,Kevin Schade
+FFS,Brentford,Callum Wilson
+FFS,Brighton,Bart Verbruggen
+FFS,Brighton,Costinha
+FFS,Brighton,Luka Vušković
+FFS,Brighton,Lewis Dunk
+FFS,Brighton,Olivier Boscagli
+FFS,Brighton,José María Andrés Baixauli
+FFS,Brighton,Pascal Gross
+FFS,Brighton,Diego Gomez
+FFS,Brighton,Yasin Ayari
+FFS,Brighton,Maxim De Cuyper
+FFS,Brighton,Charalampos Kostoulas
+FFS,Chelsea,Emiliano Martinez
+FFS,Chelsea,Josh Acheampong
+FFS,Chelsea,Wesley Fofana
+FFS,Chelsea,Levi Samuels Colwill
+FFS,Chelsea,Pep Chavarría
+FFS,Chelsea,Moises Caicedo
+FFS,Chelsea,Roméo Lavia
+FFS,Chelsea,Estevao
+FFS,Chelsea,Cole Palmer
+FFS,Chelsea,Morgan Rogers
+FFS,Chelsea,Pedro Neto
+FFS,Coventry City,Carl Rushworth
+FFS,Coventry City,Milan van Ewijk
+FFS,Coventry City,Bobby Thomas
+FFS,Coventry City,Ethan Pinnock
+FFS,Coventry City,Jay Dasilva
+FFS,Coventry City,Frank Onyeka
+FFS,Coventry City,Victor Torp
+FFS,Coventry City,Tatsuhiro Sakamoto
+FFS,Coventry City,Jack Rudoni
+FFS,Coventry City,Yann Gboho
+FFS,Coventry City,Taiwo Awoniyi
+FFS,Crystal Palace,Dean Henderson
+FFS,Crystal Palace,Chris Richards
+FFS,Crystal Palace,Axel Disasi
+FFS,Crystal Palace,Jefferson Lerma
+FFS,Crystal Palace,Oscar Mingueza
+FFS,Crystal Palace,Quinten Timber
+FFS,Crystal Palace,Adam Wharton
+FFS,Crystal Palace,Tyrick Mitchell
+FFS,Crystal Palace,Daichi Kamada
+FFS,Crystal Palace,Yeremy Pino
+FFS,Crystal Palace,Jorgen Strand Larsen
+FFS,Everton,Jordan Pickford
+FFS,Everton,Jake O'Brien
+FFS,Everton,James Tarkowski
+FFS,Everton,Jarrad Branthwaite
+FFS,Everton,Vitalii Mykolenko
+FFS,Everton,Harrison Armstrong
+FFS,Everton,James Garner
+FFS,Everton,Merlin Röhl
+FFS,Everton,Kiernan Dewsbury-Hall
+FFS,Everton,Tyrique George
+FFS,Everton,Thierno Barry
+FFS,Fulham,Bernd Leno
+FFS,Fulham,Timothy Castagne
+FFS,Fulham,David Affengruber
+FFS,Fulham,Calvin Bassey
+FFS,Fulham,Antonee Robinson
+FFS,Fulham,Sander Berge
+FFS,Fulham,Shea Charles
+FFS,Fulham,Oscar Bobb
+FFS,Fulham,Josh King
+FFS,Fulham,Alex Iwobi
+FFS,Fulham,Rodrigo Muniz
+FFS,Hull City,Konstantinos Tzolakis
+FFS,Hull City,Semi Ajayi
+FFS,Hull City,John Egan
+FFS,Hull City,Nobel Mendy
+FFS,Hull City,Lewie Coyle
+FFS,Hull City,Tim Iroegbunam
+FFS,Hull City,Lucas Gourna-Douath
+FFS,Hull City,Regan Slater
+FFS,Hull City,Elliot Stroud
+FFS,Hull City,Mohamed Belloumi
+FFS,Hull City,Oli McBurnie
+FFS,Ipswich Town,Christian Walton
+FFS,Ipswich Town,Dara O'Shea
+FFS,Ipswich Town,Issa Diop
+FFS,Ipswich Town,Jacob Greaves
+FFS,Ipswich Town,Abdoul Ouattara
+FFS,Ipswich Town,Sasa Lukic
+FFS,Ipswich Town,Exequiel Palacios
+FFS,Ipswich Town,Leif Davis
+FFS,Ipswich Town,Daizen Maeda
+FFS,Ipswich Town,Julio Enciso
+FFS,Ipswich Town,Emersonn Correia da Silva
+FFS,Leeds,James Trafford
+FFS,Leeds,James Justin
+FFS,Leeds,Nico Elvedi
+FFS,Leeds,Tarik Muharemović
+FFS,Leeds,Jayden Bogle
+FFS,Leeds,Sean Longstaff
+FFS,Leeds,Ethan Ampadu
+FFS,Leeds,Ao Tanaka
+FFS,Leeds,Gabriel Gudmundsson
+FFS,Leeds,Dominic Calvert-Lewin
+FFS,Leeds,Noah Okafor
+FFS,Liverpool,Alisson Becker
+FFS,Liverpool,Ronald Araujo
+FFS,Liverpool,Jeremy Jacquet
+FFS,Liverpool,Virgil van Dijk
+FFS,Liverpool,Milos Kerkez
+FFS,Liverpool,Dominik Szoboszlai
+FFS,Liverpool,Alexis Mac Allister
+FFS,Liverpool,Cody Gakpo
+FFS,Liverpool,Florian Wirtz
+FFS,Liverpool,Bradley Barcola
+FFS,Liverpool,Alexander Isak
+FFS,Man City,Gianluigi Donnarumma
+FFS,Man City,Rico Lewis
+FFS,Man City,Ruben Dias
+FFS,Man City,Marc Guehi
+FFS,Man City,Josko Gvardiol
+FFS,Man City,Enzo Fernandez
+FFS,Man City,Elliot Anderson
+FFS,Man City,Iliman Ndiaye
+FFS,Man City,Rayan Cherki
+FFS,Man City,Jeremy Doku
+FFS,Man City,Erling Haaland
+FFS,Man Utd,Senne Lammens
+FFS,Man Utd,Leny Yoro
+FFS,Man Utd,Harry Maguire
+FFS,Man Utd,Lisandro Martinez
+FFS,Man Utd,Patrick Dorgu
+FFS,Man Utd,Andrey Santos
+FFS,Man Utd,Kobbie Mainoo
+FFS,Man Utd,Bryan Mbeumo
+FFS,Man Utd,Bruno Fernandes
+FFS,Man Utd,Matheus Cunha
+FFS,Man Utd,Joshua Zirkzee
+FFS,Newcastle,Lukás Hornícek
+FFS,Newcastle,Amar Dedic
+FFS,Newcastle,Malick Thiaw
+FFS,Newcastle,Dan Burn
+FFS,Newcastle,Lewis Hall
+FFS,Newcastle,Nico Gonzalez
+FFS,Newcastle,Sean Steur
+FFS,Newcastle,Jacob Murphy
+FFS,Newcastle,Joe Willock
+FFS,Newcastle,Harvey Barnes
+FFS,Newcastle,William Osula
+FFS,Nott'm Forest,Matz Sels
+FFS,Nott'm Forest,Jair Paula da Cunha Filho
+FFS,Nott'm Forest,Nikola Milenkovic
+FFS,Nott'm Forest,Murillo dos Santos
+FFS,Nott'm Forest,Daniel Munoz
+FFS,Nott'm Forest,James McAtee
+FFS,Nott'm Forest,Ryan Yates
+FFS,Nott'm Forest,Luca Netz
+FFS,Nott'm Forest,Morgan Gibbs-White
+FFS,Nott'm Forest,Dan Ndoye
+FFS,Nott'm Forest,Liam Delap
+FFS,Sunderland,Robin Roefs
+FFS,Sunderland,Thomas Meunier
+FFS,Sunderland,Nordi Mukiele
+FFS,Sunderland,Luke O'Nien
+FFS,Sunderland,Reinildo Mandava
+FFS,Sunderland,Jules Ahoka
+FFS,Sunderland,Noah Sadiki
+FFS,Sunderland,Trai Hume
+FFS,Sunderland,Enzo Le Fee
+FFS,Sunderland,Chemsdine Talbi
+FFS,Sunderland,Wilson Isidor
+FFS,Spurs,Antonín Kinský
+FFS,Spurs,Pedro Porro
+FFS,Spurs,Jan Paul van Hecke
+FFS,Spurs,Micky van de Ven
+FFS,Spurs,Andrew Robertson
+FFS,Spurs,Sandro Tonali
+FFS,Spurs,Mateus Fernandes
+FFS,Spurs,Mohammed Kudus
+FFS,Spurs,James Maddison
+FFS,Spurs,Omar Marmoush
+FFS,Spurs,Dominic Solanke
+FantasyFootballPundit,Arsenal,David Raya
+FantasyFootballPundit,Arsenal,Jurrien Timber
+FantasyFootballPundit,Arsenal,Riccardo Calafiori
+FantasyFootballPundit,Arsenal,Gabriel Magalhaes
+FantasyFootballPundit,Arsenal,Ezri Konsa
+FantasyFootballPundit,Arsenal,Bruno Guimaraes
+FantasyFootballPundit,Arsenal,Declan Rice
+FantasyFootballPundit,Arsenal,Martin Odegaard
+FantasyFootballPundit,Arsenal,Noni Madueke
+FantasyFootballPundit,Arsenal,Christos Tzolis
+FantasyFootballPundit,Arsenal,Kai Havertz
+FantasyFootballPundit,Aston Villa,Zion Suzuki
+FantasyFootballPundit,Aston Villa,Aaron Wan-Bissaka
+FantasyFootballPundit,Aston Villa,Ian Maatsen
+FantasyFootballPundit,Aston Villa,Pau Torres
+FantasyFootballPundit,Aston Villa,Victor Lindelof
+FantasyFootballPundit,Aston Villa,Boubacar Kamara
+FantasyFootballPundit,Aston Villa,Leon Goretzka
+FantasyFootballPundit,Aston Villa,John McGinn
+FantasyFootballPundit,Aston Villa,Alysson Edward Franco da Rocha dos Santos
+FantasyFootballPundit,Aston Villa,Johan Manzambi
+FantasyFootballPundit,Aston Villa,Nicolas Jackson
+FantasyFootballPundit,Bournemouth,Djordje Petrovic
+FantasyFootballPundit,Bournemouth,Adam Smith
+FantasyFootballPundit,Bournemouth,Adrien Truffert
+FantasyFootballPundit,Bournemouth,António João Pereira de Albuquerque Tavares da Silva
+FantasyFootballPundit,Bournemouth,James Hill
+FantasyFootballPundit,Bournemouth,Tyler Adams
+FantasyFootballPundit,Bournemouth,Ryan Christie
+FantasyFootballPundit,Bournemouth,Justin Kluivert
+FantasyFootballPundit,Bournemouth,Rayan
+FantasyFootballPundit,Bournemouth,Marcus Tavernier
+FantasyFootballPundit,Bournemouth,Evanilson
+FantasyFootballPundit,Brentford,Caoimhin Kelleher
+FantasyFootballPundit,Brentford,Michael Kayode
+FantasyFootballPundit,Brentford,Keane Lewis-Potter
+FantasyFootballPundit,Brentford,Sepp van den Berg
+FantasyFootballPundit,Brentford,Kristoffer Ajer
+FantasyFootballPundit,Brentford,Mamadou Sangaré
+FantasyFootballPundit,Brentford,Vitaly Janelt
+FantasyFootballPundit,Brentford,Mathias Jensen
+FantasyFootballPundit,Brentford,Dango Ouattara
+FantasyFootballPundit,Brentford,Kevin Schade
+FantasyFootballPundit,Brentford,Callum Wilson
+FantasyFootballPundit,Brighton,Bart Verbruggen
+FantasyFootballPundit,Brighton,Costinha
+FantasyFootballPundit,Brighton,Olivier Boscagli
+FantasyFootballPundit,Brighton,Lewis Dunk
+FantasyFootballPundit,Brighton,Luka Vušković
+FantasyFootballPundit,Brighton,José María Andrés Baixauli
+FantasyFootballPundit,Brighton,Pascal Gross
+FantasyFootballPundit,Brighton,Yasin Ayari
+FantasyFootballPundit,Brighton,Diego Gomez
+FantasyFootballPundit,Brighton,Maxim De Cuyper
+FantasyFootballPundit,Brighton,Charalampos Kostoulas
+FantasyFootballPundit,Chelsea,Mike Penders
+FantasyFootballPundit,Chelsea,Marco Palestra
+FantasyFootballPundit,Chelsea,Pep Chavarría
+FantasyFootballPundit,Chelsea,Levi Samuels Colwill
+FantasyFootballPundit,Chelsea,Wesley Fofana
+FantasyFootballPundit,Chelsea,Jordan Henderson
+FantasyFootballPundit,Chelsea,Moises Caicedo
+FantasyFootballPundit,Chelsea,Cole Palmer
+FantasyFootballPundit,Chelsea,Estevao
+FantasyFootballPundit,Chelsea,Morgan Rogers
+FantasyFootballPundit,Chelsea,Pedro Neto
+FantasyFootballPundit,Coventry City,Carl Rushworth
+FantasyFootballPundit,Coventry City,Milan van Ewijk
+FantasyFootballPundit,Coventry City,Jay Dasilva
+FantasyFootballPundit,Coventry City,Ethan Pinnock
+FantasyFootballPundit,Coventry City,Stephen Mfuni
+FantasyFootballPundit,Coventry City,Caleb Yirenkyi
+FantasyFootballPundit,Coventry City,Victor Torp
+FantasyFootballPundit,Coventry City,Jack Rudoni
+FantasyFootballPundit,Coventry City,Tatsuhiro Sakamoto
+FantasyFootballPundit,Coventry City,Yann Gboho
+FantasyFootballPundit,Coventry City,Taiwo Awoniyi
+FantasyFootballPundit,Crystal Palace,Dean Henderson
+FantasyFootballPundit,Crystal Palace,Oscar Mingueza
+FantasyFootballPundit,Crystal Palace,Tyrick Mitchell
+FantasyFootballPundit,Crystal Palace,Chris Richards
+FantasyFootballPundit,Crystal Palace,Axel Disasi
+FantasyFootballPundit,Crystal Palace,Jaydee Canvot
+FantasyFootballPundit,Crystal Palace,Quinten Timber
+FantasyFootballPundit,Crystal Palace,Adam Wharton
+FantasyFootballPundit,Crystal Palace,Daichi Kamada
+FantasyFootballPundit,Crystal Palace,Yeremy Pino
+FantasyFootballPundit,Crystal Palace,Jorgen Strand Larsen
+FantasyFootballPundit,Everton,Jordan Pickford
+FantasyFootballPundit,Everton,Merlin Röhl
+FantasyFootballPundit,Everton,Vitalii Mykolenko
+FantasyFootballPundit,Everton,Jarrad Branthwaite
+FantasyFootballPundit,Everton,James Tarkowski
+FantasyFootballPundit,Everton,Harrison Armstrong
+FantasyFootballPundit,Everton,James Garner
+FantasyFootballPundit,Everton,Kiernan Dewsbury-Hall
+FantasyFootballPundit,Everton,Tyler Dibling
+FantasyFootballPundit,Everton,Tyrique George
+FantasyFootballPundit,Everton,Thierno Barry
+FantasyFootballPundit,Fulham,Bernd Leno
+FantasyFootballPundit,Fulham,Timothy Castagne
+FantasyFootballPundit,Fulham,Antonee Robinson
+FantasyFootballPundit,Fulham,Calvin Bassey
+FantasyFootballPundit,Fulham,David Affengruber
+FantasyFootballPundit,Fulham,Sander Berge
+FantasyFootballPundit,Fulham,Shea Charles
+FantasyFootballPundit,Fulham,Josh King
+FantasyFootballPundit,Fulham,Oscar Bobb
+FantasyFootballPundit,Fulham,Alex Iwobi
+FantasyFootballPundit,Fulham,Gonzalo García
+FantasyFootballPundit,Hull City,Konstantinos Tzolakis
+FantasyFootballPundit,Hull City,Lewie Coyle
+FantasyFootballPundit,Hull City,Ryan Giles
+FantasyFootballPundit,Hull City,Nobel Mendy
+FantasyFootballPundit,Hull City,John Egan
+FantasyFootballPundit,Hull City,Semi Ajayi
+FantasyFootballPundit,Hull City,Regan Slater
+FantasyFootballPundit,Hull City,Tim Iroegbunam
+FantasyFootballPundit,Hull City,Mohamed Belloumi
+FantasyFootballPundit,Hull City,Elliot Stroud
+FantasyFootballPundit,Hull City,Oli McBurnie
+FantasyFootballPundit,Ipswich Town,Christian Walton
+FantasyFootballPundit,Ipswich Town,Abdoul Ouattara
+FantasyFootballPundit,Ipswich Town,Leif Davis
+FantasyFootballPundit,Ipswich Town,Dara O'Shea
+FantasyFootballPundit,Ipswich Town,Issa Diop
+FantasyFootballPundit,Ipswich Town,Florentino
+FantasyFootballPundit,Ipswich Town,Exequiel Palacios
+FantasyFootballPundit,Ipswich Town,Julio Enciso
+FantasyFootballPundit,Ipswich Town,Daizen Maeda
+FantasyFootballPundit,Ipswich Town,Jaden Philogene
+FantasyFootballPundit,Ipswich Town,Emersonn Correia da Silva
+FantasyFootballPundit,Leeds,James Trafford
+FantasyFootballPundit,Leeds,Jayden Bogle
+FantasyFootballPundit,Leeds,Gabriel Gudmundsson
+FantasyFootballPundit,Leeds,Tarik Muharemović
+FantasyFootballPundit,Leeds,Nico Elvedi
+FantasyFootballPundit,Leeds,James Justin
+FantasyFootballPundit,Leeds,Ethan Ampadu
+FantasyFootballPundit,Leeds,Ao Tanaka
+FantasyFootballPundit,Leeds,Sean Longstaff
+FantasyFootballPundit,Leeds,Noah Okafor
+FantasyFootballPundit,Leeds,Dominic Calvert-Lewin
+FantasyFootballPundit,Liverpool,Alisson Becker
+FantasyFootballPundit,Liverpool,Ronald Araujo
+FantasyFootballPundit,Liverpool,Milos Kerkez
+FantasyFootballPundit,Liverpool,Virgil van Dijk
+FantasyFootballPundit,Liverpool,Jeremy Jacquet
+FantasyFootballPundit,Liverpool,Alexis Mac Allister
+FantasyFootballPundit,Liverpool,Dominik Szoboszlai
+FantasyFootballPundit,Liverpool,Florian Wirtz
+FantasyFootballPundit,Liverpool,Cody Gakpo
+FantasyFootballPundit,Liverpool,Bradley Barcola
+FantasyFootballPundit,Liverpool,Alexander Isak
+FantasyFootballPundit,Man City,Gianluigi Donnarumma
+FantasyFootballPundit,Man City,Matheus Nunes
+FantasyFootballPundit,Man City,Josko Gvardiol
+FantasyFootballPundit,Man City,Ruben Dias
+FantasyFootballPundit,Man City,Marc Guehi
+FantasyFootballPundit,Man City,Elliot Anderson
+FantasyFootballPundit,Man City,Enzo Fernandez
+FantasyFootballPundit,Man City,Rayan Cherki
+FantasyFootballPundit,Man City,Iliman Ndiaye
+FantasyFootballPundit,Man City,Jeremy Doku
+FantasyFootballPundit,Man City,Erling Haaland
+FantasyFootballPundit,Man Utd,Senne Lammens
+FantasyFootballPundit,Man Utd,Noussair Mazraoui
+FantasyFootballPundit,Man Utd,Diogo Dalot
+FantasyFootballPundit,Man Utd,Lisandro Martinez
+FantasyFootballPundit,Man Utd,Harry Maguire
+FantasyFootballPundit,Man Utd,Youri Tielemans
+FantasyFootballPundit,Man Utd,Kobbie Mainoo
+FantasyFootballPundit,Man Utd,Bruno Fernandes
+FantasyFootballPundit,Man Utd,Amad Diallo
+FantasyFootballPundit,Man Utd,Bryan Mbeumo
+FantasyFootballPundit,Man Utd,Matheus Cunha
+FantasyFootballPundit,Newcastle,Lukás Hornícek
+FantasyFootballPundit,Newcastle,Amar Dedic
+FantasyFootballPundit,Newcastle,Lewis Hall
+FantasyFootballPundit,Newcastle,Dan Burn
+FantasyFootballPundit,Newcastle,Malick Thiaw
+FantasyFootballPundit,Newcastle,Nico Gonzalez
+FantasyFootballPundit,Newcastle,Sean Steur
+FantasyFootballPundit,Newcastle,Yoane Wissa
+FantasyFootballPundit,Newcastle,Jacob Murphy
+FantasyFootballPundit,Newcastle,Harvey Barnes
+FantasyFootballPundit,Newcastle,William Osula
+FantasyFootballPundit,Nott'm Forest,Matz Sels
+FantasyFootballPundit,Nott'm Forest,Daniel Munoz
+FantasyFootballPundit,Nott'm Forest,Neco Williams
+FantasyFootballPundit,Nott'm Forest,Murillo dos Santos
+FantasyFootballPundit,Nott'm Forest,Nikola Milenkovic
+FantasyFootballPundit,Nott'm Forest,Jair Paula da Cunha Filho
+FantasyFootballPundit,Nott'm Forest,Ryan Yates
+FantasyFootballPundit,Nott'm Forest,James McAtee
+FantasyFootballPundit,Nott'm Forest,Morgan Gibbs-White
+FantasyFootballPundit,Nott'm Forest,Dan Ndoye
+FantasyFootballPundit,Nott'm Forest,Liam Delap
+FantasyFootballPundit,Sunderland,Robin Roefs
+FantasyFootballPundit,Sunderland,Thomas Meunier
+FantasyFootballPundit,Sunderland,Reinildo Mandava
+FantasyFootballPundit,Sunderland,Luke O'Nien
+FantasyFootballPundit,Sunderland,Nordi Mukiele
+FantasyFootballPundit,Sunderland,Jules Ahoka
+FantasyFootballPundit,Sunderland,Noah Sadiki
+FantasyFootballPundit,Sunderland,Enzo Le Fee
+FantasyFootballPundit,Sunderland,Trai Hume
+FantasyFootballPundit,Sunderland,Chemsdine Talbi
+FantasyFootballPundit,Sunderland,Wilson Isidor
+FantasyFootballPundit,Spurs,Antonín Kinský
+FantasyFootballPundit,Spurs,Pedro Porro
+FantasyFootballPundit,Spurs,Andrew Robertson
+FantasyFootballPundit,Spurs,Micky van de Ven
+FantasyFootballPundit,Spurs,Jan Paul van Hecke
+FantasyFootballPundit,Spurs,Sandro Tonali
+FantasyFootballPundit,Spurs,Mateus Fernandes
+FantasyFootballPundit,Spurs,Omar Marmoush
+FantasyFootballPundit,Spurs,Mohammed Kudus
+FantasyFootballPundit,Spurs,Mathys Tel
+FantasyFootballPundit,Spurs,Dominic Solanke
+RotoWire,Man City,Gianluigi Donnarumma
+RotoWire,Man City,Nico O'Reilly
+RotoWire,Man City,Ruben Dias
+RotoWire,Man City,Josko Gvardiol
+RotoWire,Man City,Abduqodir Khusanov
+RotoWire,Man City,Elliot Anderson
+RotoWire,Man City,Enzo Fernandez
+RotoWire,Man City,Jeremy Doku
+RotoWire,Man City,Rayan Cherki
+RotoWire,Man City,Iliman Ndiaye
+RotoWire,Man City,Erling Haaland
+RotoWire,Fulham,Bernd Leno
+RotoWire,Fulham,Antonee Robinson
+RotoWire,Fulham,Calvin Bassey
+RotoWire,Fulham,David Affengruber
+RotoWire,Fulham,Timothy Castagne
+RotoWire,Fulham,Shea Charles
+RotoWire,Fulham,Sander Berge
+RotoWire,Fulham,Alex Iwobi
+RotoWire,Fulham,Josh King
+RotoWire,Fulham,Oscar Bobb
+RotoWire,Fulham,Gonzalo García
+RotoWire,Spurs,Antonín Kinský
+RotoWire,Spurs,Andrew Robertson
+RotoWire,Spurs,Micky van de Ven
+RotoWire,Spurs,Jan Paul van Hecke
+RotoWire,Spurs,Pedro Porro
+RotoWire,Spurs,Sandro Tonali
+RotoWire,Spurs,Archie Gray
+RotoWire,Spurs,Mateus Fernandes
+RotoWire,Spurs,Omar Marmoush
+RotoWire,Spurs,Mohammed Kudus
+RotoWire,Spurs,Dominic Solanke
+RotoWire,Ipswich Town,Christian Walton
+RotoWire,Ipswich Town,Issa Diop
+RotoWire,Ipswich Town,Dara O'Shea
+RotoWire,Ipswich Town,Jacob Greaves
+RotoWire,Ipswich Town,Leif Davis
+RotoWire,Ipswich Town,Exequiel Palacios
+RotoWire,Ipswich Town,Sasa Lukic
+RotoWire,Ipswich Town,Abdoul Ouattara
+RotoWire,Ipswich Town,Julio Enciso
+RotoWire,Ipswich Town,Daizen Maeda
+RotoWire,Ipswich Town,Zian Flemming
+RotoWire,Coventry City,Carl Rushworth
+RotoWire,Coventry City,Jay Dasilva
+RotoWire,Coventry City,Ethan Pinnock
+RotoWire,Coventry City,Bobby Thomas
+RotoWire,Coventry City,Milan van Ewijk
+RotoWire,Coventry City,Victor Torp
+RotoWire,Coventry City,Matt Grimes
+RotoWire,Coventry City,Yann Gboho
+RotoWire,Coventry City,Jack Rudoni
+RotoWire,Coventry City,Tatsuhiro Sakamoto
+RotoWire,Coventry City,Taiwo Awoniyi
+RotoWire,Crystal Palace,Dean Henderson
+RotoWire,Crystal Palace,Axel Disasi
+RotoWire,Crystal Palace,Chris Richards
+RotoWire,Crystal Palace,Jaydee Canvot
+RotoWire,Crystal Palace,Tyrick Mitchell
+RotoWire,Crystal Palace,Will Hughes
+RotoWire,Crystal Palace,Adam Wharton
+RotoWire,Crystal Palace,Anan Khalaili
+RotoWire,Crystal Palace,Yeremy Pino
+RotoWire,Crystal Palace,Daichi Kamada
+RotoWire,Crystal Palace,Jorgen Strand Larsen
+RotoWire,Chelsea,Emiliano Martinez
+RotoWire,Chelsea,Pep Chavarría
+RotoWire,Chelsea,Levi Samuels Colwill
+RotoWire,Chelsea,Wesley Fofana
+RotoWire,Chelsea,Josh Acheampong
+RotoWire,Chelsea,Moises Caicedo
+RotoWire,Chelsea,Jordan Henderson
+RotoWire,Chelsea,Morgan Rogers
+RotoWire,Chelsea,Cole Palmer
+RotoWire,Chelsea,Estevao
+RotoWire,Chelsea,Pedro Neto
+RotoWire,Leeds,James Trafford
+RotoWire,Leeds,James Justin
+RotoWire,Leeds,Tarik Muharemović
+RotoWire,Leeds,Nico Elvedi
+RotoWire,Leeds,Gabriel Gudmundsson
+RotoWire,Leeds,Ao Tanaka
+RotoWire,Leeds,Ethan Ampadu
+RotoWire,Leeds,Jayden Bogle
+RotoWire,Leeds,Noah Okafor
+RotoWire,Leeds,Anton Stach
+RotoWire,Leeds,Dominic Calvert-Lewin
+RotoWire,Aston Villa,Zion Suzuki
+RotoWire,Aston Villa,Ian Maatsen
+RotoWire,Aston Villa,Victor Lindelof
+RotoWire,Aston Villa,Pau Torres
+RotoWire,Aston Villa,Aaron Wan-Bissaka
+RotoWire,Aston Villa,Boubacar Kamara
+RotoWire,Aston Villa,Leon Goretzka
+RotoWire,Aston Villa,Johan Manzambi
+RotoWire,Aston Villa,John McGinn
+RotoWire,Aston Villa,Alysson Edward Franco da Rocha dos Santos
+RotoWire,Aston Villa,Nicolas Jackson
+RotoWire,Sunderland,Robin Roefs
+RotoWire,Sunderland,Reinildo Mandava
+RotoWire,Sunderland,Luke O'Nien
+RotoWire,Sunderland,Nordi Mukiele
+RotoWire,Sunderland,Thomas Meunier
+RotoWire,Sunderland,Noah Sadiki
+RotoWire,Sunderland,Jules Ahoka
+RotoWire,Sunderland,Chemsdine Talbi
+RotoWire,Sunderland,Enzo Le Fee
+RotoWire,Sunderland,Trai Hume
+RotoWire,Sunderland,Wilson Isidor
+RotoWire,Bournemouth,Djordje Petrovic
+RotoWire,Bournemouth,Adrien Truffert
+RotoWire,Bournemouth,António João Pereira de Albuquerque Tavares da Silva
+RotoWire,Bournemouth,James Hill
+RotoWire,Bournemouth,Adam Smith
+RotoWire,Bournemouth,Tyler Adams
+RotoWire,Bournemouth,Alex Scott
+RotoWire,Bournemouth,Marcus Tavernier
+RotoWire,Bournemouth,Justin Kluivert
+RotoWire,Bournemouth,Rayan
+RotoWire,Bournemouth,Evanilson
+RotoWire,Nott'm Forest,Matz Sels
+RotoWire,Nott'm Forest,Nikola Milenkovic
+RotoWire,Nott'm Forest,Murillo dos Santos
+RotoWire,Nott'm Forest,Jair Paula da Cunha Filho
+RotoWire,Nott'm Forest,Luca Netz
+RotoWire,Nott'm Forest,James McAtee
+RotoWire,Nott'm Forest,Ryan Yates
+RotoWire,Nott'm Forest,Neco Williams
+RotoWire,Nott'm Forest,Morgan Gibbs-White
+RotoWire,Nott'm Forest,Dan Ndoye
+RotoWire,Nott'm Forest,Liam Delap
+RotoWire,Newcastle,Lukás Hornícek
+RotoWire,Newcastle,Lewis Hall
+RotoWire,Newcastle,Malick Thiaw
+RotoWire,Newcastle,Dan Burn
+RotoWire,Newcastle,Amar Dedic
+RotoWire,Newcastle,Lewis Miley
+RotoWire,Newcastle,Nico Gonzalez
+RotoWire,Newcastle,Harvey Barnes
+RotoWire,Newcastle,Joe Willock
+RotoWire,Newcastle,Jacob Murphy
+RotoWire,Newcastle,William Osula
+RotoWire,Arsenal,David Raya
+RotoWire,Arsenal,Riccardo Calafiori
+RotoWire,Arsenal,Ezri Konsa
+RotoWire,Arsenal,Gabriel Magalhaes
+RotoWire,Arsenal,Jurrien Timber
+RotoWire,Arsenal,Declan Rice
+RotoWire,Arsenal,Bruno Guimaraes
+RotoWire,Arsenal,Christos Tzolis
+RotoWire,Arsenal,Martin Odegaard
+RotoWire,Arsenal,Noni Madueke
+RotoWire,Arsenal,Kai Havertz
+RotoWire,Hull City,Konstantinos Tzolakis
+RotoWire,Hull City,Ryan Giles
+RotoWire,Hull City,John Egan
+RotoWire,Hull City,Semi Ajayi
+RotoWire,Hull City,Nobel Mendy
+RotoWire,Hull City,Lewie Coyle
+RotoWire,Hull City,Elliot Stroud
+RotoWire,Hull City,Regan Slater
+RotoWire,Hull City,Tim Iroegbunam
+RotoWire,Hull City,Mohamed Belloumi
+RotoWire,Hull City,Oli McBurnie
+RotoWire,Brighton,Bart Verbruggen
+RotoWire,Brighton,Olivier Boscagli
+RotoWire,Brighton,Lewis Dunk
+RotoWire,Brighton,Luka Vušković
+RotoWire,Brighton,Costinha
+RotoWire,Brighton,Pascal Gross
+RotoWire,Brighton,José María Andrés Baixauli
+RotoWire,Brighton,Maxim De Cuyper
+RotoWire,Brighton,Yasin Ayari
+RotoWire,Brighton,Diego Gomez
+RotoWire,Brighton,Charalampos Kostoulas
+RotoWire,Liverpool,Alisson Becker
+RotoWire,Liverpool,Milos Kerkez
+RotoWire,Liverpool,Jeremy Jacquet
+RotoWire,Liverpool,Virgil van Dijk
+RotoWire,Liverpool,Ronald Araujo
+RotoWire,Liverpool,Alexis Mac Allister
+RotoWire,Liverpool,Dominik Szoboszlai
+RotoWire,Liverpool,Bradley Barcola
+RotoWire,Liverpool,Florian Wirtz
+RotoWire,Liverpool,Cody Gakpo
+RotoWire,Liverpool,Alexander Isak
+RotoWire,Man Utd,Senne Lammens
+RotoWire,Man Utd,Diogo Dalot
+RotoWire,Man Utd,Harry Maguire
+RotoWire,Man Utd,Lisandro Martinez
+RotoWire,Man Utd,Leny Yoro
+RotoWire,Man Utd,Kobbie Mainoo
+RotoWire,Man Utd,Youri Tielemans
+RotoWire,Man Utd,Matheus Cunha
+RotoWire,Man Utd,Bruno Fernandes
+RotoWire,Man Utd,Amad Diallo
+RotoWire,Man Utd,Bryan Mbeumo
+RotoWire,Brentford,Caoimhin Kelleher
+RotoWire,Brentford,Keane Lewis-Potter
+RotoWire,Brentford,Sepp van den Berg
+RotoWire,Brentford,Kristoffer Ajer
+RotoWire,Brentford,Michael Kayode
+RotoWire,Brentford,Yehor Yarmoliuk
+RotoWire,Brentford,Vitaly Janelt
+RotoWire,Brentford,Kevin Schade
+RotoWire,Brentford,Mathias Jensen
+RotoWire,Brentford,Dango Ouattara
+RotoWire,Brentford,Callum Wilson
+RotoWire,Everton,Jordan Pickford
+RotoWire,Everton,Vitalii Mykolenko
+RotoWire,Everton,Jarrad Branthwaite
+RotoWire,Everton,James Tarkowski
+RotoWire,Everton,Jake O'Brien
+RotoWire,Everton,Harrison Armstrong
+RotoWire,Everton,James Garner
+RotoWire,Everton,Tyrique George
+RotoWire,Everton,Kiernan Dewsbury-Hall
+RotoWire,Everton,Merlin Röhl
+RotoWire,Everton,Thierno Barry

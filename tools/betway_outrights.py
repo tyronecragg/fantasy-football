@@ -28,6 +28,7 @@ import json
 import os
 import re
 import sys
+import time
 
 import pandas as pd
 import requests
@@ -70,10 +71,20 @@ def fetch(har=None):
                 return json.loads(e["response"]["content"]["text"])
         raise SystemExit(f"no FeedsOutright entry with a body in {har} (a 304 cache-hit has none — "
                          "recapture with a hard refresh)")
-    r = requests.get(f"{BASE}/{OUTRIGHT_PATH}", params={**COMMON, **OUTRIGHT_PARAMS},
-                     headers=HEADERS, timeout=30)
-    r.raise_for_status()
-    return r.json()
+    for attempt in range(1, 5):                      # Betway sometimes cuts the (large) chunked
+        try:                                         # response short — retry before giving up
+            r = requests.get(f"{BASE}/{OUTRIGHT_PATH}", params={**COMMON, **OUTRIGHT_PARAMS},
+                             headers=HEADERS, timeout=30)
+            r.raise_for_status()
+            return r.json()
+        except (requests.exceptions.ChunkedEncodingError, requests.exceptions.ConnectionError,
+                requests.exceptions.Timeout, ValueError, requests.exceptions.HTTPError) as e:
+            if isinstance(e, requests.exceptions.HTTPError) and e.response.status_code not in (502, 503, 504):
+                raise                                # only Betway's brief gateway errors are worth retrying
+            if attempt == 4:
+                raise
+            print(f"  fetch attempt {attempt} failed ({type(e).__name__}); retrying in {3 * attempt}s")
+            time.sleep(3 * attempt)
 
 
 def parse(d):

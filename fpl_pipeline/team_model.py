@@ -122,4 +122,11 @@ def team_fixture_view(inputs, sportsbet, draw_aware=False):
     else:
         out["f2_win"] = np.nan
         out["f2_opponent_win"] = np.nan
+    f3_block = sportsbet.get("f3_wdw", pd.DataFrame())     # own file, not positional
+    if len(f3_block):
+        out["f3_win"] = _win_prob_lookup(out["team"], f3_block, draw_aware).values
+        out["f3_opponent_win"] = _win_prob_lookup(pd.Series(out["f3_opponent"]), f3_block, draw_aware).values
+    else:
+        out["f3_win"] = np.nan
+        out["f3_opponent_win"] = np.nan
     return out

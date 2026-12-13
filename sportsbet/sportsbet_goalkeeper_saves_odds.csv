@@ -1,30 +1,78 @@
 Match,Date,Team,Goalkeeper,3+ Saves,6+ Saves
-AFC Bournemouth vs. Nottingham Forest,2026-11-21T15:00:00,Bournemouth,Will Dennis,2.84,48.13
-AFC Bournemouth vs. Nottingham Forest,2026-11-21T15:00:00,Nott'm Forest,Steven Benda,1.48,7.11
-Aston Villa vs. Sunderland AFC,2026-11-21T15:00:00,Aston Villa,Zion Suzuki,2.79,46.25
-Aston Villa vs. Sunderland AFC,2026-11-21T15:00:00,Sunderland,Robin Roefs,1.49,7.24
-Chelsea vs. Leeds United,2026-11-21T15:00:00,Chelsea,Teddy Sharman-Lowe,2.04,19.49
-Chelsea vs. Leeds United,2026-11-21T15:00:00,Leeds,Michael Zetterer,1.68,10.72
-Hull City vs. Brighton,2026-11-22T14:00:00,Hull City,Thimothée Lo-Tutala,1.72,11.57
-Hull City vs. Brighton,2026-11-22T14:00:00,Brighton,Jason Steele,1.91,15.97
-Liverpool FC vs. Manchester United,2026-11-22T16:30:00,Liverpool,Vitezslav Jaros,1.65,10.17
-Liverpool FC vs. Manchester United,2026-11-22T16:30:00,Man Utd,Tom Heaton,1.51,7.72
-Manchester City vs. Fulham FC,2026-11-21T12:30:00,Man City,Marcus Bettinelli,1.98,17.73
-Manchester City vs. Fulham FC,2026-11-21T12:30:00,Fulham,Bernd Leno,1.45,6.72
-Newcastle United vs. Arsenal,2026-11-21T17:30:00,Newcastle,Nick Pope,1.77,12.7
-Newcastle United vs. Arsenal,2026-11-21T17:30:00,Arsenal,Kepa Arrizabalaga,1.97,17.37
-Tottenham vs. Ipswich Town,2026-11-21T15:00:00,Spurs,Martin Dubravka,1.72,11.53
-Tottenham vs. Ipswich Town,2026-11-21T15:00:00,Ipswich Town,Kjell Scherpen,1.72,11.56
-Brentford v Everton,1788030000,Brentford,Caoimhin Kelleher,1.74,10.47
-Brentford v Everton,1788030000,Brentford,Ellery Balcombe,1.74,9.68
-Brentford v Everton,1788030000,Brentford,Hákon Rafn Valdimarsson,1.74,10.47
-Coventry City v Crystal Palace,1788030000,Coventry City,Carl Rushworth,1.84,29.8
-Coventry City v Crystal Palace,1788030000,Coventry City,Ben Wilson,1.84,29.8
-Coventry City v Crystal Palace,1788030000,Coventry City,Dan Bentley,1.85,32.92
-Coventry City v Crystal Palace,1788030000,Coventry City,Oliver Dovin,1.84,29.8
-Crystal Palace v Coventry City,1788030000,Crystal Palace,Dean Henderson,1.73,14.26
-Crystal Palace v Coventry City,1788030000,Crystal Palace,Walter Benítez,1.73,14.26
-Crystal Palace v Coventry City,1788030000,Crystal Palace,Remi Matthews,1.73,14.26
-Everton v Brentford,1788030000,Everton,Jordan Pickford,1.55,5.76
-Everton v Brentford,1788030000,Everton,Mark Travers,1.55,5.76
-Everton v Brentford,1788030000,Everton,Tom King,1.55,5.76
+Arsenal v Man Utd,1788030000,Arsenal,David Raya,2.28,26.01
+Arsenal v Man Utd,1788030000,Arsenal,Illan Meslier,2.28,26.01
+Arsenal v Man Utd,1788030000,Arsenal,Kepa Arrizabalaga,2.28,26.01
+Aston Villa v Chelsea,1788030000,Aston Villa,Zion Suzuki,1.43,9.74
+Aston Villa v Chelsea,1788030000,Aston Villa,James Wright,1.43,9.34
+Aston Villa v Chelsea,1788030000,Aston Villa,Marco Bizot,1.43,9.74
+Bournemouth v Coventry City,1788030000,Bournemouth,Djordje Petrovic,1.85,25.09
+Bournemouth v Coventry City,1788030000,Bournemouth,Fraser Forster,1.85,25.09
+Bournemouth v Coventry City,1788030000,Bournemouth,Michele Di Gregorio,1.86,27.81
+Bournemouth v Coventry City,1788030000,Bournemouth,Will Dennis,1.85,25.09
+Brentford v Newcastle,1788030000,Brentford,Caoimhin Kelleher,1.89,12.91
+Brentford v Newcastle,1788030000,Brentford,Ellery Balcombe,1.89,12.9
+Brentford v Newcastle,1788030000,Brentford,Hákon Rafn Valdimarsson,1.89,12.91
+Brighton v Ipswich Town,1788030000,Brighton,Bart Verbruggen,2.01,31.53
+Brighton v Ipswich Town,1788030000,Brighton,Jason Steele,2.01,31.53
+Chelsea v Aston Villa,1788030000,Chelsea,Emiliano Martinez,1.9,13.37
+Chelsea v Aston Villa,1788030000,Chelsea,Filip Jörgensen,1.9,12.78
+Chelsea v Aston Villa,1788030000,Chelsea,Mike Penders,1.9,12.78
+Chelsea v Aston Villa,1788030000,Chelsea,Robert Sanchez,1.9,12.78
+Chelsea v Aston Villa,1788030000,Chelsea,Teddy Sharman-Lowe,1.9,13.71
+Coventry City v Bournemouth,1788030000,Coventry City,Carl Rushworth,1.52,13.07
+Coventry City v Bournemouth,1788030000,Coventry City,Ben Wilson,1.52,13.07
+Coventry City v Bournemouth,1788030000,Coventry City,Dan Bentley,1.52,13.07
+Coventry City v Bournemouth,1788030000,Coventry City,Oliver Dovin,1.52,13.07
+Crystal Palace v Sunderland,1788030000,Crystal Palace,Dean Henderson,1.93,8.9
+Crystal Palace v Sunderland,1788030000,Crystal Palace,Walter Benítez,1.93,8.9
+Crystal Palace v Sunderland,1788030000,Crystal Palace,Remi Matthews,1.93,8.9
+Everton v Nott'm Forest,1788030000,Everton,Jordan Pickford,1.78,6.99
+Everton v Nott'm Forest,1788030000,Everton,George Pickford,1.84,6.85
+Everton v Nott'm Forest,1788030000,Everton,Mark Travers,1.78,6.99
+Everton v Nott'm Forest,1788030000,Everton,Tom King,1.78,6.99
+Fulham v Leeds,1788030000,Fulham,Bernd Leno,1.53,7.02
+Fulham v Leeds,1788030000,Fulham,Alfie McNally,1.53,7.02
+Fulham v Leeds,1788030000,Fulham,Benjamin Lecomte,1.53,7.02
+Fulham v Leeds,1788030000,Fulham,Dino Kaiser,1.55,11.16
+Hull City v Man City,1788030000,Hull City,Konstantinos Tzolakis,1.36,7.57
+Hull City v Man City,1788030000,Hull City,Dillon Phillips,1.36,7.57
+Hull City v Man City,1788030000,Hull City,Harvey Cartwright,1.36,7.57
+Hull City v Man City,1788030000,Hull City,Jack Butland,1.36,7.57
+Hull City v Man City,1788030000,Hull City,Thimothée Lo-Tutala,1.36,7.57
+Ipswich Town v Brighton,1788030000,Ipswich Town,Christian Walton,1.42,10.34
+Ipswich Town v Brighton,1788030000,Ipswich Town,Kjell Scherpen,1.42,10.34
+Ipswich Town v Brighton,1788030000,Ipswich Town,Alex Palmer,1.42,10.34
+Ipswich Town v Brighton,1788030000,Ipswich Town,David Button,1.42,10.34
+Ipswich Town v Brighton,1788030000,Ipswich Town,Kayne van Oevelen,1.42,10.34
+Leeds v Fulham,1788030000,Leeds,James Trafford,2.0,15.65
+Leeds v Fulham,1788030000,Leeds,Alex Cairns,2.0,15.65
+Leeds v Fulham,1788030000,Leeds,Lucas Perri,2.0,15.65
+Leeds v Fulham,1788030000,Leeds,Michael Zetterer,2.0,15.65
+Liverpool v Spurs,1788030000,Liverpool,Alisson Becker,1.7,13.24
+Liverpool v Spurs,1788030000,Liverpool,Armin Pecsi,1.7,13.24
+Liverpool v Spurs,1788030000,Liverpool,Freddie Woodman,1.7,13.24
+Liverpool v Spurs,1788030000,Liverpool,Giorgi Mamardashvili,1.7,13.24
+Liverpool v Spurs,1788030000,Liverpool,Harvey Davies,1.7,13.24
+Liverpool v Spurs,1788030000,Liverpool,Vitezslav Jaros,1.7,13.24
+Man City v Hull City,1788030000,Man City,Gianluigi Donnarumma,1.83,16.61
+Man City v Hull City,1788030000,Man City,Gerónimo Rulli,1.83,16.61
+Man City v Hull City,1788030000,Man City,Marcus Bettinelli,1.83,16.61
+Man Utd v Arsenal,1788030000,Man Utd,Senne Lammens,1.54,6.08
+Man Utd v Arsenal,1788030000,Man Utd,Altay Bayindir,1.54,6.08
+Man Utd v Arsenal,1788030000,Man Utd,Karl Darlow,1.54,6.08
+Man Utd v Arsenal,1788030000,Man Utd,Tom Heaton,1.54,6.08
+Newcastle v Brentford,1788030000,Newcastle,Lukás Hornícek,1.45,5.99
+Newcastle v Brentford,1788030000,Newcastle,Ewen Jaouen,1.45,5.99
+Newcastle v Brentford,1788030000,Newcastle,Mark Gillespie,1.45,5.99
+Newcastle v Brentford,1788030000,Newcastle,Nick Pope,1.45,5.99
+Nott'm Forest v Everton,1788030000,Nott'm Forest,Matz Sels,2.22,18.03
+Nott'm Forest v Everton,1788030000,Nott'm Forest,John Victor Maciel Furtado,2.22,18.03
+Nott'm Forest v Everton,1788030000,Nott'm Forest,Steven Benda,2.22,18.03
+Spurs v Liverpool,1788030000,Spurs,Antonín Kinský,1.47,7.62
+Spurs v Liverpool,1788030000,Spurs,Brandon Austin,1.47,7.62
+Spurs v Liverpool,1788030000,Spurs,Guglielmo Vicario,1.47,7.62
+Spurs v Liverpool,1788030000,Spurs,Luca Gunter,1.49,11.33
+Spurs v Liverpool,1788030000,Spurs,Martin Dubravka,1.47,7.62
+Sunderland v Crystal Palace,1788030000,Sunderland,Robin Roefs,1.75,18.69
+Sunderland v Crystal Palace,1788030000,Sunderland,Anthony Patterson,1.75,18.69
+Sunderland v Crystal Palace,1788030000,Sunderland,Melker Ellborg,1.75,18.69

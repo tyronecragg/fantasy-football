@@ -8,7 +8,7 @@ off a partial capture would be wrong. Booking provenance stays 'synthetic' for n
 
 Input CSV columns: match, player_name, odds   (match is a label only; the pipeline never reads it).
 bet365 lists names 'Given Surname', so resolution is easier than Ladbrokes; still routed through the
-shared card name-map (inputs/bet365_name_mappings.csv) + accent/case match. Unresolved names are
+shared card name-map (inputs/card_name_mappings.csv) + accent/case match. Unresolved names are
 reported and skipped. Odds are stored as decimals; the pipeline applies config.MARGIN_CARD downstream.
 
     python tools/bet365_cards.py --input inputs/bet365_cards_gw2.csv [--dry-run]
@@ -35,7 +35,7 @@ def make_resolver(roster_names):
 
     def resolve(raw):
         for cand in candidates(str(raw).strip()):
-            mapped = names.apply_bet365_names(pd.Series([cand])).iloc[0]
+            mapped = names.apply_card_names(pd.Series([cand])).iloc[0]
             hits = norm_map.get(names._norm(mapped))
             if hits and len(hits) == 1:
                 return hits[0]
@@ -72,7 +72,7 @@ def main():
         print(f"\n  UNMATCHED ({len(sorted(set(unmatched)))}) - non-FPL depth or a spelling needing a map:")
         for u in sorted(set(unmatched)):
             print(f"    {u}")
-        print("  Add real FPL players to inputs/bet365_name_mappings.csv and re-run.")
+        print("  Add real FPL players to inputs/card_name_mappings.csv and re-run.")
 
     new = pd.DataFrame({"match_name": "bet365 cards", "date": "",
                         "player_name": resolved["player_name"], "odds_decimal": resolved["odds_decimal"]})

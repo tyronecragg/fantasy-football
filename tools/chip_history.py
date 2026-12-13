@@ -50,10 +50,10 @@ XI_MAX = {"GK": 1, "DEF": 5, "MID": 5, "FWD": 3}
 SQUAD = {"GK": 2, "DEF": 5, "MID": 5, "FWD": 3}
 FIX_COLS = [f"F{k} XP" for k in range(1, 9)]
 # Optimiser's 8-fixture weights (ownership × reliability, F1-normalised; reliability measured in
-# points space 2026-09-02, see optimisation.RELIABILITY_WEIGHTS) — replicated from
+# points space, re-measured 2026-12-10, see optimisation.RELIABILITY_WEIGHTS) — replicated from
 # optimisation.py rather than imported, because importing that module fires its top-level run.
 _OWN = (1.0, 0.920, 0.846, 0.779, 0.716, 0.659, 0.606, 0.558)
-_REL = (1.0, 0.850, 0.710, 0.630, 0.550, 0.470, 0.400, 0.330)   # points-measured 2026-09-02
+_REL = (1.0, 0.826, 0.735, 0.675, 0.637, 0.605, 0.595, 0.563)   # points-measured 2026-27 GW1-13 (2026-12-10)
 HORIZON_W = [(o * r) / (_OWN[0] * _REL[0]) for o, r in zip(_OWN, _REL)]
 
 
@@ -254,6 +254,14 @@ def _hz_value(m, squad_set, xi_set, hw_col, fwd_cols, wts, slots, gk):
     return float(m.loc[xi, hw_col].sum()) + cap + bench_value(m, squad_set, xi_set, hw_col, slots, gk)
 
 
+def _horizon(m):
+    """Fixture columns actually present: config.HORIZON for the live master, 8 for an archived week."""
+    k = 0
+    while k < config.HORIZON and f"F{k + 1} XP" in m.columns:
+        k += 1
+    return k
+
+
 def simulate_weekly_squads(m, budget, current_idx, ft, min_f1_gain, min_remaining_gain, min_total_gain,
                            bench_slots, gk_bench):
     """Play the weekly free-transfer drip FORWARD: each fixture-week make the best transfer, but keep it
@@ -264,7 +272,7 @@ def simulate_weekly_squads(m, budget, current_idx, ft, min_f1_gain, min_remainin
     Returns ({w: (squad_set, xi_set)}, {w: ft_available}) for w=1..HORIZON = the realistic team you'd
     HOLD each week under YOUR real transfer discipline (so the GW-w baseline matches `gated_best_squad`
     for w=1). Greedy/myopic per week, as the weekly game forces."""
-    n, W = config.HORIZON, HORIZON_W
+    n, W = _horizon(m), HORIZON_W
     fwd_of = {}
     for w in range(1, n + 1):                                    # rolling weighted horizon from each week
         cols = [f"F{w + j} XP" for j in range(len(W)) if w + j <= n and f"F{w + j} XP" in m.columns]
@@ -327,7 +335,8 @@ def chip_radar(m, squad, current_idx, budget, ft, min_f1_gain=0.0, min_total_gai
                                                min_remaining_gain, min_total_gain,
                                                WILDCARD_BENCH_SLOTS, WILDCARD_GK_BENCH)
     rows = []
-    for k in range(1, config.HORIZON + 1):
+    n = _horizon(m)
+    for k in range(1, n + 1):
         col = f"F{k} XP"
         ev15 = evolved[k][0]
         ev = m.loc[list(ev15)]
@@ -346,7 +355,7 @@ def chip_radar(m, squad, current_idx, budget, ft, min_f1_gain=0.0, min_total_gai
         # `_hw{k}` from the sim) MINUS your evolved squad held over it. "Is it worth wildcarding here,
         # given I've been making regular transfers?" Both sides carry per-fixture captaincy + bench.
         hw = f"_hw{k}"
-        fwd = [f"F{k + j} XP" for j in range(len(HORIZON_W)) if k + j <= config.HORIZON and f"F{k + j} XP" in m.columns]
+        fwd = [f"F{k + j} XP" for j in range(len(HORIZON_W)) if k + j <= n and f"F{k + j} XP" in m.columns]
         wts = HORIZON_W[:len(fwd)]
         _, ev_hxi = best_xi(ev, hw)                             # evolved squad's XI over the forward window
         wc_k = best_squad(m, budget, hw, current_idx, 15, want="both",      # unlimited => global-optimal window team
@@ -388,6 +397,10 @@ def main():
                     help="free transfers available - the baseline both deltas are measured against (default 1)")
     ap.add_argument("--bank", type=float, default=0.0, help="money in the bank, added to the rebuild budget")
     ap.add_argument("--budget", type=float, help="override the rebuild budget (default: squad value + bank)")
+    ap.add_argument("--from-archive", action="store_true",
+                    help="read the player table from the ARCHIVE (inputs/historical_player_data.csv, this "
+                         "season + --gw, F1-F8 as frozen at that deadline) instead of outputs/players_master.csv "
+                         "- for a missed week after the window has already rolled on")
     ap.add_argument("--radar", action="store_true",
                     help="also print the forward F1..F8 chip radar (each fixture as a full-weight one-off)")
     ap.add_argument("--min-f1-gain", type=float, default=0.5,
@@ -405,8 +418,16 @@ def main():
         raise SystemExit("could not infer gameweek — pass --gw N")
     ft = a.free_transfers
 
-    radar_cols = [f"F{k} XP" for k in range(1, config.HORIZON + 1) if f"F{k} XP" in pd.read_csv(MASTER, nrows=0).columns]
-    m = pd.read_csv(MASTER)[["Player Name", "Position", "Team", "Cost"] + radar_cols].copy()
+    if a.from_archive:
+        src = pd.read_csv(os.path.join(ROOT, "inputs", "historical_player_data.csv"), low_memory=False)
+        src = src[(src["Season"] == a.season) & (src["Gameweek"] == gw)].reset_index(drop=True)
+        if src.empty:
+            raise SystemExit(f"no archived rows for {a.season} GW{gw}")
+        print(f"reading {len(src)} archived players for {a.season} GW{gw} (not the live master)")
+    else:
+        src = pd.read_csv(MASTER)
+    radar_cols = [f"F{k} XP" for k in range(1, config.HORIZON + 1) if f"F{k} XP" in src.columns]
+    m = src[["Player Name", "Position", "Team", "Cost"] + radar_cols].copy()
     m["_htotal"] = sum(w * m[c] for w, c in zip(HORIZON_W, FIX_COLS))   # optimiser's 8-fixture total (F1-F8)
     names = current_squad_names(gw)          # the squad you carried INTO this GW (GW-1)
     squad = m[m["Player Name"].isin(names)]

@@ -1,0 +1,32 @@
+{
+  "sportsbet_clean_sheet_odds.csv": {
+    "state": "real",
+    "source": "betway",
+    "detail": "20 priced",
+    "ts": "2026-12-13T13:54:29"
+  },
+  "sportsbet_clean_sheet_odds_f2.csv": {
+    "state": "real",
+    "source": "betway",
+    "detail": "20 priced (F2 / next gameweek)",
+    "ts": "2026-12-13T13:54:29"
+  },
+  "sportsbet_team_goals_odds.csv": {
+    "state": "real",
+    "source": "betway",
+    "detail": "20 priced",
+    "ts": "2026-12-13T13:54:29"
+  },
+  "sportsbet_team_goals_odds_f2.csv": {
+    "state": "real",
+    "source": "betway",
+    "detail": "20 priced (F2 / next gameweek)",
+    "ts": "2026-12-13T13:54:29"
+  },
+  "sportsbet_win_draw_win_odds.csv": {
+    "state": "real",
+    "source": "betway",
+    "detail": "20 priced",
+    "ts": "2026-12-13T13:54:29"
+  }
+}

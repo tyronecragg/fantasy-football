@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5
+Nottingham Forest vs. Chelsea,2026-11-27T20:00:00,Nott'm Forest,Chelsea,2.01,1.66,,,2.01,1.66,,
+Nottingham Forest vs. Chelsea,2026-11-27T20:00:00,Chelsea,Nott'm Forest,2.12,1.59,,,2.12,1.59,,
+Leeds United vs. Coventry City,2026-11-28T15:00:00,Leeds,Coventry City,1.49,2.33,4.3,1.15,1.49,2.33,4.3,1.15
+Leeds United vs. Coventry City,2026-11-28T15:00:00,Coventry City,Leeds,3.6,1.22,,,3.6,1.22,,
+Manchester United vs. Brentford FC,2026-11-28T15:00:00,Man Utd,Brentford,1.73,1.91,,,1.73,1.91,,
+Manchester United vs. Brentford FC,2026-11-28T15:00:00,Brentford,Man Utd,2.12,1.59,,,2.12,1.59,,
+Ipswich Town vs. Aston Villa,2026-11-28T17:30:00,Ipswich Town,Aston Villa,2.31,1.5,,,2.31,1.5,,
+Ipswich Town vs. Aston Villa,2026-11-28T17:30:00,Aston Villa,Ipswich Town,1.66,2.0,,,1.66,2.0,,
+Everton FC vs. Liverpool FC,2026-11-29T12:00:00,Everton,Liverpool,2.8,1.34,,,2.8,1.34,,
+Everton FC vs. Liverpool FC,2026-11-29T12:00:00,Liverpool,Everton,1.61,2.09,,,1.61,2.09,,
+Brighton vs. Newcastle United,2026-11-29T14:05:00,Brighton,Newcastle,1.47,2.38,4.4,1.15,1.47,2.38,4.4,1.15
+Brighton vs. Newcastle United,2026-11-29T14:05:00,Newcastle,Brighton,2.9,1.32,,,2.9,1.32,,
+Crystal Palace vs. Hull City,2026-11-29T14:05:00,Crystal Palace,Hull City,1.75,1.89,,,1.75,1.89,,
+Crystal Palace vs. Hull City,2026-11-29T14:05:00,Hull City,Crystal Palace,2.65,1.38,,,2.65,1.38,,
+Fulham FC vs. AFC Bournemouth,2026-11-29T14:05:00,Fulham,Bournemouth,2.2,1.55,,,2.2,1.55,,
+Fulham FC vs. AFC Bournemouth,2026-11-29T14:05:00,Bournemouth,Fulham,2.03,1.64,,,2.03,1.64,,
+Sunderland AFC vs. Tottenham,2026-11-29T14:05:00,Sunderland,Spurs,2.95,1.32,,,2.95,1.32,,
+Sunderland AFC vs. Tottenham,2026-11-29T14:05:00,Spurs,Sunderland,1.97,1.68,,,1.97,1.68,,
+Arsenal vs. Manchester City,2026-11-29T16:30:00,Arsenal,Man City,1.79,1.85,,,1.79,1.85,,
+Arsenal vs. Manchester City,2026-11-29T16:30:00,Man City,Arsenal,2.55,1.42,,,2.55,1.42,,

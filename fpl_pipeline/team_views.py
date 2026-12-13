@@ -1,4 +1,4 @@
-"""Personal team views applied to the PRICED weeks (F1, and F2 where Betway prices it).
+"""Personal team views applied to the PRICED weeks (F1, and F2/F3 where Betway prices them).
 
 The rating-served weeks (F3-F8) take the views through rating.apply_team_views. This module shades
 the bookmaker-derived numbers for the priced weeks at config.TEAM_VIEW_MARKET_WEIGHT (0.5 = half
@@ -74,8 +74,8 @@ def shade(teamview, mkts, roster, views, weight=None):
     eff = {t: n * weight for t, n in views.items()}
     tv, mk = teamview.copy(), dict(mkts)
     gfor = {}
-    for wk in ("f1", "f2"):
-        if f"{wk}_opponent" not in tv:
+    for wk in ("f1", "f2", "f3"):
+        if f"{wk}_opponent" not in tv or f"{wk}_win" not in tv:
             continue
         nt = tv["team"].map(eff).fillna(0.0).values
         no = pd.Series(tv[f"{wk}_opponent"]).map(eff).fillna(0.0).values
@@ -94,13 +94,13 @@ def shade(teamview, mkts, roster, views, weight=None):
         g = gfor.get(wk)
         return np.ones(len(teams)) if g is None else 1 / teams.map(g).fillna(1.0).values
 
-    for key, wk in (("clean_sheet", "f1"), ("f2_clean_sheet", "f2")):
+    for key, wk in (("clean_sheet", "f1"), ("f2_clean_sheet", "f2"), ("f3_clean_sheet", "f3")):
         if key in mk and len(mk[key]):
             d = mk[key].copy()
             lam = -np.log(pd.to_numeric(d["prob"], errors="coerce").clip(1e-9, 1))
             d["prob"] = np.exp(-lam * against(wk, d["team"])).where(d["prob"].notna(), d["prob"])
             mk[key] = d
-    for key, wk in (("concede", "f1"), ("f2_concede", "f2")):
+    for key, wk in (("concede", "f1"), ("f2_concede", "f2"), ("f3_concede", "f3")):
         if key in mk and len(mk[key]):
             d = mk[key].copy()
             f = against(wk, d["team"])

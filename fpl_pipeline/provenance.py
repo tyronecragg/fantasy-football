@@ -33,6 +33,9 @@ FRIENDLY = {
     "sportsbet_team_goals_odds.csv": "team goals",
     "sportsbet_team_goals_odds_f2.csv": "team goals (F2)",
     "sportsbet_goalkeeper_saves_odds.csv": "gk saves",
+    "sportsbet_win_draw_win_odds_f3.csv": "win/draw/win (F3)",
+    "sportsbet_clean_sheet_odds_f3.csv": "clean sheet (F3)",
+    "sportsbet_team_goals_odds_f3.csv": "team goals (F3)",
 }
 
 

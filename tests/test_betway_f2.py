@@ -151,3 +151,37 @@ def test_team_goals_column_order_matches_concede_market(monkeypatch):
     cm = markets.concede_market(out["team_goals"])
     assert {"Arsenal", "Aston Villa"} <= set(cm["team"])          # both sides, not just away
     assert (cm["prob4"] < cm["prob2"]).all()                     # 4+ rarer than 2+ (bug: equal)
+
+
+def test_assign_by_schedule_ignores_leftover_and_later_matches():
+    f1 = {frozenset(("Arsenal", "Chelsea")), frozenset(("Leeds", "Fulham"))}
+    f2 = {frozenset(("Arsenal", "Leeds")), frozenset(("Chelsea", "Fulham"))}
+    rows = [("e0", "Hull City vs. Brighton", "2026-11-22T14:00:00"),      # leftover from the GW in play
+            ("e1", "Arsenal vs. Chelsea", "2026-11-28T15:00:00"),
+            ("e2", "Leeds United vs. Fulham FC", "2026-11-28T15:00:00"),
+            ("e3", "Chelsea vs. Fulham FC", "2026-12-02T19:30:00"),
+            ("e4", "Spurs vs. Everton FC", "2026-12-05T15:00:00")]          # a later gameweek
+    gw_of, ordered = betway.assign_by_schedule(rows, f1, f2)
+    assert [m for _, m, _ in ordered] == ["Arsenal vs. Chelsea", "Leeds United vs. Fulham FC", "Chelsea vs. Fulham FC"]
+    assert gw_of == {"Arsenal vs. Chelsea": "f1", "Leeds United vs. Fulham FC": "f1", "Chelsea vs. Fulham FC": "f2"}
+
+
+def test_assign_by_schedule_tags_the_gameweek_after_next_as_f3():
+    f1 = {frozenset(("Arsenal", "Chelsea"))}
+    f2 = {frozenset(("Chelsea", "Fulham"))}
+    f3 = {frozenset(("Spurs", "Everton"))}
+    rows = [("e1", "Arsenal vs. Chelsea", "2026-11-28T15:00:00"),
+            ("e3", "Chelsea vs. Fulham FC", "2026-12-02T19:30:00"),
+            ("e4", "Spurs vs. Everton FC", "2026-12-05T15:00:00"),
+            ("e5", "Leeds United vs. Hull City", "2026-12-12T15:00:00")]     # beyond F3: ignored
+    gw_of, ordered = betway.assign_by_schedule(rows, f1, f2, f3)
+    assert gw_of == {"Arsenal vs. Chelsea": "f1", "Chelsea vs. Fulham FC": "f2", "Spurs vs. Everton FC": "f3"}
+    assert [m for _, m, _ in ordered][-1] == "Spurs vs. Everton FC"
+
+
+def test_f3_market_empty_file_gives_empty_lookup_frames():
+    sb = {"f3_clean_sheet": pd.DataFrame(), "f3_team_goals": pd.DataFrame()}
+    cs = markets._f3_market(sb, "f3_clean_sheet", markets.clean_sheet_market)
+    con = markets._f3_market(sb, "f3_team_goals", lambda d: markets.concede_market(d))
+    assert cs.empty and list(cs.columns) == ["team", "prob"]
+    assert con.empty and list(con.columns) == ["team", "prob2", "prob4"]

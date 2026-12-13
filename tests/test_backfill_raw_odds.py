@@ -20,4 +20,5 @@ def test_invert_recovers_the_quoted_price(knots):
 def test_assist_regime_lookup():
     assert b._knots("goalscorer", "2026-2027", 2) == config.LONGSHOT_CALIBRATION
     assert b._knots("assist", "2026-2027", 2) == config.ASSIST_CURVE_REGIMES[0][3]
-    assert b._knots("assist", "2026-2027", 9) == config.LONGSHOT_CALIBRATION_ASSIST
+    assert b._knots("assist", "2026-2027", 9) == config.ASSIST_CURVE_REGIMES[2][3]
+    assert b._knots("assist", "2026-2027", 11) == config.LONGSHOT_CALIBRATION_ASSIST

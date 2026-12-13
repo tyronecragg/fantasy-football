@@ -364,6 +364,14 @@ def solve_formation(df, shape, max_per_club, force_in=(), force_cap=None, cap_al
     return total, xi, df.loc[cap_i]
 
 
+def only_formations(*names):
+    """Restrict every solve (base pick, watchlist, contingency) to these formations, e.g.
+    only_formations("3-1-1") for a week that fixes the shape."""
+    keep = {n: FORMATIONS[n] for n in names}
+    FORMATIONS.clear()
+    FORMATIONS.update(keep)
+
+
 def best_over_formations(df, max_per_club, force_in=(), force_cap=None, cap_allowed=None):
     """Best (total, xi, cap) across all six formations, or None."""
     best = None
@@ -374,8 +382,20 @@ def best_over_formations(df, max_per_club, force_in=(), force_cap=None, cap_allo
     return best
 
 
+def start_ratio(df):
+    """Per player: value IF he starts ÷ current XP. Only the PRE-BONUS points scale with start
+    (F1 XP Pre = start x full-match value, exact); the bonus term does not, so dividing the whole
+    XP by start would over-inflate it. Scale the pre-bonus part and keep the bonus."""
+    start = df["F1 Start"].fillna(0.0)
+    if "F1 XP Pre" in df.columns:
+        xppre = df["F1 XP Pre"].fillna(0.0)
+        full_single = xppre / start.clip(lower=1e-6) + (df[XP_COL] - xppre)
+        return full_single / df[XP_COL].where(df[XP_COL].abs() > 1e-9, other=1.0)
+    return 1.0 / start.clip(lower=1e-6)       # fallback: whole-XP scaling
+
+
 def highlight_if_start(df, base_total, base_xi, max_per_club, boost_tag, base_cap=None,
-                       max_candidates=40, min_gain=0.1):
+                       max_candidates=40, min_gain=0.1, cond_eff=None, cond_cap=None):
     """'Bring in if they start' watchlist, grouped by club.
 
     Because the Challenge lets you change a player until their match kicks off, a rotation
@@ -398,18 +418,15 @@ def highlight_if_start(df, base_total, base_xi, max_per_club, boost_tag, base_ca
     start = df["F1 Start"].fillna(0.0)
     base = df["Player Name"].isin(base_names)
     min_base_eff = df.loc[base, "eff_xp"].min()
-    # Value IF they start. Only the PRE-BONUS points scale with start (F1 XP Pre = start x
-    # full-match value, exact); the bonus term does not, so dividing the whole XP by start
-    # would over-inflate it. Scale the pre-bonus part, keep the bonus, and lift eff/cap by
-    # that ratio (exact for the x2 weeks; a close approximation for the add-on weeks).
-    if "F1 XP Pre" in df.columns:
-        xppre = df["F1 XP Pre"].fillna(0.0)
-        full_single = xppre / start.clip(lower=1e-6) + (df[XP_COL] - xppre)
-        ratio = full_single / df[XP_COL].where(df[XP_COL].abs() > 1e-9, other=1.0)
-    else:
-        ratio = 1.0 / start.clip(lower=1e-6)       # fallback: whole-XP scaling
-    cond_eff = df["eff_xp"] * ratio
-    cond_cap = df["cap_bonus"] * ratio
+    # Value IF they start: eff/cap lifted by start_ratio (exact for the x2 weeks; close for the
+    # add-on weeks). A week whose twist changes non-linearly with starting (GW11 subs) passes
+    # its own cond_eff / cond_cap instead.
+    if cond_eff is None:
+        ratio = start_ratio(df)
+        cond_eff = df["eff_xp"] * ratio
+        cond_cap = df["cap_bonus"] * ratio
+    elif cond_cap is None:
+        cond_cap = cond_eff
 
     # only uncertain starters who, confirmed, could out-score the weakest current pick
     cand = df.index[(start > 0.0) & (start < 1.0) & (~base) & (cond_eff > min_base_eff)]
@@ -497,12 +514,16 @@ def highlight_if_start(df, base_total, base_xi, max_per_club, boost_tag, base_ca
         print(f"({', '.join(footer)} — hidden)")
 
 
-def contingency_plan(df, base_total, xi, cap, max_per_club, boost_tag):
+def contingency_plan(df, base_total, xi, cap, max_per_club, boost_tag, if_out_eff=None):
     """'IF A PICK DOESN'T START' — for each selected player, in kickoff order, the best change if
     their lineup drops and they're out. At that moment anyone whose match kicks off EARLIER is
     already locked in (and keeps the armband if they had it); only players whose match is at
     that kickoff time or later can come in. Replacements are valued at their normal (weighted)
     XP, since later lineups aren't known yet. Formation may change if the locked players fit.
+
+    if_out_eff (optional Series): a week where a non-starter still scores (GW11: benched players
+    can come on) keeps the pick in the pool at this value instead of removing him; if he's still
+    worth keeping the line says so.
     """
     kickoffs = load_kickoffs()
     if not kickoffs:
@@ -526,10 +547,13 @@ def contingency_plan(df, base_total, xi, cap, max_per_club, boost_tag):
             continue   # already played — nothing left to plan
         t = ko[p]
         locked = [i for i in picks if i != p and ko[i] < t]
-        pool = df.index[(df.index != p) & ((ko >= t) | df.index.isin(locked))]
+        keep_p = if_out_eff is not None
+        pool = df.index[((df.index != p) | keep_p) & ((ko >= t) | df.index.isin(locked))]
         # tiny bonus for keeping current picks / captain, so ties don't trigger needless churn
         sub = df.loc[pool].copy()
         sub[["eff_xp", "cap_bonus"]] = sub[["eff_xp", "cap_bonus"]].astype(float)
+        if keep_p:
+            sub.loc[p, ["eff_xp", "cap_bonus"]] = float(if_out_eff[p])
         sub.loc[sub.index.isin(picks), "eff_xp"] += 1e-3
         if cap_i in sub.index:
             sub.loc[cap_i, "cap_bonus"] += 1e-3
@@ -545,6 +569,16 @@ def contingency_plan(df, base_total, xi, cap, max_per_club, boost_tag):
             continue
         _, new_xi, new_cap = best
         new_names = set(new_xi["Player Name"])
+        if keep_p and name in new_names:
+            note = f"keep him (off the bench still worth {float(if_out_eff[p]):.2f})"
+            if new_cap["Player Name"] != cap["Player Name"]:
+                note += f" | captain -> {new_cap['Player Name']}"
+            extra_in = [r["Player Name"] for _, r in new_xi.iterrows() if r.name not in picks]
+            if extra_in:
+                extra_out = [df.loc[i, "Player Name"] for i in picks if df.loc[i, "Player Name"] not in new_names]
+                note += f" | OUT {', '.join(extra_out)} | IN {', '.join(extra_in)}"
+            print(f"{head}: {note}")
+            continue
         out_ = [df.loc[i, "Player Name"] for i in picks
                 if i != p and df.loc[i, "Player Name"] not in new_names]
         in_ = [r["Player Name"] for _, r in new_xi.iterrows() if r.name not in picks]
@@ -557,7 +591,8 @@ def contingency_plan(df, base_total, xi, cap, max_per_club, boost_tag):
 
 
 
-def solve_and_report(df, max_per_club, title_lines, boost_tag, show_watchlist=True, show_contingency=True):
+def solve_and_report(df, max_per_club, title_lines, boost_tag, show_watchlist=True, show_contingency=True,
+                     cond_eff=None, cond_cap=None, if_out_eff=None):
     """Rank all six formations on the prepared frame and print the best XI.
     df must carry: eff_xp, cap_bonus, boosted (bool). boost_tag labels boosted rows."""
     print("=" * 72)
@@ -605,8 +640,9 @@ def solve_and_report(df, max_per_club, title_lines, boost_tag, show_watchlist=Tr
 
     _archive_reminder()
     if show_watchlist:
-        highlight_if_start(df, total, xi, max_per_club, boost_tag, base_cap=cap["Player Name"])
+        highlight_if_start(df, total, xi, max_per_club, boost_tag, base_cap=cap["Player Name"],
+                           cond_eff=cond_eff, cond_cap=cond_cap)
     if show_contingency:
-        contingency_plan(df, total, xi, cap, max_per_club, boost_tag)
+        contingency_plan(df, total, xi, cap, max_per_club, boost_tag, if_out_eff=if_out_eff)
     _archive_reminder()
     return results

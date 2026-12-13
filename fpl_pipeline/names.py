@@ -12,10 +12,10 @@ import pandas as pd
 from . import config
 
 NAME_MAPPINGS_CSV = os.path.join(config.INPUTS_DIR, "name_mappings.csv")
-# Bet365 markets are collected by hand and spell some players differently from Betway.
-# They get their OWN mapping so fixing a Bet365 name can never disturb how the roster is
-# cleaned for the Betway markets (name_mappings.csv above).
-BET365_NAME_MAPPINGS_CSV = os.path.join(config.INPUTS_DIR, "bet365_name_mappings.csv")
+# Card (booking) odds come from a separate bookmaker (Ladbrokes; Bet365 originally) that spells
+# some players differently from Betway. They get their OWN mapping so fixing a card-source name can
+# never disturb how the roster is cleaned for the Betway markets (name_mappings.csv above).
+CARD_NAME_MAPPINGS_CSV = os.path.join(config.INPUTS_DIR, "card_name_mappings.csv")
 
 _cache = {}
 
@@ -52,10 +52,11 @@ def apply_team_names(series, path=None):
     return series.map(m).fillna(series)
 
 
-def apply_bet365_names(series, path=None):
-    """Map raw Bet365 names to canonical FPL names via the Bet365-only mapping; unknown names
-    pass through. Separate from apply_player_names so it never touches the Betway markets."""
-    return apply_player_names(series, path or BET365_NAME_MAPPINGS_CSV)
+def apply_card_names(series, path=None):
+    """Map raw card-odds names (Ladbrokes / Bet365) to canonical FPL names via the card-only
+    mapping; unknown names pass through. Separate from apply_player_names so it never touches the
+    Betway markets."""
+    return apply_player_names(series, path or CARD_NAME_MAPPINGS_CSV)
 
 
 def _norm(s):

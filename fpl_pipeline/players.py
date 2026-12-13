@@ -207,7 +207,7 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
         """P(score 2+), P(score 3+) from P(score 1+): Poisson curve in improved mode,
         the workbook's step ladders in parity mode."""
         if improved:
-            return model.poisson_score2(p1), model.poisson_score3(p1)
+            return model.brace_score2(p1), model.poisson_score3(p1)
         return model.ladder_score2(p1), model.ladder_score3(p1)
 
     def blend_with_f1(col, f1_col, stat):
@@ -267,6 +267,15 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
                 m[f"{prefix} Defensive Contribution - {_pos}"] = m[f"F1 Defensive Contribution - {_pos}"]
             return
         mult = model.dc_favourite_multiplier(win, pos)
+        # opponent effect (config.DC_OPPONENT_STRENGTH): how much DefCon this fixture's opponent concedes
+        opp_index = dc_stats.get("opp_index") or {}
+        strength = getattr(config, "DC_OPPONENT_STRENGTH", None) or {}
+        if opp_index and strength:
+            opp = vlookup(team, teamview, "team", f"{prefix.lower()}_opponent")
+            for _pos, b in strength.items():
+                if _pos in opp_index and b:
+                    f = opp.map(opp_index[_pos]).fillna(1.0).astype(float) ** b
+                    mult = mult.where(pos != _pos, mult * f)
         for _pos in dc_tables:
             row = prm.loc[_pos]
             p = model.dc_probability_start(m["_dc_rate"] * mult, m["_dc_p90"], config.DC_SUB_MINUTES.get(_pos, 69.0),
@@ -290,6 +299,11 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
 
     m["F1 Score 1+"] = vlookup(name, mkts["score1"], "player", "prob")
     m["F1 Score 2+"] = vlookup(name, mkts["score2"], "player", "prob")
+    if improved and getattr(config, "BRACE_CURVE", None):
+        from . import provenance
+        if not provenance.is_real("sportsbet_two_goals_odds.csv"):
+            # no bookmaker 2+ price: derive from the calibrated anytime chance (config.BRACE_CURVE)
+            m["F1 Score 2+"] = model.brace_score2(m["F1 Score 1+"])
     m["F1 Score 3+"] = (model.poisson_score3(m["F1 Score 1+"]) if improved
                         else model.ladder_score3(m["F1 Score 1+"]))
     m["F1 Assist"] = vlookup(name, mkts["assist"], "player", "prob")
@@ -379,7 +393,7 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
             p1 = (m["Score 1+ Factor"] * model.baseline("score1", m["F1 Win"], m["F1 Opponent Win"],
                                                         pos, home1)).clip(0.0, 1.0)
             m.loc[gap_s, "F1 Score 1+"] = p1[gap_s]
-            m.loc[gap_s & m["F1 Score 2+"].isna(), "F1 Score 2+"] = model.poisson_score2(p1)[gap_s]
+            m.loc[gap_s & m["F1 Score 2+"].isna(), "F1 Score 2+"] = model.brace_score2(p1)[gap_s]
             m.loc[gap_s, "F1 Score 3+"] = model.poisson_score3(p1)[gap_s]
         gap_a = outfield & have_odds & m["F1 Assist"].isna() & m["Assist Factor"].notna()
         if gap_a.any():
@@ -597,6 +611,16 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
                 m["Title"], m["Relegation"],
                 m[f"{p} Opponent Title"], m[f"{p} Opponent Relegation"], home)
             clip01([f"{p} Win Pred", f"{p} Opponent Win Pred"])
+        if improved and k == 3 and "f3_win" in teamview:
+            # Betway lists the gameweek after next with full team markets: real 1X2 replaces the
+            # rating wherever priced (like F2); the rating stays the fallback for unpriced matches.
+            rw3 = vlookup(team, teamview, "team", "f3_win")
+            ro3 = vlookup(team, teamview, "team", "f3_opponent_win")
+            real3 = rw3.notna() & ro3.notna()
+            if real3.any():
+                m[f"{p} Win Pred"] = rw3.where(real3, m[f"{p} Win Pred"])
+                m[f"{p} Opponent Win Pred"] = ro3.where(real3, m[f"{p} Opponent Win Pred"])
+                print(f"  F3: real match odds for {int(real3.sum())} players (rating for the rest)")
         m[f"{p} Diff"] = m[f"{p} Win Pred"] - m[f"{p} Opponent Win Pred"]
 
         w, ow = m[f"{p} Win Pred"], m[f"{p} Opponent Win Pred"]
@@ -619,6 +643,13 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
                 _raw = m[f"{p} {_label}"].clip(0.0, 1.0)
                 m[f"{p} {_label}"] = (_w * preds[_stat] + (1 - _w) * _raw).values
             apply_stacks(p, {"score1": score_raw, "yellow": yellow_raw}, {}, k)
+        if improved and k == 3:                        # real F3 team markets win where priced (like F2)
+            cs3, con3 = mkts.get("f3_clean_sheet"), mkts.get("f3_concede")
+            for col, tbl, vcol in ((f"{p} Clean Sheet", cs3, "prob"), (f"{p} Concede 2+ Goals", con3, "prob2"),
+                                   (f"{p} Concede 4+ Goals", con3, "prob4")):
+                if tbl is not None and len(tbl):
+                    real = vlookup(team, tbl, "team", vcol)
+                    m[col] = real.where(real.notna(), m[col])
         m[f"{p} Score 2+"], m[f"{p} Score 3+"] = score_curves(m[f"{p} Score 1+"])
         dc_fixture(p, w)                              # this fixture's predicted win prob
         clip01([f"{p} Assist", f"{p} Yellow Card", f"{p} Clean Sheet", f"{p} Concede 2+ Goals",

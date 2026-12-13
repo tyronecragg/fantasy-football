@@ -43,6 +43,8 @@ ALIASES = {
     "Joseph Gomez": "Joe Gomez",
     "Pascal Groß": "Pascal Gross",
 }
+# surname-only matches that land on the WRONG player (different person, same surname) - skipped
+NOT_SAME = {"Jacob Bruun Larsen", "Yerson Mosquera", "Bashir Humphreys"}
 
 
 def norm(s):
@@ -61,6 +63,9 @@ def build(raw_path, out_path, last_season=False):
 
     out, missed, fuzzy = {}, [], []
     for nm, pct, p90 in rows:
+        if nm in NOT_SAME:
+            missed.append(nm)
+            continue
         canon = ALIASES.get(nm)
         if canon is None:
             canon = by.get(norm(nm))

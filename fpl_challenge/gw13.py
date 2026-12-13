@@ -33,6 +33,8 @@ def compute(df):
     df["eff_xp"] = df[cc.XP_COL] + extra
     df["cap_bonus"] = df["eff_xp"]
     df["boosted"] = extra > 0.5
+    # value IF HE STARTS (for the watchlist): full-start XP + the dribble term at start = 1
+    df["if_start"] = df[cc.XP_COL] * cc.start_ratio(df) + (lam + BONUS * p3)
     return df
 
 
@@ -50,7 +52,8 @@ def main(confirmed_not_starting=None, confirmed_starting=None,
 
     title = ["FPL CHALLENGE  |  GW13 'Dribbling: 20'  |  +1 per dribble, +5 once for 3 or more",
              f"extra = start × (expected dribbles + 5 × chance of 3+), {MINS:g} mins per start"]
-    cc.solve_and_report(df, args.max_per_club, title, "DRIB")
+    cc.solve_and_report(df, args.max_per_club, title, "DRIB",
+                        cond_eff=df["if_start"], cond_cap=df["if_start"])
 
 
 if __name__ == "__main__":

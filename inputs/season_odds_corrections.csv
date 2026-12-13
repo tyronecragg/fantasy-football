@@ -1,2 +1,4 @@
 market,Team,corrected_odds,reason
 relegation,Man City,750,market prices points-deduction legal risk (~8%); strength-implied odds interpolated from title-odds peers (Arsenal 857 / Liverpool 588)
+title,Man City,7.7,"market prices punishment risk (raw 14.9 ~6%); football-only ~12% = raw / (1 - ~49% punishment chance); match-odds rating 2nd (1.18) behind Arsenal (1.35), ahead of Liverpool (0.73, 12.9) and Brighton (10.9) - 2026-11-20"
+top6,Man City,1.04,"market prices punishment risk (raw 1.66 ~56%); football-only ~89%: 2nd-best on match-odds rating, so between Arsenal (1.002) and Liverpool (1.14) - 2026-11-20"
