@@ -3,22 +3,22 @@ David Raya,Arsenal,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Declan Rice,Arsenal,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Gabriel Magalhaes,Arsenal,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Martin Odegaard,Arsenal,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Kai Havertz,Arsenal,0.954,0.954,0.95,0.957,0.957,0.957,0.957,0.957
-Riccardo Calafiori,Arsenal,0.9,0.9,0.9,0.9,0.9,0.9,0.9,0.9
-Noni Madueke,Arsenal,0.88,0.7,0.62,0.625,0.625,0.625,0.625,0.625
-Bruno Guimaraes,Arsenal,0.649,0.649,0.646,0.651,0.651,0.651,0.651,0.651
-Christos Tzolis,Arsenal,0.6,0.55,0.441,0.38,0.38,0.38,0.38,0.38
-William Saliba,Arsenal,0.6,0.42,0.48,0.52,0.52,0.52,0.52,0.52
-Jurrien Timber,Arsenal,0.552,0.552,0.55,0.554,0.554,0.554,0.554,0.554
-Eberechi Eze,Arsenal,0.462,0.433,0.295,0.28,0.28,0.28,0.28,0.28
-Ezri Konsa,Arsenal,0.45,0.58,0.52,0.48,0.48,0.48,0.48,0.48
-Ben White,Arsenal,0.401,0.399,0.439,0.453,0.453,0.453,0.453,0.453
-Myles Lewis-Skelly,Arsenal,0.27,0.269,0.297,0.306,0.306,0.306,0.306,0.306
-Piero Hincapie,Arsenal,0.095,0.1,0.1,0.1,0.1,0.1,0.1,0.1
-Bukayo Saka,Arsenal,0.089,0.397,0.65,0.655,0.655,0.655,0.655,0.655
-Martin Zubimendi,Arsenal,0.089,0.088,0.097,0.101,0.101,0.101,0.101,0.101
-Viktor Gyokeres,Arsenal,0.044,0.044,0.049,0.05,0.05,0.05,0.05,0.05
-Cristhian Mosquera,Arsenal,0.015,0.015,0.017,0.017,0.017,0.017,0.017,0.017
+Kai Havertz,Arsenal,0.954,0.9759,0.9603,0.957,0.957,0.957,0.957,0.957
+Riccardo Calafiori,Arsenal,0.9,0.9207,0.9098,0.9,0.9,0.9,0.9,0.9
+Noni Madueke,Arsenal,0.88,0.7161,0.6267,0.625,0.625,0.625,0.625,0.625
+Bruno Guimaraes,Arsenal,0.649,0.6639,0.653,0.651,0.651,0.651,0.651,0.651
+Christos Tzolis,Arsenal,0.65,0.5626,0.4458,0.3763,0.3763,0.3763,0.3763,0.3763
+William Saliba,Arsenal,0.7,0.62,0.62,0.62,0.62,0.62,0.62,0.62
+Jurrien Timber,Arsenal,0.45,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+Eberechi Eze,Arsenal,0.4345,0.4429,0.2982,0.2773,0.2773,0.2773,0.2773,0.2773
+Ezri Konsa,Arsenal,0.35,0.42,0.42,0.42,0.42,0.42,0.42,0.42
+Ben White,Arsenal,0.55,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+Myles Lewis-Skelly,Arsenal,0.2539,0.2752,0.3002,0.303,0.303,0.303,0.303,0.303
+Piero Hincapie,Arsenal,0.0893,0.1023,0.1011,0.099,0.099,0.099,0.099,0.099
+Bukayo Saka,Arsenal,0.0,0.15,0.5,0.655,0.655,0.655,0.655,0.655
+Martin Zubimendi,Arsenal,0.0837,0.09,0.0981,0.1,0.1,0.1,0.1,0.1
+Viktor Gyokeres,Arsenal,0.0414,0.045,0.0495,0.0495,0.0495,0.0495,0.0495,0.0495
+Cristhian Mosquera,Arsenal,0.0141,0.0153,0.0172,0.0168,0.0168,0.0168,0.0168,0.0168
 Ethan Nwaneri,Arsenal,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Fabio Vieira,Arsenal,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Gabriel Jesus,Arsenal,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -32,20 +32,20 @@ Boubacar Kamara,Aston Villa,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Johan Manzambi,Aston Villa,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 John McGinn,Aston Villa,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Nicolas Jackson,Aston Villa,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Victor Lindelof,Aston Villa,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+Victor Lindelof,Aston Villa,0.5,0.85,1.0,1.0,1.0,1.0,1.0,1.0
 Zion Suzuki,Aston Villa,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Ian Maatsen,Aston Villa,0.95,0.95,0.95,0.95,0.95,0.95,0.95,0.95
-Alysson Edward Franco da Rocha dos Santos,Aston Villa,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85
-Pau Torres,Aston Villa,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85
-Joao Gomes,Aston Villa,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7
-Matty Cash,Aston Villa,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6
-Aaron Wan-Bissaka,Aston Villa,0.375,0.375,0.375,0.375,0.375,0.375,0.375,0.375
-Leon Goretzka,Aston Villa,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35
-Tyrone Mings,Aston Villa,0.141,0.141,0.141,0.141,0.141,0.141,0.141,0.141
-Emiliano Buendia,Aston Villa,0.112,0.112,0.112,0.112,0.112,0.112,0.112,0.112
-Alejandro Garnacho,Aston Villa,0.047,0.047,0.047,0.047,0.047,0.047,0.047,0.047
-Ross Barkley,Aston Villa,0.047,0.047,0.047,0.047,0.047,0.047,0.047,0.047
-Ibrahim Mbaye,Aston Villa,0.028,0.028,0.028,0.028,0.028,0.028,0.028,0.028
+Ian Maatsen,Aston Villa,1.0,1.0,0.95,0.95,0.95,0.95,0.95,0.95
+Alysson Edward Franco da Rocha dos Santos,Aston Villa,0.9873,0.9067,0.85,0.85,0.85,0.85,0.85,0.85
+Pau Torres,Aston Villa,0.95,0.9067,0.85,0.85,0.85,0.85,0.85,0.85
+Joao Gomes,Aston Villa,0.813,0.7467,0.7,0.7,0.7,0.7,0.7,0.7
+Matty Cash,Aston Villa,0.6969,0.64,0.6,0.6,0.6,0.6,0.6,0.6
+Aaron Wan-Bissaka,Aston Villa,0.4356,0.4,0.375,0.375,0.375,0.375,0.375,0.375
+Leon Goretzka,Aston Villa,0.05,0.15,0.3,0.35,0.35,0.35,0.35,0.35
+Tyrone Mings,Aston Villa,0.35,0.1504,0.141,0.141,0.141,0.141,0.141,0.141
+Emiliano Buendia,Aston Villa,0.1301,0.1194,0.112,0.112,0.112,0.112,0.112,0.112
+Alejandro Garnacho,Aston Villa,0.0,0.0501,0.047,0.047,0.047,0.047,0.047,0.047
+Ross Barkley,Aston Villa,0.0546,0.0501,0.047,0.047,0.047,0.047,0.047,0.047
+Ibrahim Mbaye,Aston Villa,0.0325,0.0299,0.028,0.028,0.028,0.028,0.028,0.028
 Amadou Onana,Aston Villa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Andrés García,Aston Villa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Bradley Burrowes,Aston Villa,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -76,9 +76,9 @@ Rayan,Bournemouth,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Tyler Adams,Bournemouth,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Alex Scott,Bournemouth,0.65,0.7,0.7,0.7,0.7,0.7,0.7,0.7
 Justin Kluivert,Bournemouth,0.55,0.55,0.55,0.55,0.55,0.55,0.55,0.55
-Ryan Christie,Bournemouth,0.38,0.35,0.32,0.32,0.32,0.32,0.32,0.32
-Junior Kroupi,Bournemouth,0.3,0.298,0.3,0.3,0.3,0.3,0.3,0.3
-Lewis Cook,Bournemouth,0.153,0.152,0.153,0.153,0.153,0.153,0.153,0.153
+Ryan Christie,Bournemouth,0.3649,0.35,0.32,0.32,0.32,0.32,0.32,0.32
+Junior Kroupi,Bournemouth,0.2881,0.298,0.3,0.3,0.3,0.3,0.3,0.3
+Lewis Cook,Bournemouth,0.1469,0.152,0.153,0.153,0.153,0.153,0.153,0.153
 Alex Tóth,Bournemouth,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Amine Adli,Bournemouth,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Bafode Diakite,Bournemouth,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -97,20 +97,20 @@ Will Dennis,Bournemouth,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Caoimhin Kelleher,Brentford,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Igor Thiago,Brentford,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Keane Lewis-Potter,Brentford,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Kristoffer Ajer,Brentford,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+Kristoffer Ajer,Brentford,0.6,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Michael Kayode,Brentford,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Vitaly Janelt,Brentford,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Dango Ouattara,Brentford,0.82,0.82,0.82,0.82,0.82,0.82,0.82,0.82
-Sepp van den Berg,Brentford,0.82,0.82,0.82,0.82,0.82,0.82,0.82,0.82
-Jaidon Anthony,Brentford,0.55,0.55,0.55,0.55,0.55,0.55,0.55,0.55
-Mamadou Sangaré,Brentford,0.55,0.55,0.55,0.55,0.55,0.55,0.55,0.55
-Kevin Schade,Brentford,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
-Mathias Jensen,Brentford,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
-Mikkel Damsgaard,Brentford,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
-Yehor Yarmoliuk,Brentford,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
-El Hadji Malick Diouf,Brentford,0.154,0.154,0.154,0.154,0.154,0.154,0.154,0.154
-Jannik Schuster,Brentford,0.103,0.103,0.103,0.103,0.103,0.103,0.103,0.103
-Nathan Collins,Brentford,0.103,0.103,0.103,0.103,0.103,0.103,0.103,0.103
+Dango Ouattara,Brentford,0.9073,0.82,0.82,0.82,0.82,0.82,0.82,0.82
+Sepp van den Berg,Brentford,0.9073,0.82,0.82,0.82,0.82,0.82,0.82,0.82
+Jaidon Anthony,Brentford,0.6086,0.55,0.55,0.55,0.55,0.55,0.55,0.55
+Mamadou Sangaré,Brentford,0.8,0.55,0.55,0.55,0.55,0.55,0.55,0.55
+Kevin Schade,Brentford,0.5532,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+Mathias Jensen,Brentford,0.5532,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+Mikkel Damsgaard,Brentford,0.7,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+Yehor Yarmoliuk,Brentford,0.2,0.4,0.4,0.4,0.4,0.4,0.4,0.4
+El Hadji Malick Diouf,Brentford,0.1704,0.154,0.154,0.154,0.154,0.154,0.154,0.154
+Jannik Schuster,Brentford,0.0,0.103,0.103,0.103,0.103,0.103,0.103,0.103
+Nathan Collins,Brentford,0.0,0.103,0.103,0.103,0.103,0.103,0.103,0.103
 Aaron Hickey,Brentford,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Antoni Milambo,Brentford,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Benjamin Fredrick,Brentford,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -163,22 +163,22 @@ Zadok Yohanna,Brighton,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Cole Palmer,Chelsea,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Emiliano Martinez,Chelsea,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Levi Samuels Colwill,Chelsea,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Moises Caicedo,Chelsea,1.0,0.997,1.0,0.889,0.889,0.889,0.889,0.889
+Moises Caicedo,Chelsea,0.7,1.0,1.0,0.889,0.889,0.889,0.889,0.889
 Morgan Rogers,Chelsea,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Pep Chavarría,Chelsea,0.981,0.93,0.916,0.806,0.806,0.806,0.806,0.806
-Pedro Neto,Chelsea,0.816,0.667,0.568,0.449,0.449,0.449,0.449,0.449
-Josh Acheampong,Chelsea,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7
-Roméo Lavia,Chelsea,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65
-Marco Palestra,Chelsea,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6
-Emmanuel Emegha,Chelsea,0.45,0.45,0.45,0.45,0.45,0.45,0.45,0.45
-Estevao,Chelsea,0.45,0.45,0.45,0.45,0.45,0.45,0.45,0.45
-Jordan Henderson,Chelsea,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
-Danny Welbeck,Chelsea,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3
-Wesley Fofana,Chelsea,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3
-Jorrel Hato,Chelsea,0.163,0.145,0.117,0.13,0.13,0.13,0.13,0.13
-Valentín Barco,Chelsea,0.115,0.106,0.082,0.09,0.09,0.09,0.09,0.09
-Joao Pedro,Chelsea,0.109,0.242,0.311,0.477,0.477,0.477,0.477,0.477
-Geovany Quenda,Chelsea,0.015,0.016,0.012,0.012,0.012,0.012,0.012,0.012
+Pep Chavarría,Chelsea,1.0,0.9389,0.916,0.806,0.806,0.806,0.806,0.806
+Pedro Neto,Chelsea,0.94,0.6734,0.568,0.449,0.449,0.449,0.449,0.449
+Josh Acheampong,Chelsea,0.8064,0.7067,0.7,0.7,0.7,0.7,0.7,0.7
+Roméo Lavia,Chelsea,0.7488,0.6562,0.65,0.65,0.65,0.65,0.65,0.65
+Marco Palestra,Chelsea,0.6912,0.6058,0.6,0.6,0.6,0.6,0.6,0.6
+Emmanuel Emegha,Chelsea,0.05,0.15,0.3,0.45,0.45,0.45,0.45,0.45
+Estevao,Chelsea,0.5183,0.4543,0.45,0.45,0.45,0.45,0.45,0.45
+Jordan Henderson,Chelsea,0.5,0.45,0.4,0.4,0.4,0.4,0.4,0.4
+Danny Welbeck,Chelsea,0.55,0.45,0.4,0.3,0.3,0.3,0.3,0.3
+Wesley Fofana,Chelsea,0.3456,0.3028,0.3,0.3,0.3,0.3,0.3,0.3
+Jorrel Hato,Chelsea,0.0,0.1464,0.117,0.13,0.13,0.13,0.13,0.13
+Valentín Barco,Chelsea,0.1324,0.107,0.082,0.09,0.09,0.09,0.09,0.09
+Joao Pedro,Chelsea,0.0,0.2444,0.311,0.477,0.477,0.477,0.477,0.477
+Geovany Quenda,Chelsea,0.0173,0.0161,0.012,0.012,0.012,0.012,0.012,0.012
 Aaron Anselmino,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Benoit Badiashile,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Dário Luís Essugo,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -188,7 +188,7 @@ Mahdi Nicoll-Jazuli,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Malang Sarr,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Malo Gusto,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Marc Guiu,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Maxence Lacroix,Chelsea,0.0,0.097,0.194,0.347,0.347,0.347,0.347,0.347
+Maxence Lacroix,Chelsea,0.0,0.0979,0.194,0.347,0.347,0.347,0.347,0.347
 Mike Penders,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Olutayo Subuloye,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Reece James,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -199,29 +199,29 @@ Trevoh Chalobah,Chelsea,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Carl Rushworth,Coventry City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Ethan Pinnock,Coventry City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Jack Rudoni,Coventry City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Milan van Ewijk,Coventry City,0.986,0.957,0.95,0.95,0.95,0.95,0.95,0.95
-Victor Torp,Coventry City,0.882,0.857,0.85,0.85,0.85,0.85,0.85,0.85
-Bobby Thomas,Coventry City,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85
-Yann Gboho,Coventry City,0.83,0.806,0.8,0.8,0.8,0.8,0.8,0.8
-Tatsuhiro Sakamoto,Coventry City,0.778,0.756,0.75,0.75,0.75,0.75,0.75,0.75
-Brandon Thomas-Asante,Coventry City,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6
-Stephen Mfuni,Coventry City,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6
-Matt Grimes,Coventry City,0.51,0.502,0.493,0.493,0.493,0.493,0.493,0.493
-Taiwo Awoniyi,Coventry City,0.352,0.45,0.493,0.493,0.493,0.493,0.493,0.493
-Jay Dasilva,Coventry City,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35
-Caleb Yirenkyi,Coventry City,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3
-Haji Wright,Coventry City,0.26,0.332,0.345,0.345,0.345,0.345,0.345,0.345
-Sidiki Cherif,Coventry City,0.26,0.202,0.197,0.197,0.197,0.197,0.197,0.197
-Frank Onyeka,Coventry City,0.183,0.191,0.197,0.197,0.197,0.197,0.197,0.197
-Ephron Mason-Clark,Coventry City,0.138,0.143,0.148,0.148,0.148,0.148,0.148,0.148
-Kaine Kesler-Hayden,Coventry City,0.046,0.048,0.049,0.049,0.049,0.049,0.049,0.049
-Loum Tchaouna,Coventry City,0.046,0.048,0.049,0.049,0.049,0.049,0.049,0.049
-Ellis Simms,Coventry City,0.027,0.029,0.03,0.03,0.03,0.03,0.03,0.03
+Milan van Ewijk,Coventry City,0.986,0.9607,0.95,0.95,0.95,0.95,0.95,0.95
+Victor Torp,Coventry City,0.882,0.8603,0.85,0.85,0.85,0.85,0.85,0.85
+Bobby Thomas,Coventry City,0.85,0.8532,0.85,0.85,0.85,0.85,0.85,0.85
+Yann Gboho,Coventry City,0.65,0.7,0.7,0.7,0.7,0.7,0.7,0.7
+Tatsuhiro Sakamoto,Coventry City,0.778,0.7589,0.75,0.75,0.75,0.75,0.75,0.75
+Brandon Thomas-Asante,Coventry City,0.9,0.75,0.75,0.75,0.7,0.65,0.6,0.6
+Stephen Mfuni,Coventry City,0.6,0.6023,0.6,0.6,0.6,0.6,0.6,0.6
+Matt Grimes,Coventry City,0.4,0.45,0.45,0.45,0.45,0.45,0.45,0.45
+Taiwo Awoniyi,Coventry City,0.0,0.0,0.0,0.0,0.2,0.35,0.45,0.45
+Jay Dasilva,Coventry City,0.6,0.45,0.45,0.45,0.45,0.45,0.45,0.45
+Caleb Yirenkyi,Coventry City,0.2262,0.3011,0.2738,0.2738,0.2395,0.2167,0.2053,0.2053
+Haji Wright,Coventry City,0.0,0.15,0.3148,0.3148,0.2755,0.2492,0.2361,0.2361
+Sidiki Cherif,Coventry City,0.196,0.2028,0.1798,0.1798,0.1573,0.1423,0.1348,0.1348
+Frank Onyeka,Coventry City,0.138,0.1917,0.1798,0.1798,0.1573,0.1423,0.1348,0.1348
+Ephron Mason-Clark,Coventry City,0.1041,0.1435,0.1351,0.1351,0.1182,0.1069,0.1013,0.1013
+Kaine Kesler-Hayden,Coventry City,0.0347,0.0482,0.0447,0.0447,0.0391,0.0354,0.0335,0.0335
+Loum Tchaouna,Coventry City,0.0347,0.0482,0.0447,0.0447,0.0391,0.0354,0.0335,0.0335
+Ellis Simms,Coventry City,0.0204,0.0291,0.0274,0.0274,0.024,0.0217,0.0205,0.0205
 Aurèle Amenda,Coventry City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Ben Wilson,Coventry City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Dan Bentley,Coventry City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 George Shepherd,Coventry City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Gustavo Hamer,Coventry City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Gustavo Hamer,Coventry City,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.5
 Jahnoah Markelo,Coventry City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Jake Bidwell,Coventry City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Joel Latibeaudiere,Coventry City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -235,26 +235,26 @@ Oliver Dovin,Coventry City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Raphael Borges Rodrigues,Coventry City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Adam Wharton,Crystal Palace,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Chris Richards,Crystal Palace,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Dean Henderson,Crystal Palace,0.916,0.88,0.88,0.88,0.88,0.88,0.88,0.88
-Axel Disasi,Crystal Palace,0.914,0.879,0.879,0.879,0.879,0.879,0.879,0.879
-Daichi Kamada,Crystal Palace,0.86,0.828,0.828,0.828,0.828,0.828,0.828,0.828
-Yeremy Pino,Crystal Palace,0.86,0.776,0.776,0.776,0.776,0.776,0.776,0.776
-Tyrick Mitchell,Crystal Palace,0.75,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Jaydee Canvot,Crystal Palace,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7
-Jean-Philippe Mateta,Crystal Palace,0.699,0.672,0.672,0.672,0.672,0.672,0.672,0.672
+Dean Henderson,Crystal Palace,0.9248,0.88,0.88,0.88,0.88,0.88,0.88,0.88
+Axel Disasi,Crystal Palace,0.9228,0.879,0.879,0.879,0.879,0.879,0.879,0.879
+Daichi Kamada,Crystal Palace,0.8683,0.828,0.828,0.828,0.828,0.828,0.828,0.828
+Yeremy Pino,Crystal Palace,0.8683,0.776,0.776,0.776,0.776,0.776,0.776,0.776
+Tyrick Mitchell,Crystal Palace,0.35,0.85,1.0,1.0,1.0,1.0,1.0,1.0
+Jaydee Canvot,Crystal Palace,0.7067,0.7,0.7,0.7,0.7,0.7,0.7,0.7
+Jean-Philippe Mateta,Crystal Palace,0.85,0.8,0.8,0.8,0.8,0.8,0.8,0.8
 Oscar Mingueza,Crystal Palace,0.65,0.65,0.65,0.65,0.65,0.65,0.65,0.65
-Darío Osorio,Crystal Palace,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
-Dwight McNeil,Crystal Palace,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
-Ismaila Sarr,Crystal Palace,0.302,0.332,0.332,0.332,0.332,0.332,0.332,0.332
-Anan Khalaili,Crystal Palace,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3
-Ben Chilwell,Crystal Palace,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3
-Jorgen Strand Larsen,Crystal Palace,0.263,0.259,0.259,0.259,0.259,0.259,0.259,0.259
-Evann Guessand,Crystal Palace,0.2,0.2,0.2,0.2,0.2,0.2,0.2,0.2
-Jefferson Lerma,Crystal Palace,0.156,0.15,0.15,0.15,0.15,0.15,0.15,0.15
-Quinten Timber,Crystal Palace,0.15,0.15,0.15,0.15,0.15,0.15,0.15,0.15
-Walter Benítez,Crystal Palace,0.104,0.1,0.1,0.1,0.1,0.1,0.1,0.1
-Takehiro Tomiyasu,Crystal Palace,0.062,0.061,0.061,0.061,0.061,0.061,0.061,0.061
-Honest Ahanor,Crystal Palace,0.012,0.012,0.012,0.012,0.012,0.012,0.012,0.012
+Darío Osorio,Crystal Palace,0.6,0.5,0.5,0.5,0.5,0.5,0.5,0.5
+Dwight McNeil,Crystal Palace,0.3,0.35,0.35,0.35,0.35,0.35,0.35,0.35
+Ismaila Sarr,Crystal Palace,0.0,0.305,0.3005,0.3005,0.3005,0.3005,0.3005,0.3005
+Anan Khalaili,Crystal Palace,0.3029,0.2756,0.2715,0.2715,0.2715,0.2715,0.2715,0.2715
+Ben Chilwell,Crystal Palace,0.7,0.4,0.2715,0.2715,0.2715,0.2715,0.2715,0.2715
+Jorgen Strand Larsen,Crystal Palace,0.2655,0.238,0.2344,0.2344,0.2344,0.2344,0.2344,0.2344
+Evann Guessand,Crystal Palace,0.2019,0.1838,0.181,0.181,0.181,0.181,0.181,0.181
+Jefferson Lerma,Crystal Palace,0.1575,0.1378,0.1358,0.1358,0.1358,0.1358,0.1358,0.1358
+Quinten Timber,Crystal Palace,0.1514,0.1378,0.1358,0.1358,0.1358,0.1358,0.1358,0.1358
+Walter Benítez,Crystal Palace,0.105,0.0919,0.0905,0.0905,0.0905,0.0905,0.0905,0.0905
+Takehiro Tomiyasu,Crystal Palace,0.0626,0.056,0.0552,0.0552,0.0552,0.0552,0.0552,0.0552
+Honest Ahanor,Crystal Palace,0.0121,0.011,0.0109,0.0109,0.0109,0.0109,0.0109,0.0109
 Borna Sosa,Crystal Palace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Chadi Riad,Crystal Palace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Cheick Doucoure,Crystal Palace,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -279,14 +279,14 @@ Vitalii Mykolenko,Everton,0.95,0.95,0.95,0.95,0.95,0.95,0.95,0.95
 Jack Grealish,Everton,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85
 Merlin Röhl,Everton,0.85,0.85,0.85,0.85,0.85,0.85,0.85,0.85
 Hayden Hackney,Everton,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75
-Jake O'Brien,Everton,0.451,0.451,0.451,0.451,0.451,0.451,0.451,0.451
-Tyrique George,Everton,0.451,0.451,0.451,0.451,0.451,0.451,0.451,0.451
-Tyler Dibling,Everton,0.271,0.271,0.271,0.271,0.271,0.271,0.271,0.271
-Harrison Armstrong,Everton,0.25,0.25,0.25,0.25,0.25,0.25,0.25,0.25
-Brennan Johnson,Everton,0.17,0.17,0.17,0.17,0.17,0.17,0.17,0.17
-Christian Norgaard,Everton,0.051,0.051,0.051,0.051,0.051,0.051,0.051,0.051
-Michael Keane,Everton,0.046,0.046,0.046,0.046,0.046,0.046,0.046,0.046
-Ainsley Maitland-Niles,Everton,0.009,0.009,0.009,0.009,0.009,0.009,0.009,0.009
+Jake O'Brien,Everton,0.3,0.35,0.35,0.35,0.35,0.35,0.35,0.35
+Tyrique George,Everton,0.4155,0.4385,0.4385,0.4385,0.4385,0.4385,0.4385,0.4385
+Tyler Dibling,Everton,0.45,0.4,0.4,0.4,0.4,0.4,0.4,0.4
+Harrison Armstrong,Everton,0.2303,0.2431,0.2431,0.2431,0.2431,0.2431,0.2431,0.2431
+Brennan Johnson,Everton,0.1566,0.1653,0.1653,0.1653,0.1653,0.1653,0.1653,0.1653
+Christian Norgaard,Everton,0.047,0.0496,0.0496,0.0496,0.0496,0.0496,0.0496,0.0496
+Michael Keane,Everton,0.0424,0.0447,0.0447,0.0447,0.0447,0.0447,0.0447,0.0447
+Ainsley Maitland-Niles,Everton,0.0083,0.0088,0.0088,0.0088,0.0088,0.0088,0.0088,0.0088
 Adam Aznou,Everton,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Beto,Everton,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Braiden Graham,Everton,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -326,19 +326,19 @@ Oscar Bobb,Fulham,0.0,0.0,0.0,0.0,0.149,0.203,0.164,0.164
 Ryan Sessegnon,Fulham,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Konstantinos Tzolakis,Hull City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Mohamed Belloumi,Hull City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Nobel Mendy,Hull City,1.0,1.0,1.0,1.0,1.0,0.897,0.835,0.835
+Nobel Mendy,Hull City,1.0,1.0,1.0,1.0,1.0,0.897,0.8353,0.8353
 Oli McBurnie,Hull City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Regan Slater,Hull City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Semi Ajayi,Hull City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Sorba Thomas,Hull City,0.8,0.8,0.8,0.8,0.8,0.8,0.8,0.8
-Lewie Coyle,Hull City,0.765,0.777,0.779,0.847,0.824,0.65,0.605,0.605
-Matt Crooks,Hull City,0.765,0.777,0.779,0.847,0.824,0.65,0.605,0.605
-John Egan,Hull City,0.7,0.7,0.7,0.7,0.7,0.7,0.7,0.7
-Lucas Gourna-Douath,Hull City,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6
-Ryan Giles,Hull City,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
-Brooke Norton-Cuffy,Hull City,0.492,0.5,0.501,0.42,0.269,0.418,0.389,0.389
-Mohamed-Ali Cho,Hull City,0.216,0.213,0.217,0.182,0.116,0.181,0.168,0.168
-Lucas Herrington,Hull City,0.133,0.111,0.103,0.087,0.056,0.086,0.08,0.08
+Sorba Thomas,Hull City,0.8003,0.8,0.8,0.8,0.8,0.8,0.8003,0.8003
+Lewie Coyle,Hull City,0.7653,0.777,0.779,0.847,0.824,0.65,0.6052,0.6052
+Matt Crooks,Hull City,0.7653,0.777,0.779,0.847,0.824,0.65,0.6052,0.6052
+John Egan,Hull City,0.7003,0.7,0.7,0.7,0.7,0.7,0.7002,0.7002
+Lucas Gourna-Douath,Hull City,0.6002,0.6,0.6,0.6,0.6,0.6,0.6002,0.6002
+Ryan Giles,Hull City,0.5002,0.5,0.5,0.5,0.5,0.5,0.5002,0.5002
+Brooke Norton-Cuffy,Hull City,0.4922,0.5,0.501,0.42,0.269,0.418,0.3891,0.3891
+Mohamed-Ali Cho,Hull City,0.2161,0.213,0.217,0.182,0.116,0.181,0.1681,0.1681
+Lucas Herrington,Hull City,0.1331,0.111,0.103,0.087,0.056,0.086,0.08,0.08
 Joe Gelhardt,Hull City,0.027,0.022,0.021,0.018,0.011,0.018,0.016,0.016
 Abdülkadir Ömür,Hull City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Abu Kamara,Hull City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -350,7 +350,7 @@ Darko Gyabi,Hull City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 David Akintola,Hull City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Dillon Phillips,Hull City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Eliot Matazo,Hull City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Elliot Stroud,Hull City,0.0,0.0,0.0,0.0,0.3,0.5,0.7,0.7
+Elliot Stroud,Hull City,0.0,0.0,0.0,0.0,0.3,0.5,0.7002,0.7002
 Enis Destan,Hull City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Harvey Cartwright,Hull City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Hidemasa Morita,Hull City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -373,17 +373,17 @@ Dara O'Shea,Ipswich Town,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Issa Diop,Ipswich Town,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Julio Enciso,Ipswich Town,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Leif Davis,Ipswich Town,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Sasa Lukic,Ipswich Town,0.906,0.88,0.868,0.856,0.856,0.856,0.856,0.856
-Florentino,Ipswich Town,0.868,0.657,0.403,0.201,0.201,0.201,0.201,0.201
-Emersonn Correia da Silva,Ipswich Town,0.692,0.672,0.664,0.654,0.654,0.654,0.654,0.654
-Abdul Fatawu,Ipswich Town,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6
-Daizen Maeda,Ipswich Town,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
-Jack Clarke,Ipswich Town,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
-Zian Flemming,Ipswich Town,0.314,0.305,0.301,0.297,0.297,0.297,0.297,0.297
-Jaden Philogene,Ipswich Town,0.268,0.26,0.256,0.253,0.253,0.253,0.253,0.253
-Darnell Furlong,Ipswich Town,0.225,0.218,0.216,0.213,0.213,0.213,0.213,0.213
-Jacob Greaves,Ipswich Town,0.191,0.185,0.182,0.181,0.181,0.181,0.181,0.181
-Kjell Scherpen,Ipswich Town,0.037,0.036,0.036,0.035,0.035,0.035,0.035,0.035
+Sasa Lukic,Ipswich Town,0.9201,0.88,0.868,0.856,0.856,0.856,0.856,0.856
+Florentino,Ipswich Town,0.8815,0.657,0.3752,0.185,0.185,0.185,0.185,0.185
+Emersonn Correia da Silva,Ipswich Town,0.7027,0.672,0.664,0.654,0.654,0.654,0.654,0.654
+Abdul Fatawu,Ipswich Town,0.6093,0.6,0.6,0.6,0.6,0.6,0.6,0.6
+Daizen Maeda,Ipswich Town,0.5078,0.4649,0.4655,0.4603,0.4603,0.4603,0.4603,0.4603
+Jack Clarke,Ipswich Town,0.3,0.35,0.35,0.35,0.35,0.35,0.35,0.35
+Zian Flemming,Ipswich Town,0.3188,0.2836,0.2803,0.2734,0.2734,0.2734,0.2734,0.2734
+Jaden Philogene,Ipswich Town,0.2722,0.2417,0.2384,0.2329,0.2329,0.2329,0.2329,0.2329
+Darnell Furlong,Ipswich Town,0.0,0.2027,0.2011,0.1961,0.1961,0.1961,0.1961,0.1961
+Jacob Greaves,Ipswich Town,0.45,0.4,0.4,0.4,0.4,0.4,0.4,0.4
+Kjell Scherpen,Ipswich Town,0.0376,0.0335,0.0335,0.0322,0.0322,0.0322,0.0322,0.0322
 Alex Palmer,Ipswich Town,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Ali Al-Hamadi,Ipswich Town,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Anis Mehmeti,Ipswich Town,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -394,7 +394,7 @@ Chiedozie Ogbene,Ipswich Town,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Chuba Akpom,Ipswich Town,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Cédric Kipré,Ipswich Town,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 David Button,Ipswich Town,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Exequiel Palacios,Ipswich Town,0.0,0.303,0.605,0.853,0.853,0.853,0.853,0.853
+Exequiel Palacios,Ipswich Town,0.0,0.2817,0.605,0.853,0.853,0.853,0.853,0.853
 George Hirst,Ipswich Town,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Jack Taylor,Ipswich Town,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Kasey McAteer,Ipswich Town,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -413,9 +413,9 @@ Jayden Bogle,Leeds,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Tarik Muharemović,Leeds,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Nico Elvedi,Leeds,0.925,0.886,0.827,0.739,0.68,0.65,0.65,0.65
 Sean Longstaff,Leeds,0.783,0.75,0.7,0.625,0.575,0.55,0.55,0.55
-Anton Stach,Leeds,0.64,0.614,0.573,0.511,0.47,0.45,0.45,0.45
+Anton Stach,Leeds,0.35,0.55,0.55,0.5,0.47,0.45,0.45,0.45
 Joe Rodon,Leeds,0.392,0.375,0.35,0.312,0.288,0.275,0.275,0.275
-Harry Wilson,Leeds,0.261,0.25,0.233,0.208,0.191,0.183,0.183,0.183
+Harry Wilson,Leeds,0.55,0.35,0.3,0.25,0.191,0.183,0.183,0.183
 Alex Cairns,Leeds,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Alfie Cresswell,Leeds,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Brenden Aaronson,Leeds,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -441,14 +441,14 @@ Bradley Barcola,Liverpool,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Florian Wirtz,Liverpool,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Jeremy Jacquet,Liverpool,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Milos Kerkez,Liverpool,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Virgil van Dijk,Liverpool,0.85,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Ronald Araujo,Liverpool,0.828,0.75,0.75,0.75,0.75,0.75,0.75,0.75
-Cody Gakpo,Liverpool,0.787,0.75,0.75,0.75,0.75,0.75,0.75,0.75
-Dominik Szoboszlai,Liverpool,0.662,0.6,0.6,0.6,0.6,0.6,0.6,0.6
-Jeremie Frimpong,Liverpool,0.325,0.3,0.3,0.3,0.3,0.3,0.3,0.3
-Ryan Gravenberch,Liverpool,0.264,0.35,0.38,0.38,0.38,0.38,0.38,0.38
-Rio Ngumoha,Liverpool,0.199,0.19,0.19,0.19,0.19,0.19,0.19,0.19
-Victor Munoz,Liverpool,0.084,0.076,0.076,0.076,0.076,0.076,0.076,0.076
+Virgil van Dijk,Liverpool,0.35,0.75,0.9,1.0,1.0,1.0,1.0,1.0
+Ronald Araujo,Liverpool,0.8754,0.75,0.75,0.75,0.75,0.75,0.75,0.75
+Cody Gakpo,Liverpool,0.832,0.75,0.75,0.75,0.75,0.75,0.75,0.75
+Dominik Szoboszlai,Liverpool,0.6999,0.6,0.6,0.6,0.6,0.6,0.6,0.6
+Jeremie Frimpong,Liverpool,0.3435,0.3,0.3,0.3,0.3,0.3,0.3,0.3
+Ryan Gravenberch,Liverpool,0.0,0.35,0.38,0.38,0.38,0.38,0.38,0.38
+Rio Ngumoha,Liverpool,0.2104,0.19,0.19,0.19,0.19,0.19,0.19,0.19
+Victor Munoz,Liverpool,0.0888,0.076,0.076,0.076,0.076,0.076,0.076,0.076
 Armin Pecsi,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Calvin Ramsay,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Conor Bradley,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -463,7 +463,7 @@ Harvey Elliott,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Hugo Ekitike,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 James McConnell,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Jayden Danns,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Joe Gomez,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Joe Gomez,Liverpool,0.6,0.25,0.1,0.0,0.0,0.0,0.0,0.0
 Kostas Tsimikas,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Lewis Koumas,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Luke Chambers,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -474,19 +474,19 @@ Wellity Lucky,Liverpool,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Erling Haaland,Man City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Gianluigi Donnarumma,Man City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Ruben Dias,Man City,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Elliot Anderson,Man City,0.957,0.975,0.983,0.983,0.983,0.983,0.983,0.983
-Jeremy Doku,Man City,0.858,0.78,0.787,0.787,0.787,0.787,0.787,0.787
-Enzo Fernandez,Man City,0.755,0.769,0.776,0.776,0.776,0.776,0.776,0.776
-Josko Gvardiol,Man City,0.704,0.718,0.724,0.724,0.724,0.724,0.724,0.724
-Marc Guehi,Man City,0.704,0.718,0.724,0.724,0.724,0.724,0.724,0.724
-Iliman Ndiaye,Man City,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6
-Abduqodir Khusanov,Man City,0.553,0.564,0.569,0.569,0.569,0.569,0.569,0.569
-Matheus Nunes,Man City,0.553,0.564,0.569,0.569,0.569,0.569,0.569,0.569
-Antoine Semenyo,Man City,0.55,0.55,0.55,0.55,0.55,0.55,0.55,0.55
-Nico O'Reilly,Man City,0.503,0.513,0.517,0.517,0.517,0.517,0.517,0.517
-Rayan Cherki,Man City,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
-Phil Foden,Man City,0.368,0.344,0.297,0.297,0.297,0.297,0.297,0.297
-Ayyoub Bouaddi,Man City,0.352,0.359,0.362,0.362,0.362,0.362,0.362,0.362
+Elliot Anderson,Man City,0.9572,0.975,0.983,0.983,0.983,0.983,0.983,0.983
+Jeremy Doku,Man City,0.8582,0.78,0.787,0.787,0.787,0.787,0.787,0.787
+Enzo Fernandez,Man City,0.7552,0.769,0.776,0.776,0.776,0.776,0.776,0.776
+Josko Gvardiol,Man City,0.7042,0.718,0.724,0.724,0.724,0.724,0.724,0.724
+Marc Guehi,Man City,0.7042,0.718,0.724,0.724,0.724,0.724,0.724,0.724
+Iliman Ndiaye,Man City,0.6002,0.6,0.6,0.6,0.6,0.6,0.6,0.6
+Abduqodir Khusanov,Man City,0.5531,0.564,0.569,0.569,0.569,0.569,0.569,0.569
+Matheus Nunes,Man City,0.5531,0.564,0.569,0.569,0.569,0.569,0.569,0.569
+Antoine Semenyo,Man City,0.5501,0.55,0.55,0.55,0.55,0.55,0.55,0.55
+Nico O'Reilly,Man City,0.5031,0.513,0.517,0.517,0.517,0.517,0.517,0.517
+Rayan Cherki,Man City,0.4001,0.4,0.4,0.4,0.4,0.4,0.4,0.4
+Phil Foden,Man City,0.3681,0.344,0.297,0.297,0.297,0.297,0.297,0.297
+Ayyoub Bouaddi,Man City,0.3521,0.359,0.362,0.362,0.362,0.362,0.362,0.362
 Rico Lewis,Man City,0.141,0.146,0.144,0.144,0.144,0.144,0.144,0.144
 Allan Andrade Elias,Man City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Claudio Echeverri,Man City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -505,23 +505,23 @@ Ryan McAidoo,Man City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Vitor de Oliveira Nunes dos Reis,Man City,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Bruno Fernandes,Man Utd,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Senne Lammens,Man Utd,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Diogo Dalot,Man Utd,0.961,0.848,0.839,0.839,0.839,0.839,0.839,0.839
-Harry Maguire,Man Utd,0.954,0.842,0.834,0.834,0.834,0.834,0.834,0.834
-Bryan Mbeumo,Man Utd,0.892,0.852,0.85,0.85,0.85,0.85,0.85,0.85
-Matheus Cunha,Man Utd,0.843,0.743,0.736,0.736,0.736,0.736,0.736,0.736
-Kobbie Mainoo,Man Utd,0.747,0.66,0.658,0.658,0.658,0.658,0.658,0.658
-Luke Shaw,Man Utd,0.693,0.711,0.749,0.749,0.749,0.749,0.749,0.749
-Youri Tielemans,Man Utd,0.693,0.63,0.628,0.628,0.628,0.628,0.628,0.628
-Lisandro Martinez,Man Utd,0.6,0.848,0.839,0.839,0.839,0.839,0.839,0.839
-Matthijs de Ligt,Man Utd,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6
-Mason Mount,Man Utd,0.45,0.45,0.45,0.45,0.45,0.45,0.45,0.45
-Amad Diallo,Man Utd,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
-Joshua Zirkzee,Man Utd,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3
-Noussair Mazraoui,Man Utd,0.248,0.327,0.23,0.23,0.23,0.23,0.21,0.21
-Patrick Dorgu,Man Utd,0.216,0.201,0.165,0.165,0.165,0.165,0.151,0.151
-Marcus Rashford,Man Utd,0.213,0.264,0.218,0.218,0.218,0.218,0.199,0.199
-Andrey Santos,Man Utd,0.102,0.172,0.14,0.14,0.14,0.14,0.128,0.128
-Ayden Heaven,Man Utd,0.088,0.15,0.123,0.123,0.123,0.123,0.112,0.112
+Diogo Dalot,Man Utd,1.0,0.8482,0.839,0.839,0.839,0.839,0.839,0.839
+Harry Maguire,Man Utd,0.9931,0.8422,0.834,0.834,0.834,0.834,0.834,0.834
+Bryan Mbeumo,Man Utd,0.9286,0.8522,0.85,0.85,0.85,0.85,0.85,0.85
+Matheus Cunha,Man Utd,0.7,0.7432,0.736,0.736,0.736,0.736,0.736,0.736
+Kobbie Mainoo,Man Utd,0.7777,0.6601,0.658,0.658,0.658,0.658,0.658,0.658
+Luke Shaw,Man Utd,0.7213,0.7112,0.749,0.749,0.749,0.749,0.749,0.749
+Youri Tielemans,Man Utd,0.7213,0.6301,0.628,0.628,0.628,0.628,0.628,0.628
+Lisandro Martinez,Man Utd,0.2,0.8482,0.839,0.839,0.839,0.839,0.839,0.839
+Matthijs de Ligt,Man Utd,0.6,0.6001,0.6,0.6,0.6,0.6,0.6,0.6
+Mason Mount,Man Utd,0.4684,0.4501,0.4498,0.4498,0.4498,0.4498,0.45,0.45
+Amad Diallo,Man Utd,0.4164,0.4001,0.3998,0.3998,0.3998,0.3998,0.4,0.4
+Joshua Zirkzee,Man Utd,0.3123,0.3001,0.2999,0.2999,0.2999,0.2999,0.3,0.3
+Noussair Mazraoui,Man Utd,0.2581,0.3271,0.2299,0.2299,0.2299,0.2299,0.21,0.21
+Patrick Dorgu,Man Utd,0.2248,0.201,0.1649,0.1649,0.1649,0.1649,0.151,0.151
+Marcus Rashford,Man Utd,0.2217,0.2641,0.2179,0.2179,0.2179,0.2179,0.199,0.199
+Andrey Santos,Man Utd,0.1062,0.172,0.1399,0.1399,0.1399,0.1399,0.128,0.128
+Ayden Heaven,Man Utd,0.35,0.15,0.1229,0.1229,0.1229,0.1229,0.112,0.112
 Altay Bayindir,Man Utd,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Bendito Mantato,Man Utd,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Benjamin Sesko,Man Utd,0.0,0.0,0.039,0.039,0.039,0.039,0.036,0.036
@@ -530,7 +530,7 @@ Chido Obi,Man Utd,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Harry Amass,Man Utd,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Jack Fletcher,Man Utd,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Karl Darlow,Man Utd,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Leny Yoro,Man Utd,0.0,0.0,0.253,0.253,0.253,0.253,0.231,0.231
+Leny Yoro,Man Utd,0.0,0.0,0.2529,0.2529,0.2529,0.2529,0.231,0.231
 Manuel Ugarte,Man Utd,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Shea Lacey,Man Utd,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Toby Collyer,Man Utd,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -540,21 +540,21 @@ Tyler Fredricson,Man Utd,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Harvey Barnes,Newcastle,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Lewis Hall,Newcastle,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Lukás Hornícek,Newcastle,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Dan Burn,Newcastle,0.856,0.849,0.845,0.843,0.841,0.841,0.841,0.841
-Amar Dedic,Newcastle,0.8,0.8,0.6,0.5,0.45,0.45,0.45,0.45
-Nico Gonzalez,Newcastle,0.734,0.736,0.732,0.73,0.728,0.728,0.728,0.728
-Malick Thiaw,Newcastle,0.648,0.643,0.64,0.638,0.637,0.637,0.637,0.637
-William Osula,Newcastle,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6
-Joelinton,Newcastle,0.55,0.55,0.55,0.55,0.55,0.55,0.55,0.55
-Anthony Elanga,Newcastle,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
-Jacob Ramsey,Newcastle,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
-Lewis Miley,Newcastle,0.5,0.5,0.5,0.5,0.5,0.5,0.5,0.5
-Joe Willock,Newcastle,0.45,0.45,0.45,0.45,0.45,0.45,0.45,0.45
-Matias Fernandez-Pardo,Newcastle,0.45,0.45,0.45,0.45,0.45,0.45,0.45,0.45
-Fabian Schar,Newcastle,0.347,0.357,0.329,0.315,0.301,0.301,0.301,0.301
-Jacob Murphy,Newcastle,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3
-Sean Steur,Newcastle,0.3,0.285,0.263,0.252,0.24,0.24,0.24,0.24
-Yoane Wissa,Newcastle,0.278,0.286,0.264,0.252,0.241,0.241,0.241,0.241
+Dan Burn,Newcastle,0.856,0.8492,0.845,0.843,0.841,0.841,0.841,0.841
+Amar Dedic,Newcastle,0.8,0.8002,0.6,0.5,0.45,0.45,0.45,0.45
+Nico Gonzalez,Newcastle,0.734,0.7362,0.732,0.73,0.728,0.728,0.728,0.728
+Malick Thiaw,Newcastle,0.648,0.6432,0.64,0.638,0.637,0.637,0.637,0.637
+William Osula,Newcastle,0.6,0.6002,0.6,0.6,0.6,0.6,0.6,0.6
+Joelinton,Newcastle,0.55,0.5501,0.55,0.55,0.55,0.55,0.55,0.55
+Anthony Elanga,Newcastle,0.5,0.5001,0.5,0.5,0.5,0.5,0.5,0.5
+Jacob Ramsey,Newcastle,0.5,0.5001,0.5,0.5,0.5,0.5,0.5,0.5
+Lewis Miley,Newcastle,0.5,0.5001,0.5,0.5,0.5,0.5,0.5,0.5
+Joe Willock,Newcastle,0.45,0.4501,0.45,0.45,0.45,0.45,0.45,0.45
+Matias Fernandez-Pardo,Newcastle,0.45,0.4501,0.45,0.45,0.45,0.45,0.45,0.45
+Fabian Schar,Newcastle,0.347,0.3571,0.329,0.315,0.301,0.301,0.301,0.301
+Jacob Murphy,Newcastle,0.3,0.3001,0.3,0.3,0.3,0.3,0.3,0.3
+Sean Steur,Newcastle,0.3,0.2851,0.263,0.252,0.24,0.24,0.24,0.24
+Yoane Wissa,Newcastle,0.278,0.2861,0.264,0.252,0.241,0.241,0.241,0.241
 Sven Botman,Newcastle,0.154,0.158,0.146,0.14,0.133,0.133,0.133,0.133
 Bazoumana Touré,Newcastle,0.033,0.034,0.032,0.03,0.029,0.029,0.029,0.029
 Aladji Bamba,Newcastle,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -572,22 +572,22 @@ Tino Livramento,Newcastle,0.0,0.0,0.3,0.45,0.55,0.55,0.55,0.55
 Vakhtang Salia,Newcastle,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Daniel Munoz,Nott'm Forest,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Matz Sels,Nott'm Forest,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Murillo dos Santos,Nott'm Forest,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Liam Delap,Nott'm Forest,0.971,0.971,0.971,0.95,0.95,0.839,0.839,0.839
-Morgan Gibbs-White,Nott'm Forest,0.971,0.971,0.971,0.95,0.95,0.839,0.839,0.839
-Xaver Schlager,Nott'm Forest,0.913,0.913,0.913,0.9,0.9,0.852,0.852,0.852
-Neco Williams,Nott'm Forest,0.903,0.903,0.903,0.884,0.884,0.781,0.781,0.781
-Jair Paula da Cunha Filho,Nott'm Forest,0.868,0.868,0.868,0.85,0.85,0.751,0.751,0.751
-Nikola Milenkovic,Nott'm Forest,0.812,0.812,0.812,0.8,0.8,0.757,0.757,0.757
-Ryan Yates,Nott'm Forest,0.812,0.812,0.812,0.8,0.8,0.757,0.757,0.757
-Dan Ndoye,Nott'm Forest,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6
+Murillo dos Santos,Nott'm Forest,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+Liam Delap,Nott'm Forest,1.0,0.971,0.971,0.95,0.95,0.839,0.839,0.839
+Morgan Gibbs-White,Nott'm Forest,1.0,0.971,0.971,0.95,0.95,0.839,0.839,0.839
+Xaver Schlager,Nott'm Forest,0.9553,0.913,0.913,0.9,0.9,0.852,0.852,0.852
+Neco Williams,Nott'm Forest,0.9448,0.903,0.903,0.884,0.884,0.781,0.781,0.781
+Jair Paula da Cunha Filho,Nott'm Forest,0.95,0.868,0.868,0.85,0.85,0.751,0.751,0.751
+Nikola Milenkovic,Nott'm Forest,1.0,0.812,0.812,0.8,0.8,0.757,0.757,0.757
+Ryan Yates,Nott'm Forest,0.8496,0.812,0.812,0.8,0.8,0.757,0.757,0.757
+Dan Ndoye,Nott'm Forest,0.6279,0.6,0.6,0.6,0.6,0.6,0.6,0.6
 Igor Jesus,Nott'm Forest,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
-Ousmane Diomande,Nott'm Forest,0.203,0.203,0.203,0.19,0.112,0.189,0.189,0.189
-Ola Aina,Nott'm Forest,0.167,0.167,0.167,0.131,0.056,0.145,0.145,0.145
-Ibrahim Sangare,Nott'm Forest,0.153,0.153,0.153,0.12,0.051,0.132,0.132,0.132
-Callum Hudson-Odoi,Nott'm Forest,0.102,0.102,0.102,0.095,0.056,0.095,0.095,0.095
-Chris Wood,Nott'm Forest,0.083,0.083,0.083,0.064,0.027,0.072,0.072,0.072
-Luca Netz,Nott'm Forest,0.042,0.042,0.042,0.032,0.014,0.036,0.036,0.036
+Ousmane Diomande,Nott'm Forest,0.7,0.203,0.203,0.19,0.112,0.189,0.189,0.189
+Ola Aina,Nott'm Forest,0.1747,0.167,0.167,0.131,0.056,0.145,0.145,0.145
+Ibrahim Sangare,Nott'm Forest,0.1601,0.153,0.153,0.12,0.051,0.132,0.132,0.132
+Callum Hudson-Odoi,Nott'm Forest,0.1068,0.102,0.102,0.095,0.056,0.095,0.095,0.095
+Chris Wood,Nott'm Forest,0.0869,0.083,0.083,0.064,0.027,0.072,0.072,0.072
+Luca Netz,Nott'm Forest,0.0439,0.042,0.042,0.032,0.014,0.036,0.036,0.036
 Arnaud Kalimuendo,Nott'm Forest,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Dilane Bakwa,Nott'm Forest,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Felipe Rodrigues da Silva,Nott'm Forest,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -611,17 +611,17 @@ Micky van de Ven,Spurs,0.723,0.737,0.74,0.74,0.74,0.74,0.74,0.74
 Dominic Solanke,Spurs,0.7,0.699,0.697,0.697,0.697,0.697,0.697,0.697
 Destiny Udogie,Spurs,0.62,0.632,0.635,0.635,0.635,0.635,0.635,0.635
 Omar Marmoush,Spurs,0.568,0.579,0.582,0.582,0.582,0.582,0.582,0.582
-James Maddison,Spurs,0.382,0.381,0.38,0.38,0.38,0.38,0.38,0.38
-Mathys Tel,Spurs,0.382,0.381,0.38,0.38,0.38,0.38,0.38,0.38
-Andrew Robertson,Spurs,0.366,0.373,0.374,0.374,0.374,0.374,0.374,0.374
-Dejan Kulusevski,Spurs,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35
-Luca Williams-Barnett,Spurs,0.274,0.233,0.234,0.234,0.234,0.234,0.234,0.234
-Marcos Senesi,Spurs,0.274,0.28,0.281,0.281,0.281,0.281,0.281,0.281
-Archie Gray,Spurs,0.191,0.19,0.189,0.189,0.189,0.189,0.189,0.189
-Rodrigo Bentancur,Spurs,0.191,0.19,0.189,0.189,0.189,0.189,0.189,0.189
-Lucas Bergvall,Spurs,0.137,0.14,0.141,0.141,0.141,0.141,0.141,0.141
-Tosin Adarabioyo,Spurs,0.096,0.096,0.095,0.095,0.095,0.095,0.095,0.095
-Conor Gallagher,Spurs,0.048,0.048,0.048,0.048,0.048,0.048,0.048,0.048
+James Maddison,Spurs,0.3749,0.3809,0.3799,0.3799,0.3799,0.3799,0.3799,0.3799
+Mathys Tel,Spurs,0.3749,0.3809,0.3799,0.3799,0.3799,0.3799,0.3799,0.3799
+Andrew Robertson,Spurs,0.3592,0.3729,0.3739,0.3739,0.3739,0.3739,0.3739,0.3739
+Dejan Kulusevski,Spurs,0.3435,0.3499,0.3499,0.3499,0.3499,0.3499,0.3499,0.3499
+Luca Williams-Barnett,Spurs,0.2689,0.2329,0.2339,0.2339,0.2339,0.2339,0.2339,0.2339
+Marcos Senesi,Spurs,0.2689,0.2799,0.2809,0.2809,0.2809,0.2809,0.2809,0.2809
+Archie Gray,Spurs,0.1875,0.1899,0.1889,0.1889,0.1889,0.1889,0.1889,0.1889
+Rodrigo Bentancur,Spurs,0.1875,0.1899,0.1889,0.1889,0.1889,0.1889,0.1889,0.1889
+Lucas Bergvall,Spurs,0.1345,0.1399,0.1409,0.1409,0.1409,0.1409,0.1409,0.1409
+Tosin Adarabioyo,Spurs,0.0942,0.096,0.095,0.095,0.095,0.095,0.095,0.095
+Conor Gallagher,Spurs,0.0471,0.048,0.048,0.048,0.048,0.048,0.048,0.048
 Ashley Phillips,Spurs,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Ben Davies,Spurs,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Brandon Austin,Spurs,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
@@ -643,33 +643,33 @@ Wilson Odobert,Spurs,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Xavi Simons,Spurs,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Reinildo Mandava,Sunderland,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
 Robin Roefs,Sunderland,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Trai Hume,Sunderland,1.0,0.919,0.876,0.839,0.814,0.808,0.802,0.802
-Nordi Mukiele,Sunderland,0.966,0.868,0.828,0.793,0.771,0.765,0.76,0.76
-Chemsdine Talbi,Sunderland,0.945,0.851,0.81,0.777,0.753,0.748,0.742,0.742
-Luke O'Nien,Sunderland,0.89,0.655,0.492,0.488,0.481,0.478,0.474,0.474
-Thomas Meunier,Sunderland,0.81,0.728,0.694,0.665,0.645,0.64,0.636,0.636
-Wilson Isidor,Sunderland,0.7,0.595,0.492,0.488,0.481,0.478,0.474,0.474
-Brian Brobbey,Sunderland,0.635,0.713,0.689,0.66,0.641,0.636,0.632,0.632
-Jules Ahoka,Sunderland,0.635,0.369,0.219,0.217,0.213,0.212,0.21,0.21
-Noah Sadiki,Sunderland,0.6,1.0,1.0,1.0,1.0,1.0,1.0,1.0
-Enzo Le Fee,Sunderland,0.518,0.609,0.646,0.628,0.618,0.614,0.609,0.609
-Nilson Angulo,Sunderland,0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4
-Chris Rigg,Sunderland,0.381,0.392,0.359,0.36,0.361,0.358,0.355,0.355
-Kevin Danso,Sunderland,0.268,0.322,0.33,0.327,0.322,0.32,0.318,0.318
-Omar Alderete,Sunderland,0.127,0.158,0.164,0.162,0.161,0.16,0.158,0.158
-Dan Ballard,Sunderland,0.084,0.316,0.492,0.488,0.481,0.478,0.474,0.474
-Habib Diarra,Sunderland,0.042,0.105,0.11,0.109,0.107,0.106,0.106,0.106
+Trai Hume,Sunderland,1.0,1.0,0.8964,0.839,0.814,0.808,0.802,0.802
+Nordi Mukiele,Sunderland,1.0,0.9732,0.8473,0.793,0.771,0.765,0.76,0.76
+Chemsdine Talbi,Sunderland,0.1,0.3,0.5,0.65,0.753,0.748,0.742,0.742
+Luke O'Nien,Sunderland,0.7,0.7344,0.5035,0.4841,0.4572,0.4539,0.4501,0.4501
+Thomas Meunier,Sunderland,0.7,0.8162,0.7102,0.665,0.645,0.64,0.636,0.636
+Wilson Isidor,Sunderland,0.1,0.25,0.4,0.4841,0.4572,0.4539,0.4501,0.4501
+Brian Brobbey,Sunderland,0.9,0.8,0.75,0.66,0.641,0.636,0.632,0.632
+Jules Ahoka,Sunderland,0.75,0.4137,0.2241,0.2153,0.2024,0.2013,0.1994,0.1994
+Noah Sadiki,Sunderland,0.45,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+Enzo Le Fee,Sunderland,0.0,0.4,0.661,0.628,0.618,0.614,0.609,0.609
+Nilson Angulo,Sunderland,0.8,0.5,0.4093,0.3968,0.3802,0.3798,0.3798,0.3798
+Chris Rigg,Sunderland,0.85,0.47,0.3674,0.3572,0.3431,0.3399,0.3371,0.3371
+Kevin Danso,Sunderland,0.8,0.3611,0.3377,0.3244,0.306,0.3038,0.3019,0.3019
+Omar Alderete,Sunderland,0.15,0.1771,0.1678,0.1607,0.153,0.1519,0.15,0.15
+Dan Ballard,Sunderland,0.0,0.3543,0.5035,0.4841,0.4572,0.4539,0.4501,0.4501
+Habib Diarra,Sunderland,0.35,0.25,0.1126,0.1081,0.1017,0.1006,0.1006,0.1006
 Alan Browne,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Anthony Patterson,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Arthur Masuaku,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Dayann Méthalie,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Djiamgone Jocelin Ta Bi,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Granit Xhaka,Sunderland,0.0,0.0,0.4,0.6,0.75,0.8,0.85,0.85
+Granit Xhaka,Sunderland,0.0,0.0,0.4093,0.6,0.75,0.8,0.85,0.85
 Jenson Jones,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Jenson Seelt,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Juan Angulo,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Leo Fuhr Hjelde,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-Malick Fofana,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Malick Fofana,Sunderland,0.35,0.2,0.2,0.2,0.2,0.2,0.2,0.2
 Melker Ellborg,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Romaine Mundle,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 Simon Adingra,Sunderland,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
