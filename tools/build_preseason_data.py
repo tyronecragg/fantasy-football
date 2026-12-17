@@ -5,7 +5,7 @@ bookmakers price the matches and team news exists.
   club — players carry form to new clubs) blended with FPL launch price; formation
   chosen to maximise total score. Start probabilities tiered by how nailed the player
   looks (minutes-based; price-based for promoted teams).
-- sportsbet/*.csv: model-derived odds in the exact scraper schemas. Win probabilities
+- odds/*.csv: model-derived odds in the exact scraper schemas. Win probabilities
   come from the season odds via the win-pred regression; player/team probabilities are
   last season's factors x the baselines; odds carry the standard margins so the
   pipeline's de-margining recovers the intended probabilities exactly.
@@ -254,7 +254,7 @@ def synth_odds(season, lineups, fallback):
 
     cols = ["home_team", "away_team", "home_win_odds", "away_win_odds", "draw_odds"]
     pd.concat([wdw_rows(gw1)[cols], wdw_rows(gw2)[cols]], ignore_index=True).to_csv(
-        os.path.join(config.SPORTSBET_DIR, "sportsbet_win_draw_win_odds.csv"), index=False)
+        os.path.join(config.ODDS_DIR, "win_draw_win_odds.csv"), index=False)
 
     # --- per-player context for GW1
     fb = fallback.drop_duplicates(subset="Player Name").set_index("Player Name")
@@ -303,17 +303,17 @@ def synth_odds(season, lineups, fallback):
 
     pd.DataFrame({"player_name": ctx["Player"], "match_id": mid,
                   "odds_decimal": to_odds(p_score)})[outfield].to_csv(
-        os.path.join(config.SPORTSBET_DIR, "sportsbet_goalscorer_odds.csv"), index=False)
+        os.path.join(config.ODDS_DIR, "goalscorer_odds.csv"), index=False)
     pd.DataFrame({"player_name": ctx["Player"], "match_id": mid,
                   "odds_decimal": to_odds(model.poisson_score2(p_score))})[outfield].to_csv(
-        os.path.join(config.SPORTSBET_DIR, "sportsbet_two_goals_odds.csv"), index=False)
+        os.path.join(config.ODDS_DIR, "two_goals_odds.csv"), index=False)
     pd.DataFrame({"player_name": ctx["Player"], "match_id": mid,
                   "odds_decimal": to_odds(p_assist)})[outfield].to_csv(
-        os.path.join(config.SPORTSBET_DIR, "sportsbet_assist_odds.csv"), index=False)
+        os.path.join(config.ODDS_DIR, "assist_odds.csv"), index=False)
     p_yellow = factor("F1 Yellow Card Factor") * model.baseline("yellow", win, opp, pos, home)
     pd.DataFrame({"match_name": match_name, "date": GW1_EPOCH, "player_name": ctx["Player"],
                   "odds_decimal": to_odds(p_yellow)})[outfield].to_csv(
-        os.path.join(config.SPORTSBET_DIR, "sportsbet_booking_odds.csv"), index=False)
+        os.path.join(config.ODDS_DIR, "booking_odds.csv"), index=False)
 
     gk = ctx[pos == "GK"]
     p3 = (gk["Player"].map(fb["F1 3+ Saves Factor"]).fillna(med["F1 3+ Saves Factor"])
@@ -322,7 +322,7 @@ def synth_odds(season, lineups, fallback):
           * model.baseline("saves6", gk["p"], gk["po"], _series("GK", gk.index), gk["venue"] == "H"))
     pd.DataFrame({"Match": gk["Team"] + " v " + gk["opp"], "Date": GW1_EPOCH, "Team": gk["Team"],
                   "Goalkeeper": gk["Player"], "3+ Saves": to_odds(p3), "6+ Saves": to_odds(p6)}).to_csv(
-        os.path.join(config.SPORTSBET_DIR, "sportsbet_goalkeeper_saves_odds.csv"), index=False)
+        os.path.join(config.ODDS_DIR, "goalkeeper_saves_odds.csv"), index=False)
 
     # --- team-level markets for a gameweek block
     def team_block(gw, epoch):
@@ -351,18 +351,18 @@ def synth_odds(season, lineups, fallback):
     else:
         cs1, tg1 = team_block(gw1, GW1_EPOCH)
     cs2, tg2 = team_block(gw2, GW2_EPOCH)
-    cs1.to_csv(os.path.join(config.SPORTSBET_DIR, "sportsbet_clean_sheet_odds.csv"), index=False)
-    cs2.to_csv(os.path.join(config.SPORTSBET_DIR, "sportsbet_clean_sheet_odds_f2.csv"), index=False)
-    tg1.to_csv(os.path.join(config.SPORTSBET_DIR, "sportsbet_team_goals_odds.csv"), index=False)
-    tg2.to_csv(os.path.join(config.SPORTSBET_DIR, "sportsbet_team_goals_odds_f2.csv"), index=False)
+    cs1.to_csv(os.path.join(config.ODDS_DIR, "clean_sheet_odds.csv"), index=False)
+    cs2.to_csv(os.path.join(config.ODDS_DIR, "clean_sheet_odds_f2.csv"), index=False)
+    tg1.to_csv(os.path.join(config.ODDS_DIR, "team_goals_odds.csv"), index=False)
+    tg2.to_csv(os.path.join(config.ODDS_DIR, "team_goals_odds_f2.csv"), index=False)
 
     # Provenance manifest (fpl_pipeline/provenance.py) is the single source of truth - no note file.
     # All PLAYER markets are model-derived placeholders pre-season, so the archive guard withholds
     # player history until betway.py / ladbrokes_cards.py flip them real. tools/odds_status.py shows state.
     provenance.reset_synthetic(1, [
-        "sportsbet_win_draw_win_odds.csv", "sportsbet_goalscorer_odds.csv", "sportsbet_two_goals_odds.csv",
-        "sportsbet_assist_odds.csv", "sportsbet_booking_odds.csv", "sportsbet_goalkeeper_saves_odds.csv",
-        "sportsbet_clean_sheet_odds.csv", "sportsbet_team_goals_odds.csv"])
+        "win_draw_win_odds.csv", "goalscorer_odds.csv", "two_goals_odds.csv",
+        "assist_odds.csv", "booking_odds.csv", "goalkeeper_saves_odds.csv",
+        "clean_sheet_odds.csv", "team_goals_odds.csv"])
 
 
 FACTOR_STATS = {
@@ -470,7 +470,7 @@ def main(rebuild_lineups=False, lineups_only=False):
 
     factors = rebuild_factors()
     synth_odds(season, normalize_start_probs(lineups), factors)
-    print("Synthetic odds written to sportsbet/*.csv (provenance reset to synthetic - see tools/odds_status.py)")
+    print("Synthetic odds written to odds/*.csv (provenance reset to synthetic - see tools/odds_status.py)")
 
 
 if __name__ == "__main__":

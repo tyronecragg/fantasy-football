@@ -15,7 +15,7 @@ def _manifest(markets):
 
 
 def _setup(tmp_path, monkeypatch, markets):
-    src = tmp_path / "sportsbet"; src.mkdir()
+    src = tmp_path / "odds"; src.mkdir()
     for f in markets:
         (src / f).write_text(ROWS)
     monkeypatch.setattr(config, "PROVENANCE_JSON", str(src / "_provenance.json"))
@@ -25,31 +25,31 @@ def _setup(tmp_path, monkeypatch, markets):
 
 def test_saves_only_real_markets_without_seed_rows(tmp_path, monkeypatch):
     src, dest = _setup(tmp_path, monkeypatch, {
-        "sportsbet_goalscorer_odds.csv": "real", "sportsbet_assist_odds.csv": "synthetic",
-        "sportsbet_two_goals_odds.csv": "derived"})
+        "goalscorer_odds.csv": "real", "assist_odds.csv": "synthetic",
+        "two_goals_odds.csv": "derived"})
     saved = history.archive_raw_odds("2026-2027", 8, src_dir=str(src), dest_root=str(dest))
-    assert saved == {"sportsbet_goalscorer_odds.csv": 1}
+    assert saved == {"goalscorer_odds.csv": 1}
     week = dest / "2026-2027" / "GW08"
-    assert sorted(os.listdir(week)) == ["_provenance.json", "sportsbet_goalscorer_odds.csv"]
-    text = (week / "sportsbet_goalscorer_odds.csv").read_text()
+    assert sorted(os.listdir(week)) == ["_provenance.json", "goalscorer_odds.csv"]
+    text = (week / "goalscorer_odds.csv").read_text()
     assert "2.960" in text                       # price kept exactly as scraped
     assert "90000002" not in text                # synthetic seed row dropped
-    assert set(json.loads((week / "_provenance.json").read_text())) == {"sportsbet_goalscorer_odds.csv"}
+    assert set(json.loads((week / "_provenance.json").read_text())) == {"goalscorer_odds.csv"}
 
 
 def test_rerun_overwrites_but_never_deletes(tmp_path, monkeypatch):
-    src, dest = _setup(tmp_path, monkeypatch, {"sportsbet_goalscorer_odds.csv": "real",
-                                               "sportsbet_assist_odds.csv": "real"})
+    src, dest = _setup(tmp_path, monkeypatch, {"goalscorer_odds.csv": "real",
+                                               "assist_odds.csv": "real"})
     history.archive_raw_odds("2026-2027", 8, src_dir=str(src), dest_root=str(dest))
-    (src / "sportsbet_goalscorer_odds.csv").write_text(ROWS.replace("2.960", "3.10"))
-    _manifest({"sportsbet_goalscorer_odds.csv": "real", "sportsbet_assist_odds.csv": "synthetic"})
+    (src / "goalscorer_odds.csv").write_text(ROWS.replace("2.960", "3.10"))
+    _manifest({"goalscorer_odds.csv": "real", "assist_odds.csv": "synthetic"})
     history.archive_raw_odds("2026-2027", 8, src_dir=str(src), dest_root=str(dest))
     week = dest / "2026-2027" / "GW08"
-    assert "3.10" in (week / "sportsbet_goalscorer_odds.csv").read_text()
-    assert (week / "sportsbet_assist_odds.csv").exists()        # saved earlier, kept
+    assert "3.10" in (week / "goalscorer_odds.csv").read_text()
+    assert (week / "assist_odds.csv").exists()        # saved earlier, kept
 
 
 def test_nothing_real_writes_nothing(tmp_path, monkeypatch):
-    src, dest = _setup(tmp_path, monkeypatch, {"sportsbet_goalscorer_odds.csv": "synthetic"})
+    src, dest = _setup(tmp_path, monkeypatch, {"goalscorer_odds.csv": "synthetic"})
     assert history.archive_raw_odds("2026-2027", 8, src_dir=str(src), dest_root=str(dest)) == {}
     assert not dest.exists()

@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from fpl_pipeline import ingest  # noqa: E402
 
-# Frozen test data (tests/data/), never the live inputs/ and sportsbet/ files - those change every
+# Frozen test data (tests/data/), never the live inputs/ and odds/ files - those change every
 # scrape/season and would make tests flaky. It is the 2025-26 snapshot the retired workbook-parity check
 # used (moved here 2026-10-23 when parity was removed); the roster and DefCon tables were exported from
 # the workbook's FPL Players / Defensive Contribution sheets so the named players stay deterministic.
@@ -21,8 +21,8 @@ def inputs():
 
 
 @pytest.fixture(scope="session")
-def sportsbet():
-    return ingest.load_sportsbet(os.path.join(DATA, "sportsbet"))
+def market_odds():
+    return ingest.load_odds(os.path.join(DATA, "odds"))
 
 
 @pytest.fixture(scope="session")

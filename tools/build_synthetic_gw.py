@@ -13,7 +13,7 @@ F2+ are derived off the F1 synthetic data by the pipeline (model / factor x base
 usual margins so the pipeline's de-margining recovers the intended probabilities, and it drops
 the provenance manifest (fpl_pipeline/provenance.py) so `--gw` archiving withholds player history until real odds land.
 
-This OVERWRITES the sportsbet/*.csv F1 files. Running tools/betway.py afterwards UPSERTS each
+This OVERWRITES the odds/*.csv F1 files. Running tools/betway.py afterwards UPSERTS each
 market Betway-authoritatively PER MATCH: real odds replace synthetic for every match Betway prices
 (a player Betway omits from a priced match becomes NA — it didn't rate him), while wholly unpriced
 matches keep this synthetic data.
@@ -110,7 +110,7 @@ def main():
     a = ap.parse_args()
     if a.factor_gw is None:
         a.factor_gw = a.gw - 1
-    sb = config.SPORTSBET_DIR
+    sb = config.ODDS_DIR
 
     roster = ingest.load_fpl_players()
     season = team_model.season_probs(ingest.load_inputs())      # uses the UPDATED outright odds
@@ -144,7 +144,7 @@ def main():
     # synthetic data (model / factor x baseline), so no synthetic F2 block is written — a NaN F2 in the
     # market files makes the pipeline project F2. Real Betway F2 odds still repopulate/override.
     cols = ["home_team", "away_team", "home_win_odds", "away_win_odds", "draw_odds"]
-    _wdw_rows(gw1)[cols].to_csv(os.path.join(sb, "sportsbet_win_draw_win_odds.csv"), index=False)
+    _wdw_rows(gw1)[cols].to_csv(os.path.join(sb, "win_draw_win_odds.csv"), index=False)
 
     # --- per-player context on the new F1 fixture (each team's own win/opp/venue)
     ctx = lineups.merge(_team_side_view(gw1), on="Team", how="left")
@@ -169,16 +169,16 @@ def main():
 
     pd.DataFrame({"player_name": ctx["Player"], "match_id": mid,
                   "odds_decimal": _to_odds(p_score)})[outfield].to_csv(
-        os.path.join(sb, "sportsbet_goalscorer_odds.csv"), index=False)
+        os.path.join(sb, "goalscorer_odds.csv"), index=False)
     pd.DataFrame({"player_name": ctx["Player"], "match_id": mid,
                   "odds_decimal": _to_odds(p_score2)})[outfield].to_csv(
-        os.path.join(sb, "sportsbet_two_goals_odds.csv"), index=False)
+        os.path.join(sb, "two_goals_odds.csv"), index=False)
     pd.DataFrame({"player_name": ctx["Player"], "match_id": mid,
                   "odds_decimal": _to_odds(p_assist)})[outfield].to_csv(
-        os.path.join(sb, "sportsbet_assist_odds.csv"), index=False)
+        os.path.join(sb, "assist_odds.csv"), index=False)
     pd.DataFrame({"match_name": match_name, "date": EPOCH, "player_name": ctx["Player"],
                   "odds_decimal": _to_odds(p_yellow)})[outfield].to_csv(
-        os.path.join(sb, "sportsbet_booking_odds.csv"), index=False)
+        os.path.join(sb, "booking_odds.csv"), index=False)
 
     gk = ctx[pos == "GK"]
     if a.source == "master-f2":
@@ -192,7 +192,7 @@ def main():
               * model.baseline("saves6", gk["p"], gk["po"], pd.Series("GK", index=gk.index), ghome))
     pd.DataFrame({"Match": gk["Team"] + " v " + gk["opp"], "Date": EPOCH, "Team": gk["Team"],
                   "Goalkeeper": gk["Player"], "3+ Saves": _to_odds(p3), "6+ Saves": _to_odds(p6)}).to_csv(
-        os.path.join(sb, "sportsbet_goalkeeper_saves_odds.csv"), index=False)
+        os.path.join(sb, "goalkeeper_saves_odds.csv"), index=False)
 
     # --- team markets: F1 only. The _f2 files are CLEARED (header-only) so the pipeline re-derives F2
     # off the new F1; real Betway F2 odds repopulate them when priced.
@@ -216,33 +216,33 @@ def main():
             tg1[f"Opponent_Concedes_{c}"] = tg1[f"Team_{c}"]
     else:
         cs1, tg1 = _team_block(gw1, EPOCH)
-    cs1.to_csv(os.path.join(sb, "sportsbet_clean_sheet_odds.csv"), index=False)
-    tg1.to_csv(os.path.join(sb, "sportsbet_team_goals_odds.csv"), index=False)
-    cs1.iloc[0:0].to_csv(os.path.join(sb, "sportsbet_clean_sheet_odds_f2.csv"), index=False)
-    tg1.iloc[0:0].to_csv(os.path.join(sb, "sportsbet_team_goals_odds_f2.csv"), index=False)
+    cs1.to_csv(os.path.join(sb, "clean_sheet_odds.csv"), index=False)
+    tg1.to_csv(os.path.join(sb, "team_goals_odds.csv"), index=False)
+    cs1.iloc[0:0].to_csv(os.path.join(sb, "clean_sheet_odds_f2.csv"), index=False)
+    tg1.iloc[0:0].to_csv(os.path.join(sb, "team_goals_odds_f2.csv"), index=False)
     # F3 files too: last week's F3 is this week's F2 - stale in the F3 slot. betway.py refills them.
-    cs1.iloc[0:0].to_csv(os.path.join(sb, "sportsbet_clean_sheet_odds_f3.csv"), index=False)
-    tg1.iloc[0:0].to_csv(os.path.join(sb, "sportsbet_team_goals_odds_f3.csv"), index=False)
+    cs1.iloc[0:0].to_csv(os.path.join(sb, "clean_sheet_odds_f3.csv"), index=False)
+    tg1.iloc[0:0].to_csv(os.path.join(sb, "team_goals_odds_f3.csv"), index=False)
     pd.DataFrame(columns=["home_team", "away_team", "home_win_odds", "away_win_odds", "draw_odds"]).to_csv(
-        os.path.join(sb, "sportsbet_win_draw_win_odds_f3.csv"), index=False)
+        os.path.join(sb, "win_draw_win_odds_f3.csv"), index=False)
     # Two-assists is F1-only and Betway prices it rarely, so a copy from an earlier gameweek would
     # sit here and be read as THIS week's F1 Assist 2+ (players.py takes a real row before the
     # ratio - GW1 prices were still feeding GW3 on 2026-09-01). Clear it; the runtime
     # ASSIST2_RATIO derivation applies until Betway prices it, when betway.py rewrites the file.
     pd.DataFrame(columns=["player_name", "match_id", "odds_decimal"]).to_csv(
-        os.path.join(sb, "sportsbet_two_assists_odds.csv"), index=False)
+        os.path.join(sb, "two_assists_odds.csv"), index=False)
 
     # Provenance is the single source of truth for what's synthetic vs real (self-updating, never
     # goes stale) - no companion note file. betway.py / ladbrokes_cards.py flip each market to real
     # as it lands; `tools/odds_status.py` shows current state.
     provenance.reset_synthetic(a.gw, [
-        "sportsbet_win_draw_win_odds.csv", "sportsbet_goalscorer_odds.csv", "sportsbet_two_goals_odds.csv",
-        "sportsbet_assist_odds.csv", "sportsbet_booking_odds.csv", "sportsbet_goalkeeper_saves_odds.csv",
-        "sportsbet_clean_sheet_odds.csv", "sportsbet_team_goals_odds.csv"])
-    provenance.mark("sportsbet_two_assists_odds.csv", "derived", "pipeline",
+        "win_draw_win_odds.csv", "goalscorer_odds.csv", "two_goals_odds.csv",
+        "assist_odds.csv", "booking_odds.csv", "goalkeeper_saves_odds.csv",
+        "clean_sheet_odds.csv", "team_goals_odds.csv"])
+    provenance.mark("two_assists_odds.csv", "derived", "pipeline",
                     "assist2 = ASSIST2_RATIO x assist at runtime (file cleared by the roll)")
 
-    print(f"\nSynthetic GW{a.gw} F1 markets written to sportsbet/*.csv (F1 only - F2 derived off F1); "
+    print(f"\nSynthetic GW{a.gw} F1 markets written to odds/*.csv (F1 only - F2 derived off F1); "
           f"_f2 files cleared; provenance reset (all synthetic - see tools/odds_status.py). Run "
           f"tools/betway.py + tools/ladbrokes_cards.py to override with real odds.")
 

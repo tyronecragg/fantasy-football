@@ -88,7 +88,7 @@ def _suggest(name, roster_names, norm_map, team_of=None, allowed=None):
     return None, None
 
 
-def _fixture_teams(sportsbet, team_names):
+def _fixture_teams(market_odds, team_names):
     """player -> the teams that appear in the fixtures they are priced in.
 
     Raw odds carry `match_id` as "Arsenal vs. Coventry City", so a priced player must
@@ -96,7 +96,7 @@ def _fixture_teams(sportsbet, team_names):
     odds came from, which is a far tighter filter than name shape alone.
     """
     out = {}
-    for df in (sportsbet or {}).values():
+    for df in (market_odds or {}).values():
         if df is None or getattr(df, "empty", True):
             continue
         if "player_name" not in df.columns or "match_id" not in df.columns:
@@ -113,14 +113,14 @@ def _fixture_teams(sportsbet, team_names):
     return out
 
 
-def report(roster, lineups, mkts, sportsbet=None):
+def report(roster, lineups, mkts, market_odds=None):
     """Reconciliation rows: (source, name, issue, suggestion, how). Empty = all clean."""
     roster_names = list(roster["name"])
     roster_set = set(roster_names)
     norm_map = {_norm(n): n for n in roster_names}
     roster_teams = set(roster["team"])
     team_of = dict(zip(roster["name"], roster["team"]))
-    in_fixture = _fixture_teams(sportsbet, roster_teams)
+    in_fixture = _fixture_teams(market_odds, roster_teams)
     rows = []
 
     def add(source, name, issue):
@@ -188,10 +188,10 @@ if __name__ == "__main__":
     inputs = ingest.load_inputs()
     inputs["starting_lineups"]["Player"] = names.apply_player_names(
         inputs["starting_lineups"]["Player"])
-    sportsbet = ingest.load_sportsbet()
+    market_odds = ingest.load_odds()
     roster = ingest.load_fpl_players()
     rec = report(roster, inputs["starting_lineups"],
-                 markets.build_all(sportsbet, inputs, dedup_f2=True, roster_names=roster["name"]))
+                 markets.build_all(market_odds, inputs, dedup_f2=True, roster_names=roster["name"]))
     print_summary(rec)
     if not rec.empty:
         rec.to_csv("outputs/name_reconciliation.csv", index=False)

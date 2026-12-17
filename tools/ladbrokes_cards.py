@@ -1,4 +1,4 @@
-"""Ingest hand-collected Ladbrokes 'To Be Booked' odds into sportsbet_booking_odds.csv.
+"""Ingest hand-collected Ladbrokes 'To Be Booked' odds into booking_odds.csv.
 
 Ladbrokes lists nearly the whole squad per match, so for every COMPLETE match this writes the
 captured players' real odds AND fills every other roster player in the two teams with that
@@ -32,8 +32,8 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from fpl_pipeline import config, names, provenance  # noqa: E402
 
-BOOKING_FILE = "sportsbet_booking_odds.csv"
-BOOKING_CSV = os.path.join(config.SPORTSBET_DIR, BOOKING_FILE)
+BOOKING_FILE = "booking_odds.csv"
+BOOKING_CSV = os.path.join(config.ODDS_DIR, BOOKING_FILE)
 YELLOW_BET_ID = 12064   # eurobet 'PLAYER TO GET A YELLOW CARD'
 # The eurobet detail-service endpoint for the PL yellow-card market. Server-to-server it answers 200
 # without Cloudflare clearance (unlike the browser HTML), so --fetch pulls it live; --har stays as a
@@ -51,7 +51,7 @@ UNMATCHED_CSV = os.path.join(config.OUTPUTS_DIR, "card_unmatched.csv")
 SUSPECT_SIMILARITY = 0.80   # closest-roster similarity at/above which an unmatched name is flagged loudly
 
 
-def _unmatched_report(unmatched, ros, write=True):
+def _unmatched_report(unmatched, ros, write=True, match_teams=None):
     """Closest roster player (same two clubs as the match, both name orders) for every unmatched card
     name; written to outputs/card_unmatched.csv so a misspelt real player is visible after the run, not
     only in the console (he otherwise just gets the match's longest price). Returns the frame."""
@@ -60,7 +60,8 @@ def _unmatched_report(unmatched, ros, write=True):
     out = []
     for match, raw in sorted(set(unmatched)):
         home, _, away = match.partition(" v ")
-        pool = [n for t, ns in by_team.items() for n in ns
+        known = (match_teams or {}).get(match)      # the two clubs inferred from the resolved names
+        pool = [n for t in known for n in by_team.get(t, [])] if known else [n for t, ns in by_team.items() for n in ns
                 if names._norm(t) in (names._norm(home), names._norm(away))
                 or names._norm(home) in names._norm(t) or names._norm(away) in names._norm(t)] or list(ros["name"])
         best, score = "", 0.0
@@ -90,6 +91,18 @@ def _f1_fixture_count():
         return max(int(fx.iloc[:, 1].notna().sum()) // 2, 1)
     except (OSError, IndexError, ValueError):
         return 10
+
+
+def _f1_pairs():
+    """The current gameweek's pairings {frozenset(home, away)} from inputs/fixtures.csv (first
+    Opponent column), or None when the file can't be read. Ladbrokes lists the NEXT gameweek(s)
+    too over busy periods; only F1 matches may write prices (2026-12-16)."""
+    try:
+        fx = pd.read_csv(os.path.join(config.INPUTS_DIR, "fixtures.csv"))
+        opp = fx.columns[1]
+        return {frozenset((t, o)) for t, o in zip(fx["Team"], fx[opp]) if isinstance(o, str)}
+    except (OSError, IndexError, ValueError, KeyError):
+        return None
 
 
 def candidates(raw):
@@ -216,33 +229,46 @@ def main():
     resolve = make_resolver(list(ros["name"]))
     team_players = ros.groupby("team")["name"].apply(list).to_dict()
 
-    rows, unmatched = {}, []            # rows: player -> odds (player-keyed upsert)
+    rows, unmatched, match_teams, tag = {}, [], {}, {}   # rows: player -> odds; tag: player -> match ('[fill]' = game-max)
+    f1_pairs = _f1_pairs()
+    n_priced, n_later = 0, 0
     for home, away, players in matches:
         resolved = []
         for raw, odds in players:
             hit = resolve(raw)
             (resolved.append((hit, odds)) if hit else unmatched.append((f"{home} v {away}", raw)))
         label = f"{home} v {away}"
+        match_teams[label] = [t for t, _ in Counter(ros.set_index("name")["team"].get(n)
+                                                    for n, _ in resolved).most_common(2) if t]
         if len(resolved) < MIN_PLAYERS:
             print(f"  SKIP  {label:40} incomplete ({len(resolved)} players) -> stays synthetic")
             continue
+        if f1_pairs is not None and frozenset(match_teams[label]) not in f1_pairs:
+            # a later gameweek's match (or clubs not identifiable): its prices must not overwrite
+            # this gameweek's, nor count towards the 'every match priced' REAL stamp
+            print(f"  LATER {label:40} not a current-GW fixture ({' v '.join(match_teams[label]) or '?'}) -> ignored")
+            n_later += 1
+            continue
+        n_priced += 1
         two_teams = [t for t, _ in Counter(ros.set_index("name")["team"].get(n)
                                            for n, _ in resolved).most_common(2)]
         game_max = max(o for _, o in resolved)
         captured = {n for n, _ in resolved}
         for n, o in resolved:
             rows[n] = o
+            tag[n] = label
         filled = 0
         for t in two_teams:
             for p in team_players.get(t, []):
                 if p not in captured:
                     rows[p] = game_max
+                    tag[p] = f"{label} [fill]"
                     filled += 1
         print(f"  OK    {label:40} {len(resolved):>2} real + {filled:>2} @ max {game_max:g} "
               f"({', '.join(two_teams)})")
 
     if unmatched:
-        miss = _unmatched_report(unmatched, ros, write=not args.dry_run)
+        miss = _unmatched_report(unmatched, ros, write=not args.dry_run, match_teams=match_teams)
         print(f"\n  UNMATCHED ({len(miss)}) - non-FPL depth, or a spelling needing a mapping "
               + ("" if args.dry_run else f"(saved to {os.path.relpath(UNMATCHED_CSV)})") + ":")
         for r in miss.itertuples():
@@ -255,7 +281,7 @@ def main():
                 print(f"     {r.ladbrokes_name!r} -> {r.closest_roster!r} ({r.match})")
         print("  If any SHOULD be an FPL player, add a row to inputs/card_name_mappings.csv and re-run.")
 
-    new = pd.DataFrame({"match_name": "Ladbrokes GW", "date": "",
+    new = pd.DataFrame({"match_name": [tag.get(n, "Ladbrokes GW") for n in rows], "date": "",
                         "player_name": list(rows), "odds_decimal": list(rows.values())})
     if args.dry_run:
         print(f"\n[dry-run] would upsert {len(new)} players into {os.path.basename(BOOKING_CSV)}.")
@@ -265,11 +291,13 @@ def main():
     kept = existing[~existing["player_name"].isin(new["player_name"])]
     out = pd.concat([kept, new], ignore_index=True)
     out.to_csv(BOOKING_CSV, index=False)
-    n_matches = sum(1 for m in matches if len({resolve(r) for r, _ in m[2]} - {None}) >= MIN_PLAYERS)
+    n_matches = n_priced          # current-GW matches with enough named players (later GWs excluded)
     n_fixtures = _f1_fixture_count()
     if n_matches >= n_fixtures:
         provenance.mark(BOOKING_FILE, "real", "ladbrokes",
-                        f"{len(new)} players over {n_matches} priced matches (game-max fill)")
+                        f"{len(new)} players over {n_matches} priced matches "
+                        f"({(~new['match_name'].str.endswith('[fill]')).sum()} own price, "
+                        f"{new['match_name'].str.endswith('[fill]').sum()} game-max fill)")
         state_msg = "Bookings marked REAL (provenance)."
     else:
         # The other matches' rows are still the synthetic seed. Stamping the file 'real' here put

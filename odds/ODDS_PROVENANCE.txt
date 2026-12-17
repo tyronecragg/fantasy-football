@@ -6,7 +6,7 @@ REAL, scraped from Betway (tools/betway.py):
   - PLAYER goalscorer, 2+ goals, assists, 2+ assists
 
 REAL, collected by hand from Ladbrokes (tools/ladbrokes_cards.py):
-  - Yellow CARDS (sportsbet_booking_odds.csv): real "to be booked" odds for every listed
+  - Yellow CARDS (booking_odds.csv): real "to be booked" odds for every listed
     player. Every other roster player in the two teams of a COMPLETE match is filled with
     that match's max (longest) captured price - a low, conservative booking chance, not a
     true per-player quote. This game-max fill is a STANDING feature of the weekly workflow.
@@ -24,8 +24,8 @@ match odds and player history every week. The accepted trade-off: unlisted fring
 yellow-card factors seed from the conservative game-max fill price; the trailing medians
 smooth this over subsequent weeks, and the alternative was no card history at all.
 
-NEXT PRE-SEASON: tools/build_preseason_data.py recreates sportsbet/SYNTHETIC_NOTE.txt when
+NEXT PRE-SEASON: tools/build_preseason_data.py recreates odds/SYNTHETIC_NOTE.txt when
 it writes genuinely synthetic odds, and the --gw guard blocks again - correctly. Delete that
 note BY HAND only once BOTH the first real Betway player scrape AND the first Ladbrokes card
-ingest of the season have landed (betway.py does not auto-delete it, and sportsbet.py's
-auto-delete fires before cards are real - so the manual check is deliberate).
+ingest of the season have landed (betway.py does not auto-delete it - the manual check is
+deliberate).

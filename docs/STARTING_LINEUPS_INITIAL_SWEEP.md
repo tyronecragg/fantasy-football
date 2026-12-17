@@ -290,3 +290,68 @@ Sources: FFS (all teams "Fri 11th Dec"), RotoWire ("Predicted Lineup"), FFP (10�
 
 **Checks:** F1 = 11.00 everywhere; F2–F8 in [11, 11.05]; 0 cap breaches. Backup scratchpad `sl_before_gw16_early.csv`; sets `gw16_sets1.py`.
 **Re-check when XIs land (FFS/RotoWire ~Thu–Fri):** Ajer, van Dijk, Lindelöf, Goretzka, Talbi/Isidor scans, Emegha tests, Caicedo, Cunha/De Ligt, Yarmoliuk protocol, Mitchell, plus Hull v Spurs (Mon) and the cup ties Wed 16 Dec (Liverpool v Bournemouth, Palace v Sunderland).
+
+## GW16 EARLY sweep 2 — Tue 15 Dec 2026 (deadline Sat 19 Dec 11:00 UTC)
+
+**Sources:** RotoWire GW16 predicted XIs (first to publish); FPL flags 15 Dec; GW13–15 team sheets incl. Hull v Spurs (Mon). FFS still on GW15 (11 Dec). One source only, so moderate moves, mostly where RotoWire and the last two team sheets agree.
+
+- **Our squad:** no changes. RotoWire starts all 13 regulars, plus van Dijk and Ajer (both marked QUES). Van Dijk stays at .35 until the Liverpool v Bournemouth cup tie on Wednesday; Ajer stays at .60.
+- **Flags:** McBurnie 75% (thigh; started, off 55') → F1 capped at .75. Van Hecke 75% (illness) and Tonali 75% (unspecified) both missed Monday. Tosin 75% (calf, off at HT). Endo out until 30 Jan.
+- **Spurs rebuilt** from GW14–15 team sheets plus RotoWire:
+  - Mateus Fernandes .92 → .25: not in the squad for GW14 or GW15, no flag. F2+ .30.
+  - Robertson .36 → .75, Bentancur .19 → .75, Maddison .37 → .60, Williams-Barnett .27 → .55: all started both games. F2+ .60 / .55 / .57 / .40.
+  - Van Hecke .70, Tonali .65 (F2 1.0 / .97). VdV .90, Solanke .80, Udogie .30, Marmoush .50, Gray / Bergvall .30.
+- **Villa — Harwood-Bellis row had been stuck at 0 since ~GW12:** earlier single-value edits only set F1, and each rollover pulled F2's 0 forward. He started GW14 and GW15; FFS (11 Dec) says he's "getting the nod"; RotoWire starts him at CB with Lindelöf out. Now .60, F2+ .35. Mbaye .03 → .35 (started GW15, RotoWire XI). Alysson .99 → .75. Lindelöf .40, Cash .60, Torres .90, Gomes .75.
+- **Hull:** Belloumi 1.0 → .55 (benched GW14 and GW15; RotoWire out). Giles .60, Gourna-Douath .70, Egan .75.
+- **Newcastle:** Dedić .65 (back from ban, but RotoWire has Miley at RB; Miley .60). Joelinton .70, Murphy .50, Fernandez-Pardo .55 (all started GW15); Osula .45.
+- **Smaller moves:**
+  - Man City: Dias .85 (RotoWire picks Nunes, .60).
+  - Brighton: Hinshelwood .06 → .25 (started 2 of the last 3), Kadioglu .55, Svoboda .40, Costinha .50, Rutter .45.
+  - Brentford: Jensen .30, Schade .45, Anthony .70, Damsgaard .75, Sangaré .85.
+  - Sunderland: Meunier .50 (RotoWire has Mukiele + Hume).
+  - Ipswich: Maeda .40, Flemming .40.
+  - Man Utd: Andrey Santos .30 (started GW14–15; Pochettino's first XI unknown).
+- **Checked, no change:** Liverpool's Victor Muñoz and Nyoni covered the Barcola and Mac Allister bans; both are back. Coventry: RotoWire's back four differs from Lampard's GW15 back three; kept to the team sheet.
+
+**Checks:** F1 = 11.00 everywhere; F2–F8 in [11, 11.05]; 0 cap breaches. Backup scratchpad `sl_before_gw16_early2.csv`; sets `gw16_sets2.py`.
+**Next:** cup ties Wed (Liverpool v Bournemouth: van Dijk, and Hill/Tavernier rotation; Palace v Sunderland); FFS GW16 XIs (~Wed–Thu); pressers Thu–Fri.
+
+
+## GW16 lineup check (new tool) — Wed 16 Dec 2026
+
+First run of `tools/lineups.py check` (replaces the scratchpad apply scripts; see README). No edits made.
+- **Hard checks:** all pass (F1 = 11 everywhere, F2–F8 in [11, 11.05], no value above its FPL flag).
+- **Stuck:** Brighton – Svoboda F1 .40 but F2–F8 .03 (an F1-only edit from sweep 2). Decide whether .40 is this week only or should carry forward.
+- **Started 2+ of GW13–15 but ~0 now:** Sessegnon, Okafor, Yoro (all FPL-flagged injured, correct); Muñoz, Nyoni (ban cover, already checked in sweep 2).
+
+## GW16 EARLY sweep 3 — Wed 16 Dec 2026 (evening)
+
+**Sources:** RotoWire GW16 (re-fetched Wed; changes since Tue: Hull McBurnie → Ansah, Sunderland Danso → Meunier), Fantasy Football Pundit GW16 (updated 16 Dec), FFS news 13–16 Dec (FFS GW16 XIs not out yet), FPL flags 16 Dec (Mingueza flag cleared; Browne ankle, out), cup ties: Liverpool 4-2 Bournemouth (Wed; heavily rotated, van Dijk and Gravenberch absent, Isak/Wirtz/Szoboszlai/Gakpo benched, Barcola 67', Tavernier off at HT with no knock reported, Hill 90), Palace 1-0 Sunderland (Wed; Frank 9 changes, Mingueza unused sub; Rigg off at HT, "appeared to experience discomfort in his leg" — one unopened Sunderland Echo snippet), Man City 5-0 Bradford (Tue; Dias/Semenyo/Nunes 90, Haaland/Anderson/Gvardiol/Fernandez/Donnarumma rested, Khusanov/Guéhi/Doku unused). First sweep run through `tools/lineups.py apply` (sets: scratchpad `gw16_sets3.py`; backup `outputs/lineup_backups/starting_lineups_20261216_234909.csv`).
+
+- **Our squad:** van Dijk held at .35 (missed the cup too; Iraola "let's see after Bournemouth"; RotoWire QUES start, FFP 60% doubt). Barcola 1.0 → .90 (FFP omits him from its whole Liverpool list — one source; RotoWire starts him; played 67' Wed). Tavernier, Hill stay 1.0 (both sources start them). De Cuyper, Gomez, Verbruggen unchanged.
+- **Liverpool:** Szoboszlai .70 → .85 (rested Wed, both start), Ngumoha .21 → .30 (FFP 70% start), Joe Gomez .60 → .55.
+- **Man City:** Khusanov .56 → .70, Gvardiol/Guéhi .71 → .85 (both sources start, rested Tue), Dias .85 → .70 (played 90 Tue; RotoWire benches, FFP 60%), Bouaddi .36 → .50, Nunes .60 → .55, O'Reilly .51 → .40.
+- **Hull:** McBurnie .75 → .55, F2 1.0 → .85 (quad, "see after an examination"; RotoWire now QUES and out of its XI, FFP 80% doubt, FPL 75%). Ansah 0 → .25 / .15 (RotoWire starts him).
+- **Brighton:** Svoboda .40 → .30 with GW17 .20, GW18 .10, then .05 (Dunk ramping back; the stuck F1-only row from sweep 2). Kadioglu .55 → .70, Kostoulas .45 → .55, Costinha .50 → .35, Hinshelwood .25 → .35, Wieffer .08 → .15 (FFP only).
+- **Sunderland:** Danso .83 → .70, Meunier .50 → .60 (sources split), Sadiki .45 → .55, Rigg .88 → .80 (possible knock, one report).
+- **Others (both sources agree):** Timber .45 → .65 / White .55 → .35; Villa Alysson .75 → .65, Mbaye .35 → .40, Mings .20 → .30 (FFP 60%); Chelsea Welbeck .55 → .60, Henderson .50 → .40; Coventry Yirenkyi .23 → .30, Hamer .60 → .50; Fulham Tete .50 → .55, Kevin .55 → .60; Ipswich Greaves .45 → .50; Leeds Wilson .55 → .65; Man Utd Rashford .20 → .30; Newcastle Ramsey .45 → .55, Murphy .50 → .55, Fernandez-Pardo .55 → .65, Dedić .65 → .55; Everton Dibling .45 → .55.
+
+**Checks:** `tools/lineups.py check` — 0 failures (F1 = 11, F2–F8 in [11, 11.05], no flag breaches). Warnings: Sessegnon, Okafor, Yoro (injured, correct); Muñoz, Nyoni (Liverpool ban cover; both started the cup Wed — rotation players, leave).
+**Next:** Fleetwood v Everton (Thu 17 Dec cup); FFS GW16 XIs (~Thu); pressers Thu–Fri (van Dijk, McBurnie, Rigg, Caicedo, Cunha/De Ligt, Mitchell); final sweep + ledger freeze before Sat 11:00 UTC.
+
+## GW16 sweep 4 — Thu 17 Dec 2026 (midday)
+
+**Sources:** RotoWire (17 Dec; only change since Wed: Man City Semenyo → Ndiaye); FFS GW16 XIs for 10 teams (17 Dec; the other 10 still GW15); FFP (16–17 Dec, now at /fantasy-premier-league-team-news/); FPL flags 17 Dec (Rigg new 75% "unspecified"; Isidor 75 → 50%; Talbi "expected back 16 Jan"); post-cup/early-week quotes. No Thursday presser content indexed yet (Le Bris, Jakirović, Alonso, Lampard, Farke, Jaïssle scheduled). Sets: scratchpad `gw16_sets4.py`.
+
+- **Our squad:** no changes. Van Dijk held .35 (no new news; RotoWire QUES start, FFP 60% doubt, Sports Mole "major doubt"). Ajer .60 ("late fitness test", RotoWire QUES start, FFP 80% doubt, FFS starts). Barcola .90 (FFP now 70%, all three start). Tavernier 1.0 (all three start; HT sub in cup unexplained). Caicedo .70 held (Athletic: "unlikely to regain full fitness for several weeks"; all three still start him).
+- **Hull:** McBurnie .55 → .35, F2 .85 → .60, F3 .80 (RotoWire now OUT; Telegraph via Sports Mole "three to four weeks"; FFP 80% from 16 Dec; FPL 75%). Ansah .25 → .40, F2 .30.
+- **Sunderland:** Talbi 0 through GW19, then .15/.35/.55/.65 (Le Bris "between two and four weeks"; FPL back 16 Jan). Rigg .80 → .65 (flag 75%; Le Bris: subbed as "planned for 55 minutes, but he felt just discomfort… we'll see on Sunday"; RotoWire QUES start, FFP 70%). Others rescaled.
+- **Villa** (sources split on the back four; Emery "everybody is okay"): Torres .90 → .80, Mings .30 → .40 (FFS + FFP start), Cash .60 → .65, Mbaye .40 → .55 (RotoWire + FFS start), Alysson .65 → .50.
+- **Chelsea:** Welbeck .60 → .45 (only FFP starts), Estêvão .52 → .55, Lacroix 0 → .25 (RotoWire starts), Fofana .35 → .20.
+- **Spurs:** van Hecke .70 → .80, Tonali .65 → .75 (De Zerbi: "Tonali and JP can play on Saturday"), Adarabioyo .20 → .10 (calf, "maybe a muscular injury").
+- **Newcastle:** Ramsey, Murphy .55 → .65 (RotoWire + FFP 70%); Osula, Elanga .42 → .35.
+- **Others:** Brighton Hinshelwood .35 → .50, Wieffer .15 → .25; Coventry Thomas-Asante .90 → .80, Mason-Clark .10 → .20 (FFS's Coventry XI differs by five players); City Bouaddi .50 → .60; Palace Khalaili .30 → .20; Everton George .38 → .30; Forest Aina .17 → .25, Igor Jesus .40 → .30; Ipswich Greaves .50 → .55; Man Utd Amad .37 → .30; Leeds Rodon .34 → .25; Bournemouth Kluivert .55 → .70; Fulham Tete .55 → .60.
+- **Held, sources split:** Arsenal Timber .65 / White .35 (FFS now has White); Fulham Kevin/Palacios (FFS has Zepa + Manuel Ángel); Sunderland Danso/Meunier.
+
+**Checks:** 0 failures; new LOW warning for Talbi (injured, correct).
+**Next:** Brighton v Panathinaikos (Thu night, rotation read for Sunday); Fleetwood v Everton (Thu night); Thursday/Friday pressers (Iraola on van Dijk, Andrews on Ajer, Jakirović on McBurnie scan, Arteta); FFS's other 10 XIs; final sweep + ledger freeze before Sat 11:00 UTC.

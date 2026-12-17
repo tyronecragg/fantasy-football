@@ -22,7 +22,7 @@ def test_fixture_archive_records_unbackfillable_odds(tmp_path):
                           "home_title_odds", "away_title_odds", "home_relegation_odds",
                           "away_relegation_odds", "home_top_6_odds", "away_top_6_odds"]).to_csv(path, index=False)
 
-    sportsbet = {
+    market_odds = {
         "clean_sheet": pd.DataFrame({"team_name": ["A", "B", "C", "D"],
                                      "clean_sheet_yes": [1.8, 2.5, 5.0, 4.0]}),
         "team_goals": pd.DataFrame({"Team": ["A", "B", "C", "D"],
@@ -30,7 +30,7 @@ def test_fixture_archive_records_unbackfillable_odds(tmp_path):
                                     "Team_Over_3.5": [3.2, 5.0, 12.0, 9.0]}),
     }
     history.update_fixture_history(_wdw(), _season(), path=str(path), season="2026-2027",
-                                   gameweek=1, sportsbet=sportsbet)
+                                   gameweek=1, market_odds=market_odds)
 
     d = pd.read_csv(path)
     assert list(d["Gameweek"]) == [1, 1]                 # rows are dated
@@ -47,5 +47,5 @@ def test_fixture_archive_replaces_on_rerun(tmp_path):
                           "away_relegation_odds", "home_top_6_odds", "away_top_6_odds"]).to_csv(path, index=False)
     for _ in range(2):
         history.update_fixture_history(_wdw(), _season(), path=str(path), season="2026-2027",
-                                       gameweek=1, sportsbet=None)
+                                       gameweek=1, market_odds=None)
     assert len(pd.read_csv(path)) == 2   # upsert, not append

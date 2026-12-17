@@ -2,7 +2,7 @@
 
     python tools/odds_status.py
 
-Reads sportsbet/_provenance.json (fpl_pipeline/provenance.py). Markets are stamped by the tools
+Reads odds/_provenance.json (fpl_pipeline/provenance.py). Markets are stamped by the tools
 that write them: build_synthetic_gw (synthetic), betway.py (real), bet365/ladbrokes cards. A market
 with no entry shows 'unknown' - run tools/betway.py to populate it.
 
@@ -68,7 +68,7 @@ def _fixture_check(markets):
     cur_gw = min(windows) if windows else None      # F1 column = current gameweek
     flags = []
     for fname in provenance.FRIENDLY:
-        path = os.path.join(config.SPORTSBET_DIR, fname)
+        path = os.path.join(config.ODDS_DIR, fname)
         if not os.path.exists(path):
             continue
         try:
@@ -94,7 +94,7 @@ def main():
     doc = provenance.status()
     markets = doc.get("markets", {})
     print(f"\nOdds provenance - GW{doc.get('gw')}  (updated {doc.get('updated')})\n")
-    # show every known sportsbet market in a stable order, even if unstamped
+    # show every known odds market in a stable order, even if unstamped
     for fname, label in provenance.FRIENDLY.items():
         e = markets.get(fname)
         st = e["state"] if e else "unknown"

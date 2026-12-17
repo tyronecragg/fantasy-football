@@ -15,7 +15,7 @@
   and season odds, keyed by the (home_team, away_team) pair.
 - Fallback factors (inputs/fallback_factors.csv): per-player factors refreshed from the
   latest computed values; only non-NaN factors overwrite existing entries.
-- Raw bookmaker prices (inputs/raw_odds/<season>/GW<NN>/): every sportsbet file the provenance
+- Raw bookmaker prices (inputs/raw_odds/<season>/GW<NN>/): every odds file the provenance
   manifest marks REAL, as scraped (synthetic seed rows dropped), taken at each --gw run. The player archive stores our adjusted
   chances (de-margined + longshot curve); these keep the untouched prices so any curve can be re-fit
   from scratch later.
@@ -93,7 +93,7 @@ def update_player_history(master, gameweek, path=PLAYER_HISTORY_CSV, season=None
 
 
 def update_fixture_history(wdw, season_probs, path=FIXTURE_HISTORY_CSV, season=None,
-                           gameweek=None, sportsbet=None, fixtures=None):
+                           gameweek=None, market_odds=None, fixtures=None):
     """Upsert the upcoming gameweek's fixtures (first 10 scraped matches) with their
     match odds and both teams' season odds, keyed by (Season, home_team, away_team).
 
@@ -110,7 +110,11 @@ def update_fixture_history(wdw, season_probs, path=FIXTURE_HISTORY_CSV, season=N
     hist = pd.read_csv(path)
     season_idx = season_probs.set_index("team")
 
-    f1 = wdw.iloc[:10]
+    if fixtures is not None:
+        from .team_model import split_wdw
+        f1 = split_wdw(wdw, fixtures)[0]     # by pairing, not the first 10 rows (2026-12-16)
+    else:
+        f1 = wdw.iloc[:10]
     if fixtures is not None and gameweek is not None:
         # The upsert key is (home, away), and the Gameweek stamp is whatever --gw said - so a run
         # against last week's W/D/W file would relabel those fixtures (GW2 archived as GW3 on
@@ -140,9 +144,9 @@ def update_fixture_history(wdw, season_probs, path=FIXTURE_HISTORY_CSV, season=N
 
     # Per-team markets are keyed by team name within the same gameweek's scrape
     cs = tg = None
-    if sportsbet is not None:
-        cs = sportsbet.get("clean_sheet")
-        tg = sportsbet.get("team_goals")
+    if market_odds is not None:
+        cs = market_odds.get("clean_sheet")
+        tg = market_odds.get("team_goals")
         cs = cs.drop_duplicates(subset="team_name").set_index("team_name") if cs is not None else None
         tg = tg.drop_duplicates(subset="Team").set_index("Team") if tg is not None else None
 
@@ -172,13 +176,17 @@ def update_fixture_history(wdw, season_probs, path=FIXTURE_HISTORY_CSV, season=N
     return hist
 
 
-def season_weekly_factors(stat="score1", season=None, path=PLAYER_HISTORY_CSV):
+def season_weekly_factors(stat="score1", season=None, path=PLAYER_HISTORY_CSV, before_gw=None):
     """Per-player arrays of this season's weekly odds factors for `stat`, from the
     archive. Feeds the trailing-median factor (factor experiment 2026-08: median
     improved score-projection holdout MAE ~5%; assists were WORSE with median, so
     only score uses this). Empty dict early in a season — behaviour then reduces to
     the single-week factor."""
     frame = archived_factor_rows(stat, season=season or config.SEASON, path=path)
+    if before_gw is not None and len(frame):
+        # a re-run of an already-archived gameweek must not count that week twice (the current
+        # week is appended separately by the caller) - 2026-12-16
+        frame = frame[pd.to_numeric(frame["Gameweek"], errors="coerce") < int(before_gw)]
     return {p: g["factor"].to_numpy() for p, g in frame.groupby("player")}
 
 
@@ -198,6 +206,19 @@ FACTOR_STATS = {
 }
 
 
+_ARCHIVE_CACHE = {}
+
+
+def _read_archive(path):
+    """The player archive, read once per (path, modified-time) - a --gw run used to re-parse the
+    ~50 MB file ~15 times (2026-12-16). Callers must not mutate the returned frame."""
+    key = (os.path.abspath(path), os.path.getmtime(path))
+    if key not in _ARCHIVE_CACHE:
+        _ARCHIVE_CACHE.clear()
+        _ARCHIVE_CACHE[key] = pd.read_csv(path, low_memory=False)
+    return _ARCHIVE_CACHE[key]
+
+
 def archived_factor_rows(stat="score1", season=None, path=PLAYER_HISTORY_CSV):
     """One row per archived (player, week) odds factor for `stat`: columns player, Season,
     Gameweek, factor. `season=None` reads every season. Factors are recomputed from the archived
@@ -208,11 +229,12 @@ def archived_factor_rows(stat="score1", season=None, path=PLAYER_HISTORY_CSV):
     empty = pd.DataFrame(columns=["player", "Season", "Gameweek", "factor"])
     if not os.path.exists(path):
         return empty
-    hist = pd.read_csv(path, low_memory=False)
+    hist = _read_archive(path)
     if season is not None:
         hist = hist[hist["Season"] == season]
     if hist.empty:
         return empty
+    hist = hist.copy()
     prob_col = {"score1": "F1 Score 1+", "assist": "F1 Assist",
                 "yellow": "F1 Yellow Card", "clean_sheet": "F1 Clean Sheet",
                 "concede2": "F1 Concede 2+ Goals", "concede4": "F1 Concede 4+ Goals",
@@ -324,7 +346,7 @@ def archive_raw_odds(season, gameweek, src_dir=None, dest_root=None):
 
     from . import provenance
 
-    src_dir = src_dir or config.SPORTSBET_DIR
+    src_dir = src_dir or config.ODDS_DIR
     dest = os.path.join(dest_root or RAW_ODDS_DIR, season, f"GW{int(gameweek):02d}")
     markets = provenance.status().get("markets", {})
     saved = {}

@@ -4,7 +4,7 @@
     env/Scripts/python tools/chip_history.py [--gw N] [--season S] [--free-transfers 1] [--bank 0.0] [--budget B] [--radar]
 
 --radar additionally prints a FORWARD chip radar: each of F1..F8 valued as a standalone, full-weight
-one-off (Bench Boost / Triple Captain / Free Hit), so a spike anywhere in the 8-fixture window is
+one-off (Bench Boost / Triple Captain / Free Hit), so a spike anywhere in the optimiser-horizon window is
 visible in advance — not only when it becomes the next fixture.
 
 Appends to inputs/chip_history.csv so a SPIKE in any column flags a week a chip may be worth
@@ -13,12 +13,12 @@ the same gameweek REPLACES its row (upsert by Season+Gameweek).
 
   BENCH BOOST value    = F1 XP the 4 bench players would add if they counted (current squad, best
                          XI fielded, other 4 = bench). Single-GW chip → F1 only. Cheap.
-  TRIPLE CAPTAIN value = your captain's F1 XP — the EXTRA 1x you gain going from 2x to 3x (on a
-                         double gameweek the master's F1 already carries both matches, so it
-                         spikes on its own). Single-GW chip → F1 only. Cheap.
+  TRIPLE CAPTAIN value = your captain's F1 XP — the EXTRA 1x you gain going from 2x to 3x.
+                         (Double gameweeks are not modelled yet - the master's F1 holds one match;
+                         docs/TODO.md.) Single-GW chip → F1 only. Cheap.
 
   Both rebuild deltas are measured against a BASELINE = the NORMAL team you'd field: the best team
-  reachable with your `--free-transfers` free transfers (default 1) on the 8-fixture objective, NOT
+  reachable with your `--free-transfers` free transfers (default 1) on the optimiser-horizon objective, NOT
   your raw current squad and NOT a team myopically built for one fixture — so they show the chip's
   value ON TOP of what you'd do anyway. Captaincy is included on both sides.
 
@@ -48,12 +48,13 @@ HIST = os.path.join(ROOT, "inputs", "chip_history.csv")
 XI_MIN = {"GK": 1, "DEF": 3, "MID": 2, "FWD": 1}
 XI_MAX = {"GK": 1, "DEF": 5, "MID": 5, "FWD": 3}
 SQUAD = {"GK": 2, "DEF": 5, "MID": 5, "FWD": 3}
-FIX_COLS = [f"F{k} XP" for k in range(1, 9)]
-# Optimiser's 8-fixture weights (ownership × reliability, F1-normalised; reliability measured in
-# points space, re-measured 2026-12-10, see optimisation.RELIABILITY_WEIGHTS) — replicated from
-# optimisation.py rather than imported, because importing that module fires its top-level run.
-_OWN = (1.0, 0.920, 0.846, 0.779, 0.716, 0.659, 0.606, 0.558)
-_REL = (1.0, 0.826, 0.735, 0.675, 0.637, 0.605, 0.595, 0.563)   # points-measured 2026-27 GW1-13 (2026-12-10)
+# The optimiser's horizon and weights, imported (2026-12-16) so the tools can't drift apart:
+# optimisation.NUM_FIXTURES fixtures, weight = ownership x reliability, F1-normalised.
+import optimisation as _opt  # noqa: E402
+
+FIX_COLS = [f"F{k} XP" for k in range(1, _opt.NUM_FIXTURES + 1)]
+_OWN = tuple(_opt.OWNERSHIP_WEIGHTS[:_opt.NUM_FIXTURES])
+_REL = tuple(_opt.RELIABILITY_WEIGHTS[:_opt.NUM_FIXTURES])
 HORIZON_W = [(o * r) / (_OWN[0] * _REL[0]) for o, r in zip(_OWN, _REL)]
 
 
@@ -170,7 +171,7 @@ def best_squad(pool, budget, col, current_idx=None, max_transfers=15, want="xi",
 
 
 def horizon_total(pool, xi_idx):
-    """8-fixture weighted XI value + captaincy (best available starter doubled each fixture)."""
+    """Optimiser-horizon weighted XI value + captaincy (best available starter doubled each fixture)."""
     return float(pool.loc[list(xi_idx), "_htotal"].sum()) + captain_horizon(pool, xi_idx)
 
 
@@ -189,7 +190,7 @@ def f1_total(pool, xi_idx):
 # like a normal team (mirrors optimisation.BENCH_SLOT_WEIGHTS). FREE HIT = a ONE-WEEK squad, so
 # only the first sub's autosub chance is worth anything; subs 2/3 basically never come on.
 WILDCARD_BENCH_SLOTS = (0.25, 0.05, 0.01)
-WILDCARD_GK_BENCH = 0.01
+WILDCARD_GK_BENCH = 0.05      # = the optimiser's live gk_bench_weights (was 0.01 until 2026-12-16)
 FREE_HIT_BENCH_SLOTS = (0.15, 0.001, 0.001)
 FREE_HIT_GK_BENCH = 0.0
 
@@ -212,7 +213,7 @@ def gated_best_squad(pool, budget, current_idx, ft, min_f1_gain, min_total_gain,
     """The REALISTIC baseline: best team reachable with `ft` transfers, but the transfer(s) are kept
     ONLY if they clear the min-gain gate over HOLDING (0 transfers) - the F1 XI (incl captain) improves
     by >= min_f1_gain AND the F2-onward (tail) weighted XI+captain improves by >= min_remaining_gain AND
-    the weighted 8-fixture total (incl bench) improves by >= min_total_gain; else the held squad is
+    the weighted optimiser-horizon total (incl bench) improves by >= min_total_gain; else the held squad is
     returned. Mirrors the optimiser's transfer gate, so chip deltas are measured against the team you'd
     ACTUALLY field rather than one that made a marginal (or rent-shaped) transfer. `bool` second return
     = whether the transfer was kept. Returns (squad_set, xi_set, kept) or None."""
@@ -321,7 +322,7 @@ def chip_radar(m, squad, current_idx, budget, ft, min_f1_gain=0.0, min_total_gai
     fixture, from `simulate_weekly_squads` (play the weekly FT drip forward, gated by min_total_gain):
     Bench Boost = that week's 4 subs, Triple Captain = that week's best starter, Free Hit = the
     per-fixture 15-transfer rebuild MINUS that week's evolved squad, Wildcard = the PERMANENT rebuild
-    over that week's forward 8-fixture window MINUS the evolved squad ("worth wildcarding here, GIVEN
+    over that week's forward optimiser-horizon window MINUS the evolved squad ("worth wildcarding here, GIVEN
     I keep making regular transfers?" — so it decays as the drip fixes the squad). So far-week Free Hit
     and Wildcard deltas shrink honestly (your evolved team has already transferred toward those
     fixtures). The `(sim FTs)` column
@@ -351,7 +352,7 @@ def chip_radar(m, squad, current_idx, budget, ft, min_f1_gain=0.0, min_total_gai
                        - (fk_total(m, bxi, col) + bench_value(m, ev15, bxi, col, FREE_HIT_BENCH_SLOTS, FREE_HIT_GK_BENCH)), 2)
         else:
             fh = None
-        # WILDCARD delta at week k: PERMANENT rebuild over the forward 8-fixture window (F_k..F_{k+7},
+        # WILDCARD delta at week k: PERMANENT rebuild over the forward optimiser-horizon window (F_k..F_{k+7},
         # `_hw{k}` from the sim) MINUS your evolved squad held over it. "Is it worth wildcarding here,
         # given I've been making regular transfers?" Both sides carry per-fixture captaincy + bench.
         hw = f"_hw{k}"
@@ -407,7 +408,7 @@ def main():
                     help="baseline keeps its free transfer only if the F1 XI (incl captain) improves by "
                          ">= this, else holds (default 0.5; 0 = always transfer, old behaviour)")
     ap.add_argument("--min-total-gain", type=float, default=1.0,
-                    help="baseline keeps its free transfer only if the weighted 8-fixture total (incl "
+                    help="baseline keeps its free transfer only if the weighted optimiser-horizon total (incl "
                          "bench) improves by >= this (default 1.0; 0 = always transfer)")
     ap.add_argument("--min-remaining-gain", type=float, default=1.0,
                     help="baseline keeps its free transfer only if the F2-onward (tail) weighted XI+"
@@ -428,7 +429,10 @@ def main():
         src = pd.read_csv(MASTER)
     radar_cols = [f"F{k} XP" for k in range(1, config.HORIZON + 1) if f"F{k} XP" in src.columns]
     m = src[["Player Name", "Position", "Team", "Cost"] + radar_cols].copy()
-    m["_htotal"] = sum(w * m[c] for w, c in zip(HORIZON_W, FIX_COLS))   # optimiser's 8-fixture total (F1-F8)
+    global FIX_COLS, HORIZON_W                 # an archived week only has F1-F8: trim to what exists
+    FIX_COLS = [c for c in FIX_COLS if c in m.columns]
+    HORIZON_W = HORIZON_W[:len(FIX_COLS)]
+    m["_htotal"] = sum(w * m[c] for w, c in zip(HORIZON_W, FIX_COLS))   # optimiser's horizon total
     names = current_squad_names(gw)          # the squad you carried INTO this GW (GW-1)
     squad = m[m["Player Name"].isin(names)]
     current_idx = list(squad.index)
@@ -467,7 +471,7 @@ def main():
         _, f1_xi = best_xi(base_sq, "F1 XP")                              # the XI you'd actually field (F1)
         bench_boost = float(base_sq.loc[~base_sq.index.isin(f1_xi), "F1 XP"].sum())
         triple_captain = float(base_sq.loc[list(f1_xi), "F1 XP"].max())   # the +1x on your captain
-        # WILDCARD: XI + captain + bench (permanent-squad slots), both sides on the 8-fixture objective.
+        # WILDCARD: XI + captain + bench (permanent-squad slots), both sides on the optimiser-horizon objective.
         base_h_tot = horizon_total(m, base_h) + bench_value(m, base_15, base_h, "_htotal", WILDCARD_BENCH_SLOTS, WILDCARD_GK_BENCH)
         wc_tot = horizon_total(m, wc_xi) + bench_value(m, wc_15, wc_xi, "_htotal", WILDCARD_BENCH_SLOTS, WILDCARD_GK_BENCH)
         # FREE HIT: F1 XI + captain + bench (one-week slots), both sides on F1.
@@ -507,7 +511,7 @@ def main():
           f"\n  bench boost    = {bench_boost:.2f} (F1)"
           f"\n  triple captain = {triple_captain:.2f} (F1)"
           f"\n  highest XP     = {highest_xp:.2f} (any player, F1)"
-          f"\n  wildcard delta = {wildcard_diff} (8-fixture horizon"
+          f"\n  wildcard delta = {wildcard_diff} (optimiser horizon"
           + (f": baseline {base_h_tot:.1f} -> rebuild {wc_tot:.1f})" if wc_tot is not None else ")")
           + f"\n  free hit delta = {free_hit_diff} (F1 only"
           + (f": baseline {base_f_tot:.1f} -> rebuild {fh_tot:.1f})" if fh_tot is not None else ")"))

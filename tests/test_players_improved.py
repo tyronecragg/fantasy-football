@@ -26,18 +26,18 @@ def gw1_inputs(inputs):
     return modified
 
 
-def _build(gw1_inputs, sportsbet, roster, dc_stats, improved):
+def _build(gw1_inputs, market_odds, roster, dc_stats, improved):
     season = team_model.season_probs(gw1_inputs)
-    tv = team_model.team_fixture_view(gw1_inputs, sportsbet, draw_aware=improved)
-    mkts = markets.build_all(sportsbet, gw1_inputs, dedup_f2=improved)
+    tv = team_model.team_fixture_view(gw1_inputs, market_odds, draw_aware=improved)
+    mkts = markets.build_all(market_odds, gw1_inputs, dedup_f2=improved)
     return players.build(roster, season, tv, mkts, gw1_inputs["starting_lineups"],
                          gw1_inputs["fallback_factors"], dc_stats, gw1_inputs["dc_params"],
                          improved=improved)
 
 
 @pytest.fixture(scope="module")
-def master(gw1_inputs, sportsbet, roster, dc_stats):
-    return _build(gw1_inputs, sportsbet, roster, dc_stats, improved=True)
+def master(gw1_inputs, market_odds, roster, dc_stats):
+    return _build(gw1_inputs, market_odds, roster, dc_stats, improved=True)
 
 
 def test_f2_fallback_engages(master):
@@ -101,9 +101,9 @@ def test_unblended_stats_stay_pure_model(master):
     assert np.isclose(row["F3 Yellow Card"], min(max(pure, 0.0), 1.0))
 
 
-def test_odds_take_precedence_over_predictions(gw1_inputs, sportsbet, roster, dc_stats):
-    sb2 = dict(sportsbet)
-    wdw = sportsbet["wdw"]
+def test_odds_take_precedence_over_predictions(gw1_inputs, market_odds, roster, dc_stats):
+    sb2 = dict(market_odds)
+    wdw = market_odds["wdw"]
     fx = gw1_inputs["fixtures"]
     gw2_home = fx[fx["GW2 Venue"] == "H"]
     extra = pd.DataFrame({
@@ -118,12 +118,12 @@ def test_odds_take_precedence_over_predictions(gw1_inputs, sportsbet, roster, dc
     assert np.allclose(home_rows, 1 / 2.0 / 1.03)  # no draw odds -> legacy de-margin
 
 
-def test_unpriced_player_in_priced_match_uses_fallback(gw1_inputs, sportsbet, roster, dc_stats):
+def test_unpriced_player_in_priced_match_uses_fallback(gw1_inputs, market_odds, roster, dc_stats):
     """Betway omits a starter from a match it priced: improved mode projects him from his fallback
     factor (F1 and forward); parity mode keeps the workbook behaviour (no F1 price -> NaN)."""
     from fpl_pipeline import markets as mk, team_model as tm, players as pl
     who = "Bukayo Saka"
-    mkts = mk.build_all(sportsbet, gw1_inputs, dedup_f2=True)
+    mkts = mk.build_all(market_odds, gw1_inputs, dedup_f2=True)
     for key in ("score1", "score2", "assist", "assist2"):
         if key in mkts and "player" in mkts[key].columns:
             mkts[key] = mkts[key][mkts[key]["player"] != who]
@@ -133,7 +133,7 @@ def test_unpriced_player_in_priced_match_uses_fallback(gw1_inputs, sportsbet, ro
 
     def build(improved):
         season = tm.season_probs(gw1_inputs)
-        tv = tm.team_fixture_view(gw1_inputs, sportsbet, draw_aware=improved)
+        tv = tm.team_fixture_view(gw1_inputs, market_odds, draw_aware=improved)
         return pl.build(roster, season, tv, mkts, gw1_inputs["starting_lineups"], fb,
                         dc_stats, gw1_inputs["dc_params"], improved=improved).set_index("Player Name")
 
@@ -148,18 +148,18 @@ def test_unpriced_player_in_priced_match_uses_fallback(gw1_inputs, sportsbet, ro
     assert pd.isna(mp["F1 Score 1+"])                               # parity untouched
 
 
-def test_parity_mode_uses_ladders(gw1_inputs, sportsbet, roster, dc_stats):
-    mp = _build(gw1_inputs, sportsbet, roster, dc_stats, improved=False)
+def test_parity_mode_uses_ladders(gw1_inputs, market_odds, roster, dc_stats):
+    mp = _build(gw1_inputs, market_odds, roster, dc_stats, improved=False)
     got = mp["F3 Score 2+"]
     expected = model.ladder_score2(mp["F3 Score 1+"])
     pd.testing.assert_series_equal(got, expected, check_names=False)
 
 
-def test_trailing_median_score_factor(gw1_inputs, sportsbet, roster, dc_stats):
+def test_trailing_median_score_factor(gw1_inputs, market_odds, roster, dc_stats):
     from fpl_pipeline import markets as mk, team_model as tm, players as pl
     season = tm.season_probs(gw1_inputs)
-    tv = tm.team_fixture_view(gw1_inputs, sportsbet, draw_aware=True)
-    mkts = mk.build_all(sportsbet, gw1_inputs, dedup_f2=True)
+    tv = tm.team_fixture_view(gw1_inputs, market_odds, draw_aware=True)
+    mkts = mk.build_all(market_odds, gw1_inputs, dedup_f2=True)
 
     base = pl.build(roster, season, tv, mkts, gw1_inputs["starting_lineups"],
                     gw1_inputs["fallback_factors"], dc_stats, gw1_inputs["dc_params"],

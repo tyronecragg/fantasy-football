@@ -109,8 +109,8 @@ env\Scripts\python optimisation.py                     # 11. transfer advice (Ty
 - **Mini-league:** `tools/league_differentials.py --league ID --xp`. Run it with no arguments to list
   your leagues.
 
-`weekly_update.py` is an older two-phase wrapper. It rebuilds the window with `build_fixtures.py`
-instead of rolling, and seeds the hand-maintained FFS file. Prefer the step-by-step routine above.
+- **Lineup edits:** `tools/lineups.py apply SETS.py` (preview; add `--apply` to write) and
+  `tools/lineups.py check` (team sums, FPL flag caps, stuck rows). The roll runs the check too.
 
 ---
 
@@ -173,7 +173,8 @@ Settings are in `fpl_pipeline/config.py`. Only the live behaviour is listed; the
     real weeks, `PROJECTION_STACK_MIN_WEEKS`).
   - Assists stay on factor × baseline.
   - The F1 blend is off (`PROJECTION_BLEND = {}`, since 2026-10-23; it lost on ranking).
-  - Retrain after each new real week: `tools/build_training_data.py` → `tools/save_projection_models.py`.
+  - Retrain every few gameweeks (schedule in `docs/TODO.md`): `tools/build_training_data.py` →
+    `tools/save_projection_models.py`, then re-check the served weights.
 - **Keeper saves** have no bookmaker price. F1 carries the model's F2 forecast for that week, and F2+ is
   GBM-served.
 - **Bonus** (`BONUS_ODDS_MODEL`):
@@ -229,6 +230,7 @@ can import it.
 | `vice_captain_cover` | on | Armband = captain XP + P(captain plays 0 min) × best other starter, with P(0 min) = max(0.03, 0.43 × (1 − start)). |
 | `bank_lookahead_gws` | off | ≥ 2 runs the bank-vs-move timing plan (a min-gain gate per step, and `min_rebuy_gap` 4 blocks sell-then-rebuy). |
 | `plan_bench_boost` / `plan_triple_captain` | off | Co-optimise a chip week, timed on raw XP. |
+| `tie_breaker="ownership"` + `tie_break_mode` + `xp_tolerance` + `ownership_league` | off | Among squads within `xp_tolerance` of the best, prefer low-owned (`differential`) or high-owned (`template`) players, counted over the whole squad. `ownership_league=ID` uses that mini-league's ownership from `tools/league_differentials.py`'s cache (run it first); None = global FPL. |
 | `max_defensive_players_per_team` | 3 | GK + DEF cap per club |
 | `force_include_players` / `force_exclude_players` | | |
 | Tie-break options | | `tie_breaker`, `tie_break_mode`, `xp_tolerance` (ownership tie-break, squad only) |
@@ -276,7 +278,7 @@ top-40 vice-cover pool, and generic filler ignoring club caps.
 | `inputs/chip_history.csv` | `tools/chip_history.py` |
 | `inputs/historical_outright_odds.csv` | `betway_outrights.py` |
 | `inputs/source_history/predicted_xis.csv` | `tools/source_history.py` |
-| `sportsbet/*.csv`, `sportsbet/_provenance.json` | Scrapers and the roll; check state with `odds_status.py` |
+| `odds/*.csv`, `odds/_provenance.json` | Scrapers and the roll; check state with `odds_status.py` |
 | `outputs/` | Regenerated every run. `players_master.csv` is what the optimiser reads; `data_checks.csv` holds curation issues; `models/` holds the GBMs. |
 
 ---
@@ -284,7 +286,8 @@ top-40 vice-cover pool, and generic filler ignoring club caps.
 ## Tools
 
 **Weekly:** `roll_gameweek.py`, `betway.py`, `betway_outrights.py`, `ladbrokes_cards.py`,
-`bet365_cards.py`, `odds_status.py`, `injury_check.py`, `sync_lineups_roster.py`, `chip_history.py`,
+`bet365_cards.py`, `odds_status.py`, `lineups.py` (check / apply sweep edits), `injury_check.py`,
+`sync_lineups_roster.py`, `chip_history.py`,
 `source_history.py`, `league_differentials.py`.
 
 **Planning:**
@@ -317,14 +320,12 @@ top-40 vice-cover pool, and generic filler ignoring club caps.
 |---|---|
 | `build_preseason_data.py` | Pre-season bootstrap |
 | `build_synthetic_gw.py`, `build_fixtures.py` | Called by the roll |
-| `fill_synthetic_gaps.py` | Fill gaps in synthetic odds |
 | `backfill_raw_odds.py` | Rebuild raw odds for older archived weeks |
 | `build_dc_prior.py` | External DefCon priors |
-| `bet365.py`, `bet365_browser.py` | bet365 capture parsing |
 | `build_team_ratings.py` | Team ratings |
 
 **Research record** (conclusions in memory, TODO and the tool docstrings): `assist_walkforward.py`,
-`goal_assist_edge.py`, `defcon_vs_odds.py`, `factor_experiment.py`, `fit_margin_power.py`,
+`goal_assist_edge.py`, `odds_gbm_edge.py`, `saves_history_test.py`, `saves_archive_compare.py`, `defcon_vs_odds.py`, `factor_experiment.py`, `fit_margin_power.py`,
 `margin_goals.py`, `margin_structure.py`, `fit_win_blend.py`, `win_model_experiment.py`,
 `train_projection_model.py`, `team_gw_odds_table.py`, `seed_gw1_sources.py`.
 

@@ -109,8 +109,8 @@ def _merge_external_prior(prior):
     ext["name"] = apply_card_names(_apply_name_changes(ext["name"]))
     try:
         ext["name"] = resolve_to_roster(ext["name"], list(load_fpl_players()["name"]))
-    except Exception:
-        pass
+    except Exception as exc:   # don't hide it: unresolved spellings silently drop their priors
+        print(f"  !! external DefCon priors: roster name resolution failed ({exc}) - raw spellings kept")
     ext = ext.drop_duplicates(subset="name").set_index("name")
     new = ext[~ext.index.isin(prior.index)][["minutes", "team", "dc90"]]
     keep = [c for c in ["minutes", "team", "dc90", "starts", "start_minutes", "full_starts"] if c in prior.columns]
@@ -279,32 +279,32 @@ def load_dc_opponent_index(data_dir):
     return out
 
 
-SPORTSBET_FILES = {
-    "wdw": "sportsbet_win_draw_win_odds.csv",
-    "score1": "sportsbet_goalscorer_odds.csv",
-    "score2": "sportsbet_two_goals_odds.csv",
-    "assist": "sportsbet_assist_odds.csv",
-    "assist2": "sportsbet_two_assists_odds.csv",
-    "yellow": "sportsbet_booking_odds.csv",
-    "clean_sheet": "sportsbet_clean_sheet_odds.csv",
-    "team_goals": "sportsbet_team_goals_odds.csv",
-    "gk_saves": "sportsbet_goalkeeper_saves_odds.csv",
-    "f2_clean_sheet": "sportsbet_clean_sheet_odds_f2.csv",
-    "f2_team_goals": "sportsbet_team_goals_odds_f2.csv",
-    "f3_wdw": "sportsbet_win_draw_win_odds_f3.csv",
-    "f3_clean_sheet": "sportsbet_clean_sheet_odds_f3.csv",
-    "f3_team_goals": "sportsbet_team_goals_odds_f3.csv",
+ODDS_FILES = {
+    "wdw": "win_draw_win_odds.csv",
+    "score1": "goalscorer_odds.csv",
+    "score2": "two_goals_odds.csv",
+    "assist": "assist_odds.csv",
+    "assist2": "two_assists_odds.csv",
+    "yellow": "booking_odds.csv",
+    "clean_sheet": "clean_sheet_odds.csv",
+    "team_goals": "team_goals_odds.csv",
+    "gk_saves": "goalkeeper_saves_odds.csv",
+    "f2_clean_sheet": "clean_sheet_odds_f2.csv",
+    "f2_team_goals": "team_goals_odds_f2.csv",
+    "f3_wdw": "win_draw_win_odds_f3.csv",
+    "f3_clean_sheet": "clean_sheet_odds_f3.csv",
+    "f3_team_goals": "team_goals_odds_f3.csv",
 }
 # F3 files are optional: absent (older checkouts, tests) -> empty frame -> F3 stays model-projected
-OPTIONAL_SPORTSBET = {"f3_wdw", "f3_clean_sheet", "f3_team_goals"}
+OPTIONAL_ODDS = {"f3_wdw", "f3_clean_sheet", "f3_team_goals"}
 
 
-def load_sportsbet(base_dir=None):
-    base_dir = base_dir or config.SPORTSBET_DIR
+def load_odds(base_dir=None):
+    base_dir = base_dir or config.ODDS_DIR
     out = {}
-    for key, fname in SPORTSBET_FILES.items():
+    for key, fname in ODDS_FILES.items():
         path = os.path.join(base_dir, fname)
-        if key in OPTIONAL_SPORTSBET and not os.path.exists(path):
+        if key in OPTIONAL_ODDS and not os.path.exists(path):
             out[key] = pd.DataFrame()
         else:
             out[key] = read_csv_tolerant(path)

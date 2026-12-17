@@ -152,10 +152,10 @@ def f2_yellow_market(df):
     })
 
 
-def _f3_market(sportsbet, key, builder):
+def _f3_market(market_odds, key, builder):
     """F3 (gameweek after next) team market from its optional file; empty -> an empty frame with
     the builder's columns, so every F3 lookup is NaN and the model projects F3 as before."""
-    raw = sportsbet.get(key, pd.DataFrame())
+    raw = market_odds.get(key, pd.DataFrame())
     if raw is None or raw.empty or raw.shape[1] < 4:
         cols = ["team", "prob"] if builder is clean_sheet_market else ["team", "prob2", "prob4"]
         return pd.DataFrame(columns=cols)
@@ -172,25 +172,25 @@ def _without_f1_duplicate(f1_raw, f2_raw, label):
     return f2_raw
 
 
-def build_all(sportsbet, inputs, dedup_f2=True, calibrate=None, roster_names=None):
+def build_all(market_odds, inputs, dedup_f2=True, calibrate=None, roster_names=None):
     # calibration rides with improved mode unless told otherwise
     calibrate = dedup_f2 if calibrate is None else calibrate
-    f2_cs, f2_tg = sportsbet["f2_clean_sheet"], sportsbet["f2_team_goals"]
+    f2_cs, f2_tg = market_odds["f2_clean_sheet"], market_odds["f2_team_goals"]
     if dedup_f2:
-        f2_cs = _without_f1_duplicate(sportsbet["clean_sheet"], f2_cs, "clean-sheet")
-        f2_tg = _without_f1_duplicate(sportsbet["team_goals"], f2_tg, "team-goals")
+        f2_cs = _without_f1_duplicate(market_odds["clean_sheet"], f2_cs, "clean-sheet")
+        f2_tg = _without_f1_duplicate(market_odds["team_goals"], f2_tg, "team-goals")
     return {
-        "score1": player_market(sportsbet["score1"], calibrate, roster_names),
-        "score2": player_market(sportsbet["score2"], calibrate, roster_names),
-        "assist": player_market(sportsbet["assist"], calibrate, roster_names, config.LONGSHOT_CALIBRATION_ASSIST),
-        "assist2": player_market(sportsbet["assist2"], calibrate, roster_names, config.LONGSHOT_CALIBRATION_ASSIST),
-        "yellow": yellow_market(sportsbet["yellow"], roster_names, improved=calibrate),
-        "clean_sheet": clean_sheet_market(sportsbet["clean_sheet"]),
-        "concede": concede_market(sportsbet["team_goals"], derive_missing4=dedup_f2),
-        "gk_saves": gk_saves_market(sportsbet["gk_saves"]),
+        "score1": player_market(market_odds["score1"], calibrate, roster_names),
+        "score2": player_market(market_odds["score2"], calibrate, roster_names),
+        "assist": player_market(market_odds["assist"], calibrate, roster_names, config.LONGSHOT_CALIBRATION_ASSIST),
+        "assist2": player_market(market_odds["assist2"], calibrate, roster_names, config.LONGSHOT_CALIBRATION_ASSIST),
+        "yellow": yellow_market(market_odds["yellow"], roster_names, improved=calibrate),
+        "clean_sheet": clean_sheet_market(market_odds["clean_sheet"]),
+        "concede": concede_market(market_odds["team_goals"], derive_missing4=dedup_f2),
+        "gk_saves": gk_saves_market(market_odds["gk_saves"]),
         "f2_clean_sheet": clean_sheet_market(f2_cs),
         "f2_concede": concede_market(f2_tg, derive_missing4=dedup_f2),
-        "f3_clean_sheet": _f3_market(sportsbet, "f3_clean_sheet", clean_sheet_market),
-        "f3_concede": _f3_market(sportsbet, "f3_team_goals", lambda d: concede_market(d, derive_missing4=dedup_f2)),
+        "f3_clean_sheet": _f3_market(market_odds, "f3_clean_sheet", clean_sheet_market),
+        "f3_concede": _f3_market(market_odds, "f3_team_goals", lambda d: concede_market(d, derive_missing4=dedup_f2)),
         "f2_yellow": f2_yellow_market(inputs["f2_yellow"]),
     }

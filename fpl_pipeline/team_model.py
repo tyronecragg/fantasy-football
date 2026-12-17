@@ -67,6 +67,43 @@ def season_probs(inputs, workbook_quirks=False):
     return out
 
 
+def split_wdw(wdw, fixtures):
+    """(F1 block, F2 block) of the W/D/W file, assigned by PAIRING against fixtures.csv's first two
+    gameweek columns rather than by position (2026-12-16). The old `iloc[:10] / iloc[10:20]` put
+    an F2 match into F1 whenever a gameweek had fewer than 10 listed fixtures (blank / postponed /
+    unpriced) and a blanking team then read its next match's odds as F1. Falls back to the
+    positional split only when no pairing matches at all (odd test fixtures, renamed clubs)."""
+    def pairs(c_opp):
+        if c_opp >= fixtures.shape[1]:
+            return set()
+        return {frozenset((t, o)) for t, o in zip(fixtures.iloc[:, 0], fixtures.iloc[:, c_opp])
+                if isinstance(o, str)}
+    f1p, f2p = pairs(1), pairs(3)
+    key = [frozenset((h, a)) for h, a in zip(wdw.iloc[:, 0], wdw.iloc[:, 1])]
+    # in file order: a pairing's first listing fills F1, a repeat of the same pairing goes to F2
+    # (only matters if the same two clubs meet in consecutive gameweeks)
+    seen1, seen2, a1, a2 = set(), set(), [], []
+    for k in key:
+        to1 = k in f1p and k not in seen1
+        to2 = not to1 and k in f2p and k not in seen2
+        (seen1 if to1 else seen2 if to2 else set()).add(k)
+        a1.append(to1)
+        a2.append(to2)
+    in1, in2 = pd.Series(a1, index=wdw.index), pd.Series(a2, index=wdw.index)
+    if not in1.any():
+        if len(wdw):
+            print("  !! W/D/W: no match pairs with fixtures.csv's current gameweek - positional split used")
+        return wdw.iloc[:10], wdw.iloc[10:20]
+    if in1.sum() != len(f1p):
+        print(f"  !! W/D/W: {int(in1.sum())} of {len(f1p)} current-GW fixtures priced - "
+              f"unpriced teams fall back to the model")
+    teams1 = [t for k in key for t in k if k in f1p]
+    if len(teams1) != len(set(teams1)):
+        print("  !! W/D/W: a team appears twice in the current gameweek (double gameweek?) - "
+              "only its first match is used; doubles are not supported yet")
+    return wdw[in1], wdw[in2]
+
+
 def _win_prob_lookup(teams, wdw_block, draw_aware=False):
     """Win probability for a team within one gameweek's WDW block; NaN when the team
     has no match in the block.
@@ -94,11 +131,11 @@ def _win_prob_lookup(teams, wdw_block, draw_aware=False):
     return teams.map(home_probs).where(teams.isin(home_probs.index), teams.map(away_probs))
 
 
-def team_fixture_view(inputs, sportsbet, draw_aware=False):
+def team_fixture_view(inputs, market_odds, draw_aware=False):
     """Replicates the Team Fixture Odds sheet: one row per team with F1/F2 win odds and
     F1–F8 opponent/venue from the Fixtures input (missing gameweeks -> NaN)."""
     fixtures = inputs["fixtures"]
-    wdw = sportsbet["wdw"]
+    wdw = market_odds["wdw"]
     teams = fixtures.iloc[:, 0]
 
     def fixture_col(idx):
@@ -113,7 +150,7 @@ def team_fixture_view(inputs, sportsbet, draw_aware=False):
         out[f"f{k}_opponent"] = fixture_col(5 + (k - 3) * 2).values
         out[f"f{k}_venue"] = fixture_col(6 + (k - 3) * 2).values
 
-    f1_block, f2_block = wdw.iloc[:10], wdw.iloc[10:20]
+    f1_block, f2_block = split_wdw(wdw, fixtures)
     out["f1_win"] = _win_prob_lookup(out["team"], f1_block, draw_aware).values
     out["f1_opponent_win"] = _win_prob_lookup(pd.Series(out["f1_opponent"]), f1_block, draw_aware).values
     if len(f2_block):
@@ -122,7 +159,7 @@ def team_fixture_view(inputs, sportsbet, draw_aware=False):
     else:
         out["f2_win"] = np.nan
         out["f2_opponent_win"] = np.nan
-    f3_block = sportsbet.get("f3_wdw", pd.DataFrame())     # own file, not positional
+    f3_block = market_odds.get("f3_wdw", pd.DataFrame())     # own file, not positional
     if len(f3_block):
         out["f3_win"] = _win_prob_lookup(out["team"], f3_block, draw_aware).values
         out["f3_opponent_win"] = _win_prob_lookup(pd.Series(out["f3_opponent"]), f3_block, draw_aware).values

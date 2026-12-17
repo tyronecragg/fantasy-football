@@ -1,9 +1,9 @@
 """Odds provenance manifest: what is REAL vs SYNTHETIC right now, per market.
 
-The sportsbet/*.csv files are a moving mix — build_synthetic_gw seeds them synthetic, betway.py
+The odds/*.csv files are a moving mix — build_synthetic_gw seeds them synthetic, betway.py
 overrides priced fixtures, card ingests fill bookings — and nothing durably recorded which was which.
 That cost us a wrong "it's all synthetic" call. This manifest is the single source of truth: each
-writer stamps the markets it touches, keyed by the sportsbet FILENAME (the one id every tool shares).
+writer stamps the markets it touches, keyed by the odds FILENAME (the one id every tool shares).
 
   build_synthetic_gw -> reset_synthetic(gw, [...files...])   every seeded market = synthetic
   betway.py          -> mark(file, "real", "betway", ...)    each priced market = real
@@ -20,22 +20,22 @@ import os
 
 from . import config
 
-# sportsbet filename -> short label, for human-readable status output
+# odds filename -> short label, for human-readable status output
 FRIENDLY = {
-    "sportsbet_win_draw_win_odds.csv": "win/draw/win",
-    "sportsbet_goalscorer_odds.csv": "goalscorer",
-    "sportsbet_two_goals_odds.csv": "two goals",
-    "sportsbet_assist_odds.csv": "assist",
-    "sportsbet_two_assists_odds.csv": "two assists",
-    "sportsbet_booking_odds.csv": "bookings (yellow)",
-    "sportsbet_clean_sheet_odds.csv": "clean sheet",
-    "sportsbet_clean_sheet_odds_f2.csv": "clean sheet (F2)",
-    "sportsbet_team_goals_odds.csv": "team goals",
-    "sportsbet_team_goals_odds_f2.csv": "team goals (F2)",
-    "sportsbet_goalkeeper_saves_odds.csv": "gk saves",
-    "sportsbet_win_draw_win_odds_f3.csv": "win/draw/win (F3)",
-    "sportsbet_clean_sheet_odds_f3.csv": "clean sheet (F3)",
-    "sportsbet_team_goals_odds_f3.csv": "team goals (F3)",
+    "win_draw_win_odds.csv": "win/draw/win",
+    "goalscorer_odds.csv": "goalscorer",
+    "two_goals_odds.csv": "two goals",
+    "assist_odds.csv": "assist",
+    "two_assists_odds.csv": "two assists",
+    "booking_odds.csv": "bookings (yellow)",
+    "clean_sheet_odds.csv": "clean sheet",
+    "clean_sheet_odds_f2.csv": "clean sheet (F2)",
+    "team_goals_odds.csv": "team goals",
+    "team_goals_odds_f2.csv": "team goals (F2)",
+    "goalkeeper_saves_odds.csv": "gk saves",
+    "win_draw_win_odds_f3.csv": "win/draw/win (F3)",
+    "clean_sheet_odds_f3.csv": "clean sheet (F3)",
+    "team_goals_odds_f3.csv": "team goals (F3)",
 }
 
 
@@ -68,7 +68,7 @@ def reset_synthetic(gw, files, source="build_synthetic_gw"):
 
 
 def mark(file, state, source, detail=""):
-    """Stamp one market (by sportsbet filename). state is 'real', 'derived' or 'synthetic'."""
+    """Stamp one market (by odds filename). state is 'real', 'derived' or 'synthetic'."""
     doc = _load()
     doc["markets"][file] = {"state": state, "source": source, "detail": detail, "ts": _now()}
     return _save(doc)

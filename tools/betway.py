@@ -25,7 +25,7 @@ to kickoff and the real markets replace the estimates one at a time.
 TWO GAMEWEEKS. The fixtures come back kickoff-ordered; the first ten are the current
 gameweek (F1), the next ten are the following one (F2) - the same positional split the
 pipeline makes on the win/draw/win file (team_model: iloc[:10]=F1, iloc[10:20]=F2). F1
-fills the main sportsbet_*.csv files; F2's win odds extend the win/draw/win file and its
+fills the main odds/*.csv files; F2's win odds extend the win/draw/win file and its
 clean sheets / team goals fill the *_f2 files. Player props are scraped for F1 only - the
 pipeline model-projects F2's from the F2 win odds - so early in the season, when only GW1
 is priced, F2 is simply absent and those markets stay model-projected.
@@ -59,9 +59,11 @@ COMMON = {"countryCode": "ZA", "cultureCode": "en-US"}
 MARKETS = {
     "Anytime Goalscorer": "score1",
     "Player 1+ Assists": "assist",
-    "Player To Be Booked": "yellow",
     "Total Goals": "team_goals",
 }
+# "Player To Be Booked" is deliberately NOT scraped (2026-12-16): card odds come from Ladbrokes
+# (tools/ladbrokes_cards.py). If Betway ever priced it, write() would replace booking_odds.csv by
+# match and drop every Ladbrokes row.
 # Ladder markets carry the threshold as a SUFFIX ON THE SELECTION ("Magalhaes, Gabriel 2+"),
 # not in sbv — which is empty for these. This is where 2+ goals and 2+ assists live; there
 # is no "Player 2+ Goals" market despite the 1+ one being named that way.
@@ -775,25 +777,25 @@ def poisson_tail(lam, k):
     return max(1.0 - cum, 1e-6)
 
 
-FILES = {"assist2": "sportsbet_two_assists_odds.csv",
-         "wdw": "sportsbet_win_draw_win_odds.csv",
-         "score1": "sportsbet_goalscorer_odds.csv",
-         "score2": "sportsbet_two_goals_odds.csv",
-         "assist": "sportsbet_assist_odds.csv",
-         "yellow": "sportsbet_booking_odds.csv",
-         "clean_sheet": "sportsbet_clean_sheet_odds.csv",
-         "team_goals": "sportsbet_team_goals_odds.csv",
-         "gk_saves": "sportsbet_goalkeeper_saves_odds.csv"}
+FILES = {"assist2": "two_assists_odds.csv",
+         "wdw": "win_draw_win_odds.csv",
+         "score1": "goalscorer_odds.csv",
+         "score2": "two_goals_odds.csv",
+         "assist": "assist_odds.csv",
+         "yellow": "booking_odds.csv",
+         "clean_sheet": "clean_sheet_odds.csv",
+         "team_goals": "team_goals_odds.csv",
+         "gk_saves": "goalkeeper_saves_odds.csv"}
 # Next-gameweek team markets. Left header-only when F2 is not priced yet, so the pipeline's
 # model fallback projects F2 clean sheets / concede from the F2 win odds (see players.py).
-F2_FILES = {"clean_sheet_f2": "sportsbet_clean_sheet_odds_f2.csv",
-            "team_goals_f2": "sportsbet_team_goals_odds_f2.csv"}
+F2_FILES = {"clean_sheet_f2": "clean_sheet_odds_f2.csv",
+            "team_goals_f2": "team_goals_odds_f2.csv"}
 # The gameweek after next (F3): Betway lists it ~10 days out with full team markets. Its 1X2 goes
 # in its OWN file (not appended to the positional F1/F2 win file). Header-only when unpriced ->
 # the pipeline's rating/model projects F3 as before.
-F3_FILES = {"wdw_f3": "sportsbet_win_draw_win_odds_f3.csv",
-            "clean_sheet_f3": "sportsbet_clean_sheet_odds_f3.csv",
-            "team_goals_f3": "sportsbet_team_goals_odds_f3.csv"}
+F3_FILES = {"wdw_f3": "win_draw_win_odds_f3.csv",
+            "clean_sheet_f3": "clean_sheet_odds_f3.csv",
+            "team_goals_f3": "team_goals_odds_f3.csv"}
 
 # Betway prices whole matches at a time, so a partial scrape must NOT wipe the synthetic rows for
 # the matches it didn't price. Upsert each market: real where Betway prices it, synthetic
@@ -829,7 +831,7 @@ def write(frames, dry_run=False, current_matches=None):
     print("\nmarkets found and written (everything else keeps its current file):")
     tmap = _player_team_map() if any(k in PLAYER_PROP for k in frames) else None
     for key, fname in FILES.items():
-        path = os.path.join(config.SPORTSBET_DIR, fname)
+        path = os.path.join(config.ODDS_DIR, fname)
         if key in frames:
             out = frames[key]
             # Keep synthetic rows for matches Betway didn't price; Betway-authoritative per match.
@@ -895,9 +897,11 @@ def write(frames, dry_run=False, current_matches=None):
             print(f"  WRITE  {fname:<40} {len(out):>5} rows{note}")
         else:
             exists = os.path.exists(path)
-            print(f"  keep   {fname:<40} {'placeholder/previous kept' if exists else 'ABSENT'}")
+            st = provenance._load().get("markets", {}).get(fname, {})
+            why = f"not on Betway - kept ({st.get('state', 'unknown')}, {st.get('source', '?')})" if st else "not on Betway - kept"
+            print(f"  keep   {fname:<40} {why if exists else 'ABSENT'}")
     for key, fname in F2_FILES.items():
-        path = os.path.join(config.SPORTSBET_DIR, fname)
+        path = os.path.join(config.ODDS_DIR, fname)
         if key in frames:
             if not dry_run:
                 frames[key].to_csv(path, index=False)
@@ -906,7 +910,7 @@ def write(frames, dry_run=False, current_matches=None):
         else:
             print(f"  keep   {fname:<40} header-only — F2 model-projected")
     for key, fname in F3_FILES.items():
-        path = os.path.join(config.SPORTSBET_DIR, fname)
+        path = os.path.join(config.ODDS_DIR, fname)
         if key in frames:
             if not dry_run:
                 frames[key].to_csv(path, index=False)

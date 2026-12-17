@@ -7,9 +7,13 @@
 | Chip | Status |
 |---|---|
 | 🎟️ **Free Hit** | **SPENT — GW3** (played 2026-09-04). One-week team; squad reverts to the GW2 XV for GW4. FTs retained but no new one added that week (net one FT short vs holding). |
-| 🃏 Wildcard | live |
-| 🪑 Bench Boost | live |
-| ©️ Triple Captain | live |
+| 🃏 Wildcard | **SPENT — GW4** |
+| 🪑 Bench Boost | **SPENT — GW5** |
+| ©️ Triple Captain | **SPENT — GW10** |
+
+> **2026-12-16: all four first-half chips are used** (per the mini-league chip record). Nothing expires at
+> GW19. The second set (Wildcard, Free Hit, Bench Boost, Triple Captain) unlocks from GW20 — see
+> "Second half" at the end.
 
 > **Plan impact (2026-09-04):** the FH is gone, so every "**Free Hit → GW18–19**" / "GW9 Ars–Liv trough" line below is **void for the first half**. The remaining first-half plan is **WC + BB + TC only**. The immediate live question is now **GW4**: the thin GW2 squad returns, so the Wildcard's window-close anchor (~GW4) is more attractive than before — decide WC-now vs a couple of targeted transfers once GW3 has played.
 
@@ -171,3 +175,15 @@ Chip weeks are **bold**; everything else is normal transfers. Chip GWs are ancho
 - [Fantasy Football Scout — chip strategy guide](https://www.fantasyfootballscout.co.uk/2026/08/04/fpl-2026-27-best-chip-strategy-guide)
 - [All About FPL — first-half chip guide](https://allaboutfpl.com/2026/08/2026-27-fpl-chip-strategy-guide-first-half-of-the-season/)
 - [RotoWire — chip strategy](https://www.rotowire.com/soccer/article/best-fpl-chip-strategy-2026-27-when-to-play-every-chip-127670)
+
+## Second half (from GW20) — to plan
+
+*Added 2026-12-16. Fill in once blanks/doubles are announced (FA Cup clashes usually Feb–Mar).*
+
+- Second set: Wildcard, Free Hit, Bench Boost, Triple Captain, usable GW20–38.
+- Unlike the first half, doubles and blanks are expected, so the usual pattern applies: Free Hit for the
+  biggest blank, Bench Boost + Triple Captain in the biggest doubles, Wildcard a week or two before the
+  first big double to set up for it.
+- **Pipeline limits today (docs/TODO.md):** double gameweeks are not modelled (one match per team per
+  week). Blank weeks are handled (no fixture → start 0) once `season_fixtures.csv` is updated. Build
+  double-gameweek support before relying on the optimiser or `chip_history.py` for chip timing.

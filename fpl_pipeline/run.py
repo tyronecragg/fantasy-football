@@ -21,10 +21,10 @@ from .io_utils import reset_counter, snapshot
 # team-goals markets, which drive the clean-sheet and concede factors). A market still synthetic
 # has its columns withheld from the player archive (see _MARKET_COLUMNS). two_assists is
 # runtime-derived from assist, not independently scraped, so it does not gate.
-_PLAYER_MARKETS = ["sportsbet_goalscorer_odds.csv", "sportsbet_two_goals_odds.csv",
-                   "sportsbet_assist_odds.csv", "sportsbet_booking_odds.csv",
-                   "sportsbet_clean_sheet_odds.csv", "sportsbet_team_goals_odds.csv",
-                   "sportsbet_goalkeeper_saves_odds.csv"]
+_PLAYER_MARKETS = ["goalscorer_odds.csv", "two_goals_odds.csv",
+                   "assist_odds.csv", "booking_odds.csv",
+                   "clean_sheet_odds.csv", "team_goals_odds.csv",
+                   "goalkeeper_saves_odds.csv"]
 
 
 # Player-market file -> the master/history column fragments it feeds (every column whose name
@@ -32,15 +32,15 @@ _PLAYER_MARKETS = ["sportsbet_goalscorer_odds.csv", "sportsbet_two_goals_odds.cs
 # (a synthetic carry) has these withheld from the player snapshot and the fallback refresh, so a
 # partial scrape archives what IS real instead of nothing - and never needs --force-archive.
 _MARKET_COLUMNS = {
-    "sportsbet_goalscorer_odds.csv": ("Score 1+", "Score 2+", "Score 3+"),
-    "sportsbet_two_goals_odds.csv": ("Score 2+", "Score 3+"),
-    "sportsbet_assist_odds.csv": ("Assist",),
-    "sportsbet_booking_odds.csv": ("Yellow Card",),
-    "sportsbet_clean_sheet_odds.csv": ("Clean Sheet",),
-    "sportsbet_team_goals_odds.csv": ("Concede",),
-    "sportsbet_goalkeeper_saves_odds.csv": ("Saves",),
+    "goalscorer_odds.csv": ("Score 1+", "Score 2+", "Score 3+"),
+    "two_goals_odds.csv": ("Score 2+", "Score 3+"),
+    "assist_odds.csv": ("Assist",),
+    "booking_odds.csv": ("Yellow Card",),
+    "clean_sheet_odds.csv": ("Clean Sheet",),
+    "team_goals_odds.csv": ("Concede",),
+    "goalkeeper_saves_odds.csv": ("Saves",),
 }
-_WDW = "sportsbet_win_draw_win_odds.csv"
+_WDW = "win_draw_win_odds.csv"
 
 
 def withheld_player_columns(force=False):
@@ -56,7 +56,7 @@ def guard_synthetic_archive(gameweek, force=False):
     """Decide what may be archived, driven by the odds provenance manifest (fpl_pipeline/provenance.py).
 
     Returns "all" | "fixtures_only" | "none".
-      - "none" when the manifest is stamped for a different gameweek than --gw: the sportsbet files
+      - "none" when the manifest is stamped for a different gameweek than --gw: the odds files
         are not this week's odds, so archiving them under this gameweek would mislabel the fixture
         archive and record a stale carry as player history (both happened on 2026-08-31).
       - "fixtures_only" when EVERY player market is still the synthetic seed (right after a roll).
@@ -73,7 +73,7 @@ def guard_synthetic_archive(gameweek, force=False):
         return "all"
     manifest_gw = provenance.status().get("gw")
     if manifest_gw is not None and int(manifest_gw) != int(gameweek):
-        print(f"  Odds provenance is stamped GW{manifest_gw} but this run is --gw {gameweek}: the sportsbet\n"
+        print(f"  Odds provenance is stamped GW{manifest_gw} but this run is --gw {gameweek}: the odds\n"
               f"  files are not this gameweek's odds. NOTHING archived - roll/scrape first, or --force-archive.")
         return "none"
     synthetic = [provenance.FRIENDLY.get(f, f) for f in _PLAYER_MARKETS if not provenance.is_grounded(f)]
@@ -103,7 +103,7 @@ def _run(gameweek, archive_mode="none", force_archive=False):
     # name_mappings.csv row can fix a lineup spelling (accent/alias) too.
     inputs["starting_lineups"]["Player"] = names.apply_player_names(
         inputs["starting_lineups"]["Player"])
-    sportsbet = ingest.load_sportsbet()
+    market_odds = ingest.load_odds()
 
     roster = snapshot(ingest.load_fpl_players(), "fpl_players")
     dc_stats = ingest.load_defensive_contributions()
@@ -111,20 +111,21 @@ def _run(gameweek, archive_mode="none", force_archive=False):
     snapshot(dc_stats["MID"], "dc_stats_mid")
 
     season = snapshot(team_model.season_probs(inputs), "season_probs")
-    teamview = snapshot(team_model.team_fixture_view(inputs, sportsbet, draw_aware=True),
+    teamview = snapshot(team_model.team_fixture_view(inputs, market_odds, draw_aware=True),
                         "team_fixture_view")
 
-    mkts = markets.build_all(sportsbet, inputs, dedup_f2=True, roster_names=roster["name"])
+    mkts = markets.build_all(market_odds, inputs, dedup_f2=True, roster_names=roster["name"])
     for key in ("score1", "score2", "assist", "yellow", "clean_sheet", "concede", "gk_saves"):
         snapshot(mkts[key], f"market_{key}")
 
-    assist_real = provenance.is_real("sportsbet_assist_odds.csv")
-    # assist normally stays single-week (backtested better on real weeks), but it needs its
-    # archive history available so players.build can fall back to the trailing median when the
-    # assist market ISN'T real. Every other stat medians unconditionally (MEDIAN_FACTOR_STATS).
+    assist_real = provenance.is_real("assist_odds.csv")
+    # Trailing-median factors: MEDIAN_FACTOR_STATS plus assist (median-always since 2026-09-01;
+    # players._median_with_history). The current gameweek's archived rows are excluded so a re-run
+    # doesn't count this week twice.
     hist_stats = tuple(config.MEDIAN_FACTOR_STATS) + ("assist",)
+    cur_gw = gameweek or provenance._load().get("gw")     # bare runs: the manifest's gameweek
     factor_history = {stat: h for stat in hist_stats
-                      if (h := history.season_weekly_factors(stat))}
+                      if (h := history.season_weekly_factors(stat, before_gw=cur_gw))}
     if factor_history:
         print(f"  trailing-median factors active for {len(factor_history)} stats "
               f"({len(next(iter(factor_history.values())))} players with archive weeks)"
@@ -175,7 +176,7 @@ def _run(gameweek, archive_mode="none", force_archive=False):
                               for t, (p, c) in sorted(applied.items())))
     master = snapshot(master, "players_master")
 
-    rec = reconcile.report(roster, inputs["starting_lineups"], mkts, sportsbet)
+    rec = reconcile.report(roster, inputs["starting_lineups"], mkts, market_odds)
     reconcile.print_summary(rec)
     cur = curation_check.check(master)          # availability ceiling + team start-prob sums
     curation_check.print_summary(cur)
@@ -191,8 +192,8 @@ def _run(gameweek, archive_mode="none", force_archive=False):
         # Match odds are archived whenever we have them - they cannot be backfilled - unless
         # the W/D/W file is still the synthetic seed (the roll writes one before Betway prices).
         if force_archive or provenance.state(_WDW) != "synthetic":
-            history.update_fixture_history(sportsbet["wdw"], season, gameweek=gameweek,
-                                           sportsbet=sportsbet, fixtures=inputs["fixtures"])
+            history.update_fixture_history(market_odds["wdw"], season, gameweek=gameweek,
+                                           market_odds=market_odds, fixtures=inputs["fixtures"])
         else:
             print("  match odds are still the synthetic seed - fixture history not archived")
         raw = history.archive_raw_odds(config.SEASON, gameweek)   # `season` here is the season-odds frame

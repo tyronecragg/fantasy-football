@@ -50,12 +50,28 @@ def step(title, cmd):
         raise SystemExit(f"roll aborted: step failed ({title})")
 
 
-def shift_lineups():
+BACKUP_DIR = os.path.join(ROOT, "outputs", "lineup_backups")
+SHIFT_MARKER = os.path.join(BACKUP_DIR, "last_shift_gw.txt")
+
+
+def shift_lineups(gw=None):
     """Slide starting_lineups.csv one GW left: F2->F1 ... F8->F7, F8 held at last week's steady-state.
     Aligns the curated beliefs to the new window (old F2 was already the forecast for the new F1).
-    The new F1 is a STARTING POINT — re-curate it with the new GW's team news before consuming."""
+    The new F1 is a STARTING POINT — re-curate it with the new GW's team news before consuming.
+    With gw: backs the file up first and records the gameweek, so a re-run (--force after a later
+    step failed) never shifts the same gameweek twice (2026-12-16)."""
     import csv
+    import shutil
     path = os.path.join(ROOT, "inputs", "starting_lineups.csv")
+    if gw is not None:
+        os.makedirs(BACKUP_DIR, exist_ok=True)
+        if os.path.exists(SHIFT_MARKER) and open(SHIFT_MARKER).read().strip() == str(gw):
+            print(f"  starting_lineups.csv was already shifted for GW{gw} - NOT shifting again "
+                  f"(delete {os.path.relpath(SHIFT_MARKER, ROOT)} to force)")
+            return
+        bak = os.path.join(BACKUP_DIR, f"starting_lineups_pre_roll_GW{gw}.csv")
+        shutil.copy(path, bak)
+        print(f"  backup: {os.path.relpath(bak, ROOT)}")
     cols = [f"F{i}" for i in range(1, 9)]
     with open(path, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -69,6 +85,9 @@ def shift_lineups():
         w = csv.DictWriter(f, fieldnames=header)
         w.writeheader()
         w.writerows(rows)
+    if gw is not None:
+        with open(SHIFT_MARKER, "w") as f:
+            f.write(str(gw))
     print(f"  shifted {len(rows)} rows: F2->F1 ... F8->F7, F8 held. Re-curate the new F1 with team news.")
 
 
@@ -117,12 +136,14 @@ def main():
         print("\n(skipping starting_lineups.csv shift; --keep-lineups)")
     else:
         print(f"\n{'=' * 70}\n3/4  Shift starting_lineups.csv one GW left\n{'=' * 70}")
-        shift_lineups()
+        shift_lineups(a.gw)
     if a.no_roster_sync:
         print("\n(skipping roster sync; --no-roster-sync)")
     else:
         step(f"4/4  Reconcile starting_lineups.csv to the live FPL roster",
              PY + [os.path.join(ROOT, "tools", "sync_lineups_roster.py")])
+    print(f"\n{'=' * 70}\nLineup check (sums / FPL flags / stuck rows)\n{'=' * 70}")
+    subprocess.run(PY + [os.path.join(ROOT, "tools", "lineups.py"), "check"], cwd=ROOT)   # report only
 
     print(f"\n{'=' * 70}\nRolled to GW{a.gw}. Next:\n"
           f"  - RE-CURATE inputs/starting_lineups.csv F1 for GW{a.gw} team news (the shift gave you last\n"

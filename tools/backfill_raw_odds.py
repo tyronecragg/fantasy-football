@@ -11,7 +11,7 @@ that does not land on one (within ODDS_TOL) was never a quoted price - e.g. a pl
 his fallback factor - and is dropped. The share that lands is printed per week as a self-check: a
 wrong margin or curve would scatter them off the 2-decimal grid.
 
-Output: inputs/raw_odds/<season>/GW<NN>/sportsbet_{goalscorer,assist}_odds_reconstructed.csv plus a
+Output: inputs/raw_odds/<season>/GW<NN>/{goalscorer,assist}_odds_reconstructed.csv plus a
 "reconstructed" entry in that folder's _provenance.json. Never overwrites a scraped (non-reconstructed)
 file. Weeks whose market was withheld from the archive (synthetic) have nothing to rebuild.
 
@@ -29,8 +29,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from fpl_pipeline import config, history, markets  # noqa: E402
 
 ODDS_TOL = 0.002
-MARKETS = {"goalscorer": ("F1 Score 1+", "sportsbet_goalscorer_odds"),
-           "assist": ("F1 Assist", "sportsbet_assist_odds")}
+MARKETS = {"goalscorer": ("F1 Score 1+", "goalscorer_odds"),
+           "assist": ("F1 Assist", "assist_odds")}
 _GRID = np.exp(np.linspace(np.log(1e-5), np.log(0.999), 400_000))     # log grid: fine at long prices
 
 

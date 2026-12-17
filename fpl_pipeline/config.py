@@ -4,11 +4,11 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INPUTS_DIR = os.path.join(ROOT, "inputs")
 OUTPUTS_DIR = os.path.join(ROOT, "outputs")
-SPORTSBET_DIR = os.path.join(ROOT, "sportsbet")
+ODDS_DIR = os.path.join(ROOT, "odds")
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 COEFFICIENTS_JSON = os.path.join(DATA_DIR, "coefficients.json")
-# Odds provenance manifest — which sportsbet markets are real vs synthetic right now (fpl_pipeline/provenance.py)
-PROVENANCE_JSON = os.path.join(SPORTSBET_DIR, "_provenance.json")
+# Odds provenance manifest — which odds markets are real vs synthetic right now (fpl_pipeline/provenance.py)
+PROVENANCE_JSON = os.path.join(ODDS_DIR, "_provenance.json")
 
 SEASON = "2026-2027"
 FPL_DATA_DIR = os.path.join(ROOT, "fpl_data", "FPL-Core-Insights", "data", SEASON)
@@ -19,7 +19,8 @@ MARGIN_CARD = 1.10     # Bet365 "player to be booked" — higher overround than 
 # Booking odds -> points calibration (improved mode), applied where a yellow probability becomes points so every
 # horizon, the archive and the trained models stay on the market's scale. 2026-27 GW1-6 (1,245 player-games of
 # 60+ min, 188 booked): the pipeline's F1 yellow ran 1.20x the actual rate, over in EVERY week (1.09-1.45x);
-# x0.85 had the best Brier (0.12537 vs 0.12626, player bootstrap P = 0.90). Measured 2026-10-17; re-check ~GW12.
+# x0.85 had the best Brier (0.12537 vs 0.12626, player bootstrap P = 0.90). Measured 2026-10-17; re-checked
+# 2026-11-30 (holds). Next re-check ~GW19 (docs/TODO.md).
 YELLOW_CALIBRATION = 0.85
 
 # 2+ assists as a fraction of the 1+ chance, measured on the CALIBRATED probabilities the fill
@@ -58,8 +59,7 @@ BRACE_CURVE = (0.75, 1.05)
 #
 # Re-tested 2026-11-18 on 2026-27 GW1-10 (1,851 genuine-priced player-games, 60+ min): this curve beat raw,
 # half and 3/4 strength and a walk-forward refit; a top-band trim was a coin flip (59%) - kept as is.
-# PROVISIONAL — see the "Longshot calibration" section of README.md for what is still
-# outstanding before this should be trusted for anything but experimentation.
+# Next re-check ~GW16 (docs/TODO.md).
 LONGSHOT_FLOOR = 0.15        # never shrink below this; a fitted 0.00 would say "impossible"
 LONGSHOT_CALIBRATION = [
     (0.04, 0.20),
@@ -81,7 +81,7 @@ LONGSHOT_CALIBRATION = [
 # 1.07x with the best Brier. The only band raw over-states is the very bottom (<6%: 1.23x), so the assist
 # curve is now a light trim there and nothing above 8%: pooled 1.05x, bands 1.03 / 0.88 / 1.01 / 1.19 /
 # 1.03. (The >30% band reads 1.7x over on 14 rows / 3 assists - too thin to act on.) The old half curve
-# was: [(p, round(m ** 0.5, 3)) for p, m in LONGSHOT_CALIBRATION]. Re-check ~GW9.
+# was: [(p, round(m ** 0.5, 3)) for p, m in LONGSHOT_CALIBRATION].
 # 2026-11-18, GW1-10 (1,840 player-games of 60+ min, genuine prices): the 12-25% raw bands ran 1.21x /
 # 1.25x over (778 rows) and the pool 1.12x. A trim of x0.85 from 15% up (fitted walk-forward each week
 # GW4-10 on prior weeks only: x0.77-0.88 every week) beat the old curve on Brier/log loss (81% of
@@ -116,13 +116,15 @@ SAVES6_DEFAULT = 0.0
 # this week's fixture into every future week (tough fixtures projected too high, soft too low).
 # Re-tested on RANKING (within-position rank match + top-5 pick shortfall, the transfer decision):
 # on 2026-27 Betway data no blend ranks and picks best for goals and keepers, assists ~level;
-# last season (Sportsbet) preferred a last-3-week price average. Re-test ~GW12 (docs/TODO.md).
+# last season (Sportsbet) preferred a last-3-week price average. Re-tested 2026-11-30 (still off);
+# next ~GW19 (docs/TODO.md).
 PROJECTION_BLEND = {}
 
 # Use the trained forward-projection models (outputs/models/) for F3-F8 clean_sheet/concede2/
 # saves3 instead of factor x baseline. Only these three beat the real pipeline value on
-# walk-forward (2025-26); score1's F1-blend already wins, assist/yellow never do. saves3 keeps
-# its PROJECTION_BLEND. See tools/save_projection_models.py + fpl_pipeline/projection_serving.py.
+# walk-forward (2025-26); assist never did (goals/yellow use PROJECTION_STACK below). Served as a
+# weighted mix with factor x baseline (PROJECTION_MODEL_WEIGHT). See tools/save_projection_models.py +
+# fpl_pipeline/projection_serving.py.
 USE_PROJECTION_MODEL = True
 
 # Rolling odds-implied team rating as the F3-F8 (and F2-fallback) win / opponent-win source,
@@ -140,20 +142,21 @@ RATING_MAPS_JSON = os.path.join(DATA_DIR, "rating_maps.json")   # tools/fit_rati
 # window's current F1 gameweek apply, so a forgotten row goes inert at the next roll. Applied to the
 # rolling rating (full strength, F3-F8 + unpriced F2) and the priced weeks' bookmaker numbers
 # (fpl_pipeline/team_views.py, at TEAM_VIEW_MARKET_WEIGHT). USE_TEAM_VIEWS=False to compare.
-
-# Fixture risk (inputs/fixture_risk.csv, current F1 gameweek only): chance a match is played. Each listed
-# team's F1 XP is scaled by it in the published master; the archive keeps the unscaled numbers.
-USE_FIXTURE_RISK = True
-FIXTURE_RISK_CSV = os.path.join(INPUTS_DIR, "fixture_risk.csv")
 USE_TEAM_VIEWS = True
 TEAM_VIEWS_CSV = os.path.join(INPUTS_DIR, "team_views.csv")
 TEAM_VIEW_LOGODDS_PER_GOAL = 1.3   # log(pH/pA) per goal of supremacy (Poisson, typical PL scorelines)
 TEAM_VIEW_AVG_GOALS = 1.35         # league-average goals per team per game (converts goals -> log rate)
 TEAM_VIEW_MAX = 0.5                # |nudge| cap in goals per game - a guard against typos
 TEAM_VIEW_MARKET_WEIGHT = 0.5      # strength on the PRICED weeks (F1, priced F2): 0 = leave Betway alone, 1 = full
-# assist is NOT here: the model beats the RAW baseline (+2%) but the deployed serving blends 0.85
-# with the current odds, and the blended BASELINE beats the blended MODEL (-2.1% walk-forward,
-# 2026-08). The F1 anchor is what helps attacking stats, not the tree. score1 same. See memory.
+
+# Fixture risk (inputs/fixture_risk.csv, current F1 gameweek only): chance a match is played. Each listed
+# team's F1 XP is scaled by it in the published master; the archive keeps the unscaled numbers.
+USE_FIXTURE_RISK = True
+FIXTURE_RISK_CSV = os.path.join(INPUTS_DIR, "fixture_risk.csv")
+
+# assist is NOT here: in the 2026-08 test (when serving still blended 0.85 with the current odds) the
+# blended baseline beat the blended model (-2.1% walk-forward). The blend has been off since
+# 2026-10-23 and the assist GBM has NOT been re-tested without it (docs/TODO.md, ~GW19).
 PROJECTION_MODEL_STATS = {"clean_sheet": "Clean Sheet", "concede2": "Concede 2+ Goals",
                           "saves3": "3+ Saves"}
 # 2026-10-17 refresh: the defensive GBMs are served as w*model + (1-w)*raw factor x baseline instead of
@@ -181,8 +184,9 @@ PROJECTION_STACK_MIN_WEEKS = {"score1": 0, "yellow": 6}
 # Stats whose live factor is the trailing MEDIAN of this season's weekly factors
 # (factor experiment 2026-08: median beat single-week on holdout for all of these —
 # yellow by 14%, concede2 7%, score1/saves3 5%, clean_sheet 4%, concede4/saves6
-# confirmed; ASSIST was consistently WORSE with median in both splits — role changes
-# outpace smoothing — so it stays single-week).
+# confirmed). ASSIST was worse with median in that test, but since 2026-09-01 it also uses the
+# trailing median (run.py adds it; a one-week tough-fixture print was halving premium creators'
+# F2-F8 lines) - so in practice EVERY factor stat is median-smoothed.
 MEDIAN_FACTOR_STATS = ("score1", "yellow", "clean_sheet", "concede2", "concede4",
                        "saves3", "saves6")
 
@@ -194,14 +198,12 @@ POSITION_MAP = {
 }
 POSITION_ORDER = ["GK", "DEF", "MID", "FWD"]
 
-N_FIXTURES = 6
-
 # Projection horizon (improved mode): how many fixtures F1..HORIZON the pipeline projects. F1/F2 use
 # real odds; F3..HORIZON are fully model-driven (win_pred/rating + factor x baseline + GBM). Set to 17
 # so a GW3 run reaches GW19 (first half) for chip-window planning. Beyond F8 there's no team news, so
 # start-probs are held flat at the F8 belief; the GBM's `horizon` feature saturates at its trained max
 # (F8), so its far-out horizon-decay plateaus while the per-fixture (opponent/venue/rating) signal
-# still varies. The OPTIMISER keeps its own num_fixtures (default 8) and the ARCHIVE stays F1-F8
+# still varies. The OPTIMISER has its own num_fixtures (live run: 10) and the ARCHIVE stays F1-F8
 # (history.py only writes columns already in historical_player_data.csv), so both are unaffected.
 HORIZON = 17
 
@@ -326,14 +328,14 @@ DRAW_FLOOR = 0.15         # min plausible draw (also replaces the old sum>1 -> z
 # Bonus points: when True (improved mode only), replace the flat linear P(bonus) uplift with an
 # odds-anchored model — each team's bonus pot from win/draw/loss probabilities, split within the
 # team by XP above the appearance floor (model.bonus_points_odds). Measured to fix the ~2.2x
-# under-allocation and the fodder-vs-elite mis-shape. OFF until validated on the backtest harness.
+# under-allocation and the fodder-vs-elite mis-shape. Live since 2026-09-02 (tools/bonus_check.py).
 BONUS_ODDS_MODEL = True
 # KEEPERS get a flat expected bonus per start, taken off the team pot before the outfielders share
 # it. Measured 2026-09-02 (tools/bonus_check.py, 2025-26 GW16-29): keeper bonus is 0.32 per start
 # and NOTHING we price predicts it - expected saves has a zero coefficient, clean-sheet chance a
 # slightly negative one, and the XP weight had it BACKWARDS (favourites' keepers 0.68 expected vs
 # 0.26 actual, underdogs' 0.13 vs 0.47: saves earn BPS, scorers outrank a quiet keeper). A flat
-# rate is the best out-of-sample model with 259 keeper rows; re-fit ~GW12.
+# rate is the best out-of-sample model with 259 keeper rows; re-checked 2026-10-30 and 2026-11-30.
 BONUS_GK_PER_START = 0.32
 # Outfield: per-position multiplier on the bonus-worthiness weight (XP above the appearance floor)
 # before the remaining pot is shared - relative weights only, fitted leave-one-GW-out so each

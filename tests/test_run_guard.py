@@ -17,7 +17,7 @@ def test_guard_withholds_only_the_synthetic_market_columns(tmp_path, monkeypatch
     # every scraped market real EXCEPT bookings -> archive everything, but blank the yellow-card
     # columns so the synthetic carry never enters the factor history.
     states = {f: "real" for f in _PLAYER_MARKETS}
-    states["sportsbet_booking_odds.csv"] = "synthetic"
+    states["booking_odds.csv"] = "synthetic"
     _write_manifest(tmp_path, monkeypatch, states)
     assert guard_synthetic_archive(12) == "all"
     assert withheld_player_columns() == ("Yellow Card",)
@@ -30,15 +30,15 @@ def test_guard_accepts_derived_markets(tmp_path, monkeypatch):
     # 2+ goals (Poisson off the goalscorer price) and GK saves (off shots-on-target) are derived
     # from THIS week's real odds - grounded, so they neither block nor get withheld.
     states = {f: "real" for f in _PLAYER_MARKETS}
-    states["sportsbet_two_goals_odds.csv"] = "derived"
-    states["sportsbet_goalkeeper_saves_odds.csv"] = "derived"
+    states["two_goals_odds.csv"] = "derived"
+    states["goalkeeper_saves_odds.csv"] = "derived"
     _write_manifest(tmp_path, monkeypatch, states)
     assert guard_synthetic_archive(12) == "all"
     assert withheld_player_columns() == ()
 
 
 def test_guard_refuses_when_manifest_is_another_gameweek(tmp_path, monkeypatch):
-    # the sportsbet files are stamped GW11 (not rolled/scraped yet) -> a --gw 12 run must archive
+    # the odds files are stamped GW11 (not rolled/scraped yet) -> a --gw 12 run must archive
     # nothing: it would relabel GW11 fixtures as GW12 and record last week's carry as GW12 history.
     _write_manifest(tmp_path, monkeypatch, {f: "real" for f in _PLAYER_MARKETS}, gw=11)
     assert guard_synthetic_archive(12) == "none"

@@ -70,9 +70,9 @@ def test_fixture_weights_combine_ownership_and_reliability():
 
     # each component is usable in isolation, and both default to 8 fixtures
     assert og.combine_fixture_weights(reliability=[1] * 8) == pytest.approx(
-        list(og.OWNERSHIP_WEIGHTS))
+        list(og.OWNERSHIP_WEIGHTS[:8]))
     assert og.combine_fixture_weights(ownership=[1] * 8) == pytest.approx(
-        list(og.RELIABILITY_WEIGHTS))
+        list(og.RELIABILITY_WEIGHTS[:8]))
     assert len(og.combine_fixture_weights(num_fixtures=6)) == 6
     with pytest.raises(ValueError, match="need 8"):
         og.combine_fixture_weights(ownership=[1.0, 0.9])

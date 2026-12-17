@@ -3,9 +3,9 @@ inputs/season_fixtures.csv (the full-season fixture list).
 
 Usage:  python tools/build_fixtures.py --gw N     # N = the upcoming gameweek (F1)
 
-Run this each week (or whenever fixtures change), then hand-edit inputs/fixtures.csv
-for postponements/double gameweeks — the generator assumes the static one-match-per-
-round list, so late-season reschedules are yours to adjust after generating.
+Called by tools/roll_gameweek.py each week - never hand-edit inputs/fixtures.csv (the roll
+regenerates it). Postponements / rescheduled matches go into inputs/season_fixtures.csv. The
+format holds ONE match per team per gameweek: double gameweeks are not supported yet (docs/TODO.md).
 """
 import os
 import sys

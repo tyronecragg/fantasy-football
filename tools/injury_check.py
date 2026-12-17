@@ -45,9 +45,12 @@ def availability():
     # Same rename table the pipeline uses, so these keys match our curated names
     full = names.apply_player_names(stats["first_name"] + " " + stats["second_name"])
     stats["_fold"] = full.map(fold)
-    stats["ceiling"] = stats.apply(
-        lambda r: 1.0 if r["status"] == "a" else (r["chance_of_playing_next_round"] or 0) / 100.0,
-        axis=1)
+    def _ceil(r):     # NaN chance used to read as truthy -> NaN ceiling -> never reported (2026-12-16)
+        if r["status"] == "a":
+            return 1.0
+        c = r["chance_of_playing_next_round"]
+        return float(c) / 100.0 if pd.notna(c) else (0.75 if r["status"] == "d" else 0.0)
+    stats["ceiling"] = stats.apply(_ceil, axis=1)
     return stats.set_index("_fold")[["web_name", "status", "ceiling", "news"]]
 
 

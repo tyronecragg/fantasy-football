@@ -274,7 +274,7 @@ once the gameweek plays. Names are resolved to the FPL roster by a **team-scoped
 (`source_history.Resolver`) that handles full names (FFS) *and* surnames/nicknames (AAF, RotoWire) —
 "Palmer" → Cole Palmer, "DCL" → Calvert-Lewin — flagging anything ambiguous rather than guessing.
 
-- **Frozen automatically every week** by phase 2 of `weekly_update.py`:
+- **Frozen at the deadline** (`weekly_update.py` was removed 2026-12-16; run these by hand):
   - **`FFS`** — the staged `ffs_predicted_lineups.csv` (`--seed-ffs`).
   - **`Curated`** — our own call, the 11 highest-F1 players per team from `starting_lineups.csv`
     (`--seed-ours`). This is the one that actually matters: it validates *our* curation, not just a feed.
@@ -284,7 +284,7 @@ once the gameweek plays. Names are resolved to the FPL roster by a **team-scoped
   automatically; **check the printed UNMATCHED lines** and add an `ALIASES` entry or a
   `name_mappings.csv` row before trusting the row. GW1's back-fill (pre-CLI) is
   `tools/seed_gw1_sources.py`, kept as a worked example.
-- **Scored** by `weekly_update.py` (or `python tools/source_history.py --score --gw N`): once GW N-1
+- **Scored** by `python tools/source_history.py --score --gw N`: once GW N-1
   has played, it prints a hit-rate table per source. Fails cleanly if the actuals aren't in yet.
 
 GW1 2026-27 seeded with **Curated + FFS + AllAboutFPL** (20 XIs each; cross-source agreement ~9.9/11,

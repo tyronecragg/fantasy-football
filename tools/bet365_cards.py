@@ -1,4 +1,4 @@
-"""Ingest hand-transcribed bet365 'To Be Booked' odds into sportsbet_booking_odds.csv.
+"""Ingest hand-transcribed bet365 'To Be Booked' odds into booking_odds.csv.
 
 Unlike tools/ladbrokes_cards.py (which parses saved HTML and game-max-fills each squad), this takes
 a small hand-typed CSV of what is visible on the bet365 card page and does a PLAIN PER-PLAYER UPSERT:
@@ -23,8 +23,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from fpl_pipeline import config, names, provenance  # noqa: E402
 from tools.ladbrokes_cards import candidates  # reuse the word-order candidate generator
 
-BOOKING_FILE = "sportsbet_booking_odds.csv"
-BOOKING_CSV = os.path.join(config.SPORTSBET_DIR, BOOKING_FILE)
+BOOKING_FILE = "booking_odds.csv"
+BOOKING_CSV = os.path.join(config.ODDS_DIR, BOOKING_FILE)
 ROSTER_CSV = os.path.join(config.OUTPUTS_DIR, "fpl_players.csv")
 
 

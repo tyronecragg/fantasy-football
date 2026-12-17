@@ -43,7 +43,7 @@ def main(path="betway_matches.har"):
     roster = pd.read_csv(os.path.join(config.OUTPUTS_DIR, "fpl_players.csv"))
     team_of = dict(zip(roster["name"], roster["team"]))
 
-    cs_csv = pd.read_csv(os.path.join(config.SPORTSBET_DIR, "sportsbet_clean_sheet_odds.csv"))
+    cs_csv = pd.read_csv(os.path.join(config.ODDS_DIR, "clean_sheet_odds.csv"))
     har = json.load(open(path, encoding="utf-8"))
     ev = collections.defaultdict(lambda: collections.defaultdict(dict)); nm = {}
     for e in har["log"]["entries"]:

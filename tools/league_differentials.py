@@ -32,14 +32,16 @@ HEADERS = {"User-Agent": "Mozilla/5.0"}
 DEFAULT_ENTRY = 1250175   # Tyrone
 MASTER = os.path.join(config.OUTPUTS_DIR, "players_master.csv")
 
-# --xp weighted-total weights. These MIRROR optimisation.py's OWNERSHIP_WEIGHTS / RELIABILITY_WEIGHTS
-# (kept local because optimisation.py runs the optimiser at import — not import-safe). Fixture weight =
-# ownership x reliability, the optimiser's own combine. Keep in sync if the optimiser's change.
-OWNERSHIP_WEIGHTS = (1.0, 0.920, 0.846, 0.779, 0.716, 0.659, 0.606, 0.558)
-RELIABILITY_WEIGHTS = (1.0, 0.826, 0.735, 0.675, 0.637, 0.605, 0.595, 0.563)   # points-measured 2026-27 GW1-13 (2026-12-10)
-# Bench weights are a display choice (Free-Hit-thin, so the weighted total barely credits subs).
+# --xp weighted-total weights and default horizon: imported from optimisation.py (2026-12-16) so they
+# always match the weekly optimiser run. Fixture weight = ownership x reliability.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import optimisation as _opt  # noqa: E402
+
+OWNERSHIP_WEIGHTS = tuple(_opt.OWNERSHIP_WEIGHTS)
+RELIABILITY_WEIGHTS = tuple(_opt.RELIABILITY_WEIGHTS)
+# Bench weights mirror the optimiser's live call (bench_slot_weights / gk_bench_weights).
 XP_BENCH_SLOT_WEIGHTS = (0.25, 0.05, 0.01)   # 3 outfield bench slots by XP order
-XP_GK_BENCH_WEIGHT = 0.001                    # bench GK, every fixture
+XP_GK_BENCH_WEIGHT = 0.05                     # bench GK, every fixture
 
 # Local cache of the live-API pulls (manager squads per GW, league entry lists). Once a GW locks,
 # picks never change, so we reuse the cache and skip ~1 API call per manager (which is what times out
@@ -262,14 +264,15 @@ def main():
     ap.add_argument("--entry", type=int, default=DEFAULT_ENTRY, help="your entry id")
     ap.add_argument("--top", type=int, default=100, help="cap managers sampled by rank (one API call each)")
     ap.add_argument("--gw", type=int, help="gameweek for picks (default: current)")
-    ap.add_argument("--min-league-own", type=float, default=25.0, help="template threshold (league own %)")
+    ap.add_argument("--min-league-own", type=float, default=25.0, help="template threshold (league own %%)")
     ap.add_argument("--xp", action="store_true",
                     help="instead of differentials: tabulate each team's F1..Fn projected XP (best XI + "
                          "captain per fixture), sorted")
     ap.add_argument("--sort", choices=["f1", "total", "wtotal", "wbench"], default="total",
                     help="--xp sort key: f1 | total (raw) | wtotal (ownership x reliability weighted) | "
                          "wbench (weighted incl bench). Default total")
-    ap.add_argument("--horizon", type=int, default=8, help="--xp: fixtures to show, F1..Fn (default 8)")
+    ap.add_argument("--horizon", type=int, default=_opt.NUM_FIXTURES,
+                    help=f"--xp: fixtures to show, F1..Fn (default {_opt.NUM_FIXTURES} = the optimiser's num_fixtures)")
     ap.add_argument("--meta", action="store_true",
                     help="--xp: also fetch each manager's squad value, bank, total transfers, chips used "
                          "and inferred free transfers (one extra API call each; cached per GW)")
@@ -369,6 +372,9 @@ def main():
         if hz is None or not fcols:
             print("no F XP columns in the master (need player_id + F1 XP..). Run the pipeline first.")
             return
+        if len(fcols) > len(OWNERSHIP_WEIGHTS):
+            print(f"--horizon capped at {len(OWNERSHIP_WEIGHTS)} (the optimiser's weight lists stop there)")
+            fcols = fcols[:len(OWNERSHIP_WEIGHTS)]
         fw = [OWNERSHIP_WEIGHTS[k] * RELIABILITY_WEIGHTS[k] for k in range(len(fcols))]
         teams = []
         for eid, ename, rank in entries:

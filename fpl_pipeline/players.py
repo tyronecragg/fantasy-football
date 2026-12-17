@@ -229,6 +229,19 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
         col_idx = min(1 + k, len(lineup_cols) - 1)   # past the last curated column, HOLD it forward (F8)
         m[f"_start{k}"] = vlookup(name, lineups, lineup_cols[0],
                                   lineup_cols[col_idx]).fillna(0.0)
+    if improved:
+        # No fixture that gameweek (blank, or past GW38 at the end of the horizon) -> nobody starts.
+        # Without this a blanking team still scored appearance, bonus and DefCon points (2026-12-16).
+        blanks = []
+        for k in range(1, config.HORIZON + 1):
+            opp = vlookup(team, teamview, "team", f"f{k}_opponent")
+            no_fx = opp.isna()
+            if no_fx.any():
+                m[f"_start{k}"] = m[f"_start{k}"].where(~no_fx, 0.0)
+                if k <= 8:
+                    blanks.append(f"F{k}: {', '.join(sorted(team[no_fx].unique()))}")
+        if blanks:
+            print("  no fixture -> start 0: " + "; ".join(blanks))
 
     # Defensive contribution probabilities (position-gated, 0 for other positions)
     prm = dc_params.set_index("position")
@@ -301,7 +314,7 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
     m["F1 Score 2+"] = vlookup(name, mkts["score2"], "player", "prob")
     if improved and getattr(config, "BRACE_CURVE", None):
         from . import provenance
-        if not provenance.is_real("sportsbet_two_goals_odds.csv"):
+        if not provenance.is_real("two_goals_odds.csv"):
             # no bookmaker 2+ price: derive from the calibrated anytime chance (config.BRACE_CURVE)
             m["F1 Score 2+"] = model.brace_score2(m["F1 Score 1+"])
     m["F1 Score 3+"] = (model.poisson_score3(m["F1 Score 1+"]) if improved
@@ -351,8 +364,11 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
         # GW1/GW2 snapshots. The median over the real-odds archive weeks rejects that outlier.
         # F1 itself stays the real single-week odds (the vlookup below is untouched when real);
         # only the FORWARD factor is smoothed, exactly like score1/yellow.
+        # A NaN this week (match unpriced for this market, or a blank) falls back to the archive
+        # median alone instead of propagating NaN into every forward column (2026-12-16).
         return pd.Series(
-            [np.median(np.append(hist[p], c)) if (p in hist and np.isfinite(c)) else c
+            [(np.median(np.append(hist[p], c)) if np.isfinite(c) else np.median(hist[p]))
+             if (p in hist and len(hist[p])) else c
              for p, c in zip(name, computed)], index=computed.index)
 
     for col, prob_col, stat, fb_idx in factor_specs:
@@ -362,7 +378,10 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
         # improved: also fall back when the MATCH is priced but this player isn't (Betway omitted
         # him) - otherwise his factor is NaN and every forward column scores him 0 (2026-10-08).
         # Scoped to the player-priced attacking markets; team/keeper stats are untouched.
-        if improved and stat in ("score1", "assist"):
+        # 2026-12-16: every stat (not just score1/assist) falls back when this week's value is NaN -
+        # a priced match whose team market (clean sheet / team goals) is missing used to zero that
+        # team's concede/saves terms for the whole horizon.
+        if improved:
             m[col] = computed.where(have_odds & computed.notna(), pd.to_numeric(fb, errors="coerce"))
         else:
             m[col] = computed.where(have_odds, fb)
@@ -370,6 +389,8 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
     m["Clean Sheet Factor"] = _median_with_history(
         "clean_sheet", m["F1 Clean Sheet"] / model.baseline(
             "clean_sheet", m["F1 Win"], m["F1 Opponent Win"], pos, home1))
+    if improved:   # no archive weeks either (new player) -> neutral 1.0 = the baseline model, never NaN
+        m["Clean Sheet Factor"] = m["Clean Sheet Factor"].fillna(1.0)
 
     # When there is no real assist market, this week's F1 Assist came from a synthetic carry that
     # the longshot calibration shrinks (Haaland 0.135 -> 0.083). The Assist Factor above has now
@@ -454,6 +475,8 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
             from . import history, projection_serving
             _archive = pd.read_csv(history.PLAYER_HISTORY_CSV, low_memory=False)
             server = projection_serving.make_server(m, _archive, config.SEASON, gameweek, rating=rating)
+            if server is None:
+                raise FileNotFoundError(f"no projection models found in {projection_serving.MODELS_DIR}")
         except Exception as exc:  # projection models are REQUIRED here - fail, don't silently degrade
             raise RuntimeError(
                 f"projection-model serving is required for this --gw run but failed: {exc}. "

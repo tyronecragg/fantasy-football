@@ -56,10 +56,10 @@ def refresh(gameweek):
     snap = pd.read_csv(snap_path, low_memory=False)
     season = str(snap["Season"].iloc[0]) if "Season" in snap.columns else "2026-2027"
     raw_dir = os.path.join(ROOT, "inputs", "raw_odds", season, f"GW{int(gameweek):02d}")
-    old_g = pd.read_csv(os.path.join(raw_dir, "sportsbet_goalscorer_odds.csv"))
-    old_a = pd.read_csv(os.path.join(raw_dir, "sportsbet_assist_odds.csv"))
-    old_cs = pd.read_csv(os.path.join(raw_dir, "sportsbet_clean_sheet_odds.csv"))
-    old_w = pd.read_csv(os.path.join(raw_dir, "sportsbet_win_draw_win_odds.csv"))
+    old_g = pd.read_csv(os.path.join(raw_dir, "goalscorer_odds.csv"))
+    old_a = pd.read_csv(os.path.join(raw_dir, "assist_odds.csv"))
+    old_cs = pd.read_csv(os.path.join(raw_dir, "clean_sheet_odds.csv"))
+    old_w = pd.read_csv(os.path.join(raw_dir, "win_draw_win_odds.csv"))
 
     # still-to-play matches in this snapshot = Betway events whose teams play each other here
     pairs = {frozenset((r["Team"], r["F1 Opponent"])) for _, r in snap.iterrows()}
