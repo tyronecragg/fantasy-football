@@ -226,7 +226,7 @@ can import it.
 | Fixture weights | `ownership_weights` × `reliability_weights` | Ownership = can I still fix it (0.92 per week). Reliability is measured in points (`tools/reliability_check.py`, 2026-12-10: F8 0.563). The copies in `chip_history`, `league_differentials` and the two call sites must stay in sync. |
 | `bench_slot_weights` | (0.25, 0.05, 0.01) | Autosub insurance by sub order. Re-tested 2026-12-13 with `tools/rotation_replay.py` (rotating vs fixed XI: dead heat). |
 | `gk_bench_weights` | [0.05] per fixture | Bench Boost week: `[(1,1,1)] + [(0.25,0.05,0.01)]*k` and gk `[1.0] + ...` |
-| `min_f1_gain` / `min_total_gain` / `min_remaining_gain` | 0.1 / 1.0 / 1.0 | Only transfer if the gains clear these, else hold. The gate compares XP only (chip and value terms excluded). |
+| `min_f1_gain` / `min_total_gain` / `min_remaining_gain` | 0.1 / 1.0 / 1.0 | Only transfer if the gains clear these, else hold. The gate compares XP only (chip and value terms excluded). `tools/chip_history.py` uses the same three values by default (`--min-f1-gain` was 0.5 until 2026-12-19); keep the two in step. |
 | `vice_captain_cover` | on | Armband = captain XP + P(captain plays 0 min) × best other starter, with P(0 min) = max(0.03, 0.43 × (1 − start)). |
 | `bank_lookahead_gws` | off | ≥ 2 runs the bank-vs-move timing plan (a min-gain gate per step, and `min_rebuy_gap` 4 blocks sell-then-rebuy). |
 | `plan_bench_boost` / `plan_triple_captain` | off | Co-optimise a chip week, timed on raw XP. |
@@ -307,6 +307,7 @@ top-40 vice-cover pool, and generic filler ignoring club caps.
 | `build_training_data.py`, `save_projection_models.py`, `validate_serving.py`, `walkforward_projection.py` | Projection models |
 | `fit_rating_maps.py`, `rolling_rating.py`, `rating_backtest.py`, `rating_gbm_check.py`, `rating_crosscheck.py` | Team rating |
 | `reliability_check.py` | Optimiser reliability weights |
+| `mid_goal_trim_check.py` | Midfielder goal trim (`MID_GOAL_TRIM`): still needed, and how big? Every ~5 gameweeks |
 | `bonus_check.py` | Bonus model |
 | `calibration.py` | Longshots |
 | `dc_backtest.py`, `dc_threeseason_build.py`, `dc_threeseason_eval.py`, `dc_opp_prior_test.py`, `dc_gate_backtest.py`, `dc_estimator_backtest.py` | DefCon |
@@ -320,7 +321,8 @@ top-40 vice-cover pool, and generic filler ignoring club caps.
 |---|---|
 | `build_preseason_data.py` | Pre-season bootstrap |
 | `build_synthetic_gw.py`, `build_fixtures.py` | Called by the roll |
-| `backfill_raw_odds.py` | Rebuild raw odds for older archived weeks |
+| `backfill_raw_odds.py` | Rebuild raw prices, every market, for archived weeks before scraping began (`--season 2025-2026` too) |
+| `build_odds_history.py` | All odds side by side: raw price, chance saved at the time, chance under today's correction -> `inputs/odds_history.csv`; automatic on `--gw` runs, run by hand after an odds-curve change |
 | `build_dc_prior.py` | External DefCon priors |
 | `build_team_ratings.py` | Team ratings |
 

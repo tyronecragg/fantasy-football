@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5,note
+Arsenal vs. Everton,,Arsenal,Everton,4.35,1.17,,,4.35,1.17,,,rebuilt from archive
+Arsenal vs. Everton,,Everton,Arsenal,4.05,1.19,,,4.05,1.19,,,rebuilt from archive
+Brentford vs. Wolves,,Brentford,Wolves,1.44,2.56,5.2,1.12,1.44,2.56,5.2,1.12,rebuilt from archive
+Brentford vs. Wolves,,Wolves,Brentford,2.0,1.72,11.6,1.03,2.0,1.72,11.6,1.03,rebuilt from archive
+Burnley vs. Bournemouth,,Burnley,Bournemouth,2.01,1.71,11.9,1.03,2.01,1.71,11.9,1.03,rebuilt from archive
+Burnley vs. Bournemouth,,Bournemouth,Burnley,1.71,2.01,8.3,1.05,1.71,2.01,8.3,1.05,rebuilt from archive
+Chelsea vs. Newcastle,,Chelsea,Newcastle,1.88,1.82,10.2,1.04,1.88,1.82,10.2,1.04,rebuilt from archive
+Chelsea vs. Newcastle,,Newcastle,Chelsea,2.15,1.62,13.5,1.02,2.15,1.62,13.5,1.02,rebuilt from archive
+Crystal Palace vs. Leeds,,Crystal Palace,Leeds,3.9,1.2,,,3.9,1.2,,,rebuilt from archive
+Crystal Palace vs. Leeds,,Leeds,Crystal Palace,2.13,1.63,13.25,1.02,2.13,1.63,13.25,1.02,rebuilt from archive
+Liverpool vs. Spurs,,Liverpool,Spurs,2.44,1.48,18.25,1.01,2.44,1.48,18.25,1.01,rebuilt from archive
+Liverpool vs. Spurs,,Spurs,Liverpool,3.74,1.22,,,3.74,1.22,,,rebuilt from archive
+Man Utd vs. Aston Villa,,Man Utd,Aston Villa,2.05,1.68,12.25,1.02,2.05,1.68,12.25,1.02,rebuilt from archive
+Man Utd vs. Aston Villa,,Aston Villa,Man Utd,1.97,1.74,11.1,1.03,1.97,1.74,11.1,1.03,rebuilt from archive
+Nott'm Forest vs. Fulham,,Nott'm Forest,Fulham,2.46,1.48,18.0,1.01,2.46,1.48,18.0,1.01,rebuilt from archive
+Nott'm Forest vs. Fulham,,Fulham,Nott'm Forest,1.38,2.78,4.65,1.15,1.38,2.78,4.65,1.15,rebuilt from archive
+Sunderland vs. Brighton,,Sunderland,Brighton,1.76,1.94,8.5,1.05,1.76,1.94,8.5,1.05,rebuilt from archive
+Sunderland vs. Brighton,,Brighton,Sunderland,2.04,1.69,11.7,1.03,2.04,1.69,11.7,1.03,rebuilt from archive
+West Ham vs. Man City,,West Ham,Man City,4.25,1.17,,,4.25,1.17,,,rebuilt from archive
+West Ham vs. Man City,,Man City,West Ham,1.84,1.86,9.5,1.04,1.84,1.86,9.5,1.04,rebuilt from archive

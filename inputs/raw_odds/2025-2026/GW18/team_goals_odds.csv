@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5,note
+Arsenal vs. Brighton,,Arsenal,Brighton,1.42,2.64,5.0,1.13,1.42,2.64,5.0,1.13,rebuilt from archive
+Arsenal vs. Brighton,,Brighton,Arsenal,4.7,1.15,,,4.7,1.15,,,rebuilt from archive
+Brentford vs. Bournemouth,,Brentford,Bournemouth,1.94,1.76,10.9,1.03,1.94,1.76,10.9,1.03,rebuilt from archive
+Brentford vs. Bournemouth,,Bournemouth,Brentford,2.24,1.57,14.5,1.02,2.24,1.57,14.5,1.02,rebuilt from archive
+Burnley vs. Everton,,Burnley,Everton,3.76,1.22,,,3.76,1.22,,,rebuilt from archive
+Burnley vs. Everton,,Everton,Burnley,2.13,1.63,13.25,1.02,2.13,1.63,13.25,1.02,rebuilt from archive
+Chelsea vs. Aston Villa,,Chelsea,Aston Villa,1.74,1.97,8.3,1.05,1.74,1.97,8.3,1.05,rebuilt from archive
+Chelsea vs. Aston Villa,,Aston Villa,Chelsea,2.78,1.38,24.0,1.01,2.78,1.38,24.0,1.01,rebuilt from archive
+Crystal Palace vs. Spurs,,Crystal Palace,Spurs,2.19,1.6,14.25,1.02,2.19,1.6,14.25,1.02,rebuilt from archive
+Crystal Palace vs. Spurs,,Spurs,Crystal Palace,2.92,1.35,27.0,1.01,2.92,1.35,27.0,1.01,rebuilt from archive
+Liverpool vs. Wolves,,Liverpool,Wolves,1.27,3.32,3.6,1.23,1.27,3.32,3.6,1.23,rebuilt from archive
+Liverpool vs. Wolves,,Wolves,Liverpool,5.7,1.1,,,5.7,1.1,,,rebuilt from archive
+Man Utd vs. Newcastle,,Man Utd,Newcastle,1.99,1.73,11.3,1.03,1.99,1.73,11.3,1.03,rebuilt from archive
+Man Utd vs. Newcastle,,Newcastle,Man Utd,1.98,1.73,11.5,1.03,1.98,1.73,11.5,1.03,rebuilt from archive
+Nott'm Forest vs. Man City,,Nott'm Forest,Man City,3.5,1.25,,,3.5,1.25,,,rebuilt from archive
+Nott'm Forest vs. Man City,,Man City,Nott'm Forest,1.52,2.34,6.15,1.09,1.52,2.34,6.15,1.09,rebuilt from archive
+Sunderland vs. Leeds,,Sunderland,Leeds,2.66,1.41,21.0,1.01,2.66,1.41,21.0,1.01,rebuilt from archive
+Sunderland vs. Leeds,,Leeds,Sunderland,2.74,1.39,24.0,1.01,2.74,1.39,24.0,1.01,rebuilt from archive
+West Ham vs. Fulham,,West Ham,Fulham,2.36,1.52,16.75,1.01,2.36,1.52,16.75,1.01,rebuilt from archive
+West Ham vs. Fulham,,Fulham,West Ham,2.2,1.59,15.0,1.02,2.2,1.59,15.0,1.02,rebuilt from archive

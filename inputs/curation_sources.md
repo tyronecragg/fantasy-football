@@ -50,6 +50,19 @@ and it stores **raw beliefs**; the pipeline normalises at consumption time.
   a contested slot, an active fitness game-time decision (manager says "we decide tomorrow"), or
   thin sourcing (e.g. only 2 current XIs exist for the team). With most of an XI declared, clear
   bench players must drop to ~0 so the contested slots keep their intended shares.
+- **Be fair across all teams: a sense check, not a hard rule (2026-12-18, Tyrone).** When new information moves one
+  player (e.g. a flag clears), look at everyone in a similar position too, not just our squad. Compare F1 with the three
+  sites (RotoWire, FFS, FFP) to find outliers, then judge each one on **all** the evidence: press conferences, previews,
+  other predicted XIs, recent team sheets and minutes, who the rival is. That evidence can move a player well away from the
+  levels below; note the reason in the sweep log. Rough starting points only:
+  - all three start him, no doubt: 1.0 if nailed, about .85-.90 if something holds him back (first game back, a real rival).
+    All three agreeing has meant a start 91% of the time.
+  - all three start him but a site rates him only 60-70%: about .65-.80.
+  - the sites disagree: start from how often that pattern has come true (GW3-15): FFS + FFP .71, FFS + RotoWire .68,
+    FFS alone .49, RotoWire + FFP without FFS .49, RotoWire alone .33, FFP alone .30. Then move it for what the manager and previews say.
+  - no site starts him: low, unless other dated evidence says otherwise (about 0.8 starters per team come from here).
+  - be slow to write .80-.90: our players there have started 81%, not 87%.
+  - the one firm limit (already enforced by `tools/lineups.py`): F1 never above his FPL flag.
 - **F2-F8 move off F1 ONLY for a NAMED reason — no generic time-decay.** The pipeline already
   discounts the future (the optimiser weights fixtures by ownership × reliability, ~1.0 / 0.85 / 0.7 …), so tapering a nailed
   starter "because the future is uncertain" double-counts it. A player expected to start
@@ -68,6 +81,22 @@ and it stores **raw beliefs**; the pipeline normalises at consumption time.
   (fetchable, dated per update — our standing return-date checker; PremierInjuries is 403-blocked).
   "No return date listed" = keep the ramp at ~0 until F4+ tokens. Caught in Aug 2026: Conor Bradley
   got an F3 ramp from a season preview while the table said knee, out to 1 Jan 2027.
+- **Returning players: write down the whole picture (2026-12-19, Tyrone).** For every player who is
+  injured, doubtful, or fit again but unused, log in the sweep doc: the injury; last match and starts
+  before it; FPL flag and date; SportsGambler date; the manager's words with date; training stage (out /
+  individual / with the team / on the bench / minutes played); expected first match back; first likely
+  start; steady-state level; who loses the minutes. Say so when the dates disagree.
+  - **Later weeks are a weighted average of the outcomes**, not the cautious case: starts the next match /
+    comes on / misses it, each with its own F2-F8 row, weighted by how likely each is. If one good outcome
+    would nearly double the later weeks, they were set too low.
+  - **This replaces the flat hold-low rule (2026-11-10) only for players with a named, near return**
+    (training with the team, or the manager expects them). Fit but ignored for weeks with no such news:
+    still hold low until they play.
+  - **Nothing before the earliest credible return date.** With no FPL date, use the SportsGambler date and
+    keep the first match back low. A setback moves the whole ramp.
+  - **Steady state = the start rate before the injury**, less any rival who has since taken the place.
+  - **After each match,** swap the average for the outcome that happened, and re-check every returnee.
+  - **Single-week dips are a bug:** check the F2-F8 row for a dip with no named reason (rescaling causes them).
 - **Coin-flips stay splits.** Where two players genuinely contest one slot and the sources are split,
   keep `F1` as a **calibrated split** (e.g. 0.55 / 0.45) — do **not** force it to 0/1. Confirmed XIs
   never arrive before the deadline (see "Confirmed XIs are NEVER available before the deadline"
@@ -92,6 +121,10 @@ and it stores **raw beliefs**; the pipeline normalises at consumption time.
 ---
 
 ## Tier 1 — Base panel (predicted XIs, all 20 teams, every week)
+
+> 📊 **Start every sweep with the scores:** run `env/Scripts/python tools/source_history.py --trust`. After GW15: FFS 87.6%,
+> ours 87.4%, RotoWire 85.7% (81.5% over the last three weeks), FFP 84.5%. **When sites split, lean FFS.** Hardest clubs to call:
+> Spurs, Man Utd, Man City, Chelsea, Hull, Villa. Full tables: [`SOURCE_ACCURACY_CAPTURE.md`](../docs/SOURCE_ACCURACY_CAPTURE.md).
 
 Cross-reference these four. Where they agree → high confidence. Where they split → that's
 your judgement call, and the trigger to escalate to Tier 3.

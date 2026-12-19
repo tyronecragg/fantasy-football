@@ -1,12 +1,32 @@
 {
-  "goalscorer_odds_reconstructed.csv": {
+  "goalscorer_odds.csv": {
     "state": "reconstructed",
     "source": "tools/backfill_raw_odds.py",
-    "detail": "inverted archived F1 Score 1+ (margin 1.05, week's curve); 394 of 394 landed on a 2-decimal price"
+    "detail": "not scraped that week (rebuilt from archive); 394 rows of 394 archived chances are an exact 2-decimal price"
   },
-  "assist_odds_reconstructed.csv": {
+  "assist_odds.csv": {
     "state": "reconstructed",
     "source": "tools/backfill_raw_odds.py",
-    "detail": "inverted archived F1 Assist (margin 1.05, week's curve); 309 of 309 landed on a 2-decimal price"
+    "detail": "not scraped that week (rebuilt from archive); 309 rows of 309 archived chances are an exact 2-decimal price"
+  },
+  "booking_odds.csv": {
+    "state": "reconstructed",
+    "source": "tools/backfill_raw_odds.py",
+    "detail": "not scraped that week (rebuilt from archive); 656 rows of 656 archived chances are an exact 2-decimal price"
+  },
+  "win_draw_win_odds.csv": {
+    "state": "reconstructed",
+    "source": "tools/backfill_raw_odds.py",
+    "detail": "not scraped that week (from fixture history); 10 rows"
+  },
+  "clean_sheet_odds.csv": {
+    "state": "reconstructed",
+    "source": "tools/backfill_raw_odds.py",
+    "detail": "not scraped that week (from fixture history); 20 rows"
+  },
+  "team_goals_odds.csv": {
+    "state": "reconstructed",
+    "source": "tools/backfill_raw_odds.py",
+    "detail": "not scraped that week (rebuilt from archive); 20 rows"
   }
 }

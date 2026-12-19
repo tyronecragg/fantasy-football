@@ -77,45 +77,57 @@ class Server:
         gws = pd.to_numeric(a["Gameweek"], errors="coerce")
         self.weeks = int(gws[gws < gameweek].nunique())
 
-    def predict_horizon(self, m, k):
-        """dict {stat: Series aligned to m.index} of model predictions for fixture F{k}."""
+    def predict_horizon(self, m, k, stats=None):
+        """dict {stat: Series aligned to m.index} of model predictions for fixture F{k}. `stats`
+        limits it to the stats the caller will use (default: every deployed model)."""
         name = m["Player Name"]
         out = {}
-        for s, model in self.models.items():
-            df = pd.DataFrame(index=m.index)
+        models = {s: mod for s, mod in self.models.items() if stats is None or s in stats}
+        if not models:
+            return out
+        # inputs shared by every stat: built once per call (2026-12-17; were rebuilt per stat)
+        base = pd.DataFrame(index=m.index)
+        for w in self.windows:
+            base[f"form_win{w}"] = name.map(self._win[f"mean{w}"]).values
+            base[f"form_loss{w}"] = name.map(self._loss[f"mean{w}"]).values
+        base["own_title"], base["own_releg"], base["own_top6"] = m["Title"].values, m["Relegation"].values, m["Top 6"].values
+        base["opp_title"] = pd.to_numeric(m[f"F{k} Opponent Title"], errors="coerce").values
+        base["opp_releg"] = pd.to_numeric(m[f"F{k} Opponent Relegation"], errors="coerce").values
+        base["opp_top6"] = pd.to_numeric(m[f"F{k} Opponent Top 6"], errors="coerce").values
+        base["position"] = m["Position"].values
+        base["venue"] = m[f"F{k} Venue"].values
+        base["horizon"] = k - 1                                      # F{k} predicts M+(k-1)
+        rating_cols = None
+        for s, model in models.items():
+            df = base.copy()
             df["persistence"] = pd.to_numeric(m[self.STATS[s]], errors="coerce").values
             for w in self.windows:
                 df[f"form{w}"] = name.map(self._form[s][f"mean{w}"]).values
                 df[f"form_n{w}"] = name.map(self._form[s][f"count{w}"]).values
-                df[f"form_win{w}"] = name.map(self._win[f"mean{w}"]).values
-                df[f"form_loss{w}"] = name.map(self._loss[f"mean{w}"]).values
-            df["own_title"], df["own_releg"], df["own_top6"] = m["Title"].values, m["Relegation"].values, m["Top 6"].values
-            df["opp_title"] = pd.to_numeric(m[f"F{k} Opponent Title"], errors="coerce").values
-            df["opp_releg"] = pd.to_numeric(m[f"F{k} Opponent Relegation"], errors="coerce").values
-            df["opp_top6"] = pd.to_numeric(m[f"F{k} Opponent Top 6"], errors="coerce").values
-            df["position"] = m["Position"].values
-            df["venue"] = m[f"F{k} Venue"].values
-            df["horizon"] = k - 1                                    # F{k} predicts M+(k-1)
             df = self.add_diffs(df)                                  # title_diff.../strength_diff/momentum
             feats = self._feats.get(s, self.FEATURES)
             if "rating_win" in feats:
                 # the rolling rating's win / opponent-win for the F{k} fixture (fpl_pipeline/rating.py)
                 # - the identical call the training builder makes (rating_backtest.rating_win_fn)
-                if self.rating is not None:
-                    rw, ro = self.rating.win_probs(m["Team"], m[f"F{k} Opponent"],
-                                                   m[f"F{k} Venue"] == "H", k - 1)
-                    df["rating_win"], df["rating_opp"] = rw.values, ro.values
-                    if "rating_xg_for" in feats:
+                if rating_cols is None:
+                    rating_cols = {}
+                    if self.rating is not None:
+                        rw, ro = self.rating.win_probs(m["Team"], m[f"F{k} Opponent"],
+                                                       m[f"F{k} Venue"] == "H", k - 1)
+                        rating_cols["rating_win"], rating_cols["rating_opp"] = rw.values, ro.values
                         xf, xa = self.rating.expected_goals(m["Team"], m[f"F{k} Opponent"],
                                                             m[f"F{k} Venue"] == "H", k - 1)
-                        df["rating_xg_for"], df["rating_xg_against"] = xf.values, xa.values
-                else:                                            # no rating: the master's Lasso fallback
-                    wc = f"F{k} Win" if f"F{k} Win" in m else f"F{k} Win Pred"
-                    oc = f"F{k} Opponent Win" if f"F{k} Opponent Win" in m else f"F{k} Opponent Win Pred"
-                    df["rating_win"] = pd.to_numeric(m[wc], errors="coerce").values
-                    df["rating_opp"] = pd.to_numeric(m[oc], errors="coerce").values
-                    if "rating_xg_for" in feats:
-                        df["rating_xg_for"] = df["rating_xg_against"] = np.nan
+                        rating_cols["rating_xg_for"], rating_cols["rating_xg_against"] = xf.values, xa.values
+                    else:                                        # no rating: the master's Lasso fallback
+                        wc = f"F{k} Win" if f"F{k} Win" in m else f"F{k} Win Pred"
+                        oc = f"F{k} Opponent Win" if f"F{k} Opponent Win" in m else f"F{k} Opponent Win Pred"
+                        rating_cols["rating_win"] = pd.to_numeric(m[wc], errors="coerce").values
+                        rating_cols["rating_opp"] = pd.to_numeric(m[oc], errors="coerce").values
+                        rating_cols["rating_xg_for"] = rating_cols["rating_xg_against"] = np.nan
+                df["rating_win"], df["rating_opp"] = rating_cols["rating_win"], rating_cols["rating_opp"]
+                if "rating_xg_for" in feats:
+                    df["rating_xg_for"] = rating_cols["rating_xg_for"]
+                    df["rating_xg_against"] = rating_cols["rating_xg_against"]
             if "predicted" in feats:
                 # the pipeline's F{k} baseline (factor x baseline(win_pred)) is exactly the training
                 # `predicted`; read it BEFORE this override replaces it (players.py sets it just above)

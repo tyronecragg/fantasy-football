@@ -211,6 +211,11 @@ def _run(gameweek, archive_mode="none", force_archive=False):
                     rating=rating_raw)
             history.update_player_history(archive_master, gameweek, withhold=withheld)
             history.refresh_fallback_factors(archive_master, withhold=withheld)
+            from . import odds_history          # analysis table only: nothing in the projections reads it
+            try:
+                print(f"  odds history: {len(odds_history.refresh())} rows (raw / saved / corrected) -> inputs/odds_history.csv")
+            except Exception as e:
+                print(f"  !! odds history not refreshed ({e}) - run tools/build_odds_history.py")
     elif gameweek:
         print(f"Archives NOT updated for GW{gameweek} (see guard message above)")
     else:

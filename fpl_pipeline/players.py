@@ -429,6 +429,10 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
     def xp_block(prefix, start, stats):
         if improved and "yellow" in stats:          # booking-odds calibration (config.YELLOW_CALIBRATION)
             stats = {**stats, "yellow": stats["yellow"] * config.YELLOW_CALIBRATION}
+        if improved and "score1" in stats:          # midfielder goal trim (config.MID_GOAL_TRIM), points only
+            trim = model.mid_goal_trim(pos, stats["score1"])
+            stats = {**stats, **{k: stats[k] * trim for k in ("score1", "score2", "score3", "score_tail")
+                                 if k in stats}}
         pre = model.xp_pre(pos, start, stats,
                            concede_points=model.CONCEDE_POINTS_FPL if improved
                            else model.CONCEDE_POINTS_WORKBOOK)
@@ -543,7 +547,7 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
         saved = {s: m[f"{prefix} {lab}"].copy() for s, (lab, _) in stacks.items()}
         for s, (lab, _) in stacks.items():
             m[f"{prefix} {lab}"] = raw_cols[s]                # raw baseline -> the model's `predicted`
-        preds = server.predict_horizon(m, k)
+        preds = server.predict_horizon(m, k, stats=stacks)
         for s, (lab, wgt) in stacks.items():
             col = f"{prefix} {lab}"
             blend = raw_cols[s].clip(0.0, 1.0)
@@ -560,7 +564,7 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
     # F2 projection model (horizon 1): fills the factor x baseline FALLBACK for the deployed
     # defensive markets where F2 has no real odds (real Betway odds are always kept). saves3 has no
     # F2 market at all, so it is model-driven whenever the server is active.
-    preds2 = server.predict_horizon(m, 2) if server is not None else None
+    preds2 = server.predict_horizon(m, 2, stats=config.PROJECTION_MODEL_STATS) if server is not None else None
     m["F2 Clean Sheet"] = vlookup(team, mkts["f2_clean_sheet"], "team", "prob")
     m["F2 Concede 2+ Goals"] = vlookup(team, mkts["f2_concede"], "team", "prob2")
     m["F2 Concede 4+ Goals"] = vlookup(team, mkts["f2_concede"], "team", "prob4")
@@ -660,7 +664,7 @@ def build(roster, season, teamview, mkts, lineups, fallback, dc_stats, dc_params
         m[f"{p} 3+ Saves"] = m["F1 3+ Saves Factor"] * model.baseline("saves3", w, ow, pos, home)
         m[f"{p} 6+ Saves"] = m["F1 6+ Saves Factor"] * model.baseline("saves6", w, ow, pos, home)
         if server is not None:                         # model overrides factor x baseline (F3-F8)
-            preds = server.predict_horizon(m, k)       # w*model + (1-w)*raw (config.DEFENSIVE_MODEL_WEIGHT)
+            preds = server.predict_horizon(m, k, stats=config.PROJECTION_MODEL_STATS)   # w*model + (1-w)*raw (config.DEFENSIVE_MODEL_WEIGHT)
             for _stat, _label in config.PROJECTION_MODEL_STATS.items():
                 _w = config.DEFENSIVE_MODEL_WEIGHT.get(_stat, 1.0) if improved else 1.0
                 _raw = m[f"{p} {_label}"].clip(0.0, 1.0)

@@ -10,6 +10,7 @@ EARNED by measurement, not assumed (see inputs/curation_sources.md "Earning trus
     env/Scripts/python tools/source_history.py --seed-ours --gw N         # freeze our curated XI (top-11 F1)
     env/Scripts/python tools/source_history.py --capture-csv F.csv --gw N # freeze external sources from a CSV
     env/Scripts/python tools/source_history.py --score --gw N             # score frozen sources vs actual
+    env/Scripts/python tools/source_history.py --trust                    # whole season: who to trust, and when
 
 External sources (RotoWire, All About FPL, the deadline sweep) are frozen with --capture-csv from a
 Source,Team,Player file (one row per predicted starter) — the turnkey weekly path. Names are resolved
@@ -291,15 +292,72 @@ def score(season, gw):
               "(capture at the deadline — see docs/SOURCE_ACCURACY_CAPTURE.md)")
 
 
+def _scored(season):
+    """Every frozen pick for the played gameweeks, with hit = did he start."""
+    h = pd.read_csv(HIST)
+    h = h[h.Season.astype(str) == str(season)].copy()
+    parts = []
+    for gw, g in h.groupby("Gameweek"):
+        actual = {_norm(t): v for t, v in
+                  _actual_xis(os.path.join(config.FPL_DATA_DIR, "By Gameweek", f"GW{gw}")).items()}
+        if len(actual) == 20:                                  # skip a gameweek that is unplayed or part-played
+            parts.append(g.assign(hit=[_norm(p) in actual.get(_norm(t), ()) for t, p in zip(g.Team, g.Player)]))
+    if not parts:
+        raise SystemExit(f"no played gameweeks with frozen sources for {season}")
+    return pd.concat(parts, ignore_index=True)
+
+
+def trust(season, recent=3):
+    """Season-long source trust: hit rates, head-to-heads, agreement patterns and per-club rates."""
+    d = _scored(season)
+    d["Source"] = d.Source.replace({"FantasyFootballPundit": "FFP"})
+    main_ = [s for s in ("Curated", "FFS", "RotoWire", "FFP") if s in set(d.Source)]
+    d = d[d.Source.isin(main_)]
+    weeks = sorted(d.Gameweek.unique())
+    pct = lambda x: (x * 100).round(1)                         # noqa: E731
+
+    t = pct(d.pivot_table(index="Source", columns="Gameweek", values="hit").reindex(main_))
+    t["Season"] = pct(d.groupby("Source").hit.mean())
+    t[f"Last {recent}"] = pct(d[d.Gameweek.isin(weeks[-recent:])].groupby("Source").hit.mean())
+    print(f"\nSOURCE TRUST - {season}, GW{weeks[0]}-{weeks[-1]} (% of predicted starters who started)\n{t.to_string()}")
+
+    w = d.pivot_table(index="Gameweek", columns="Source", values="hit", aggfunc="sum")
+    print("\nHead to head (weeks won-drawn-lost, same weeks only)")
+    for i, a in enumerate(main_):
+        for b in main_[i + 1:]:
+            x = w[[a, b]].dropna()
+            diff = x[a] - x[b]
+            print(f"  {a} v {b}: {(diff > 0).sum()}-{(diff == 0).sum()}-{(diff < 0).sum()}"
+                  f"  ({x[a].mean() / 2.2:.1f} v {x[b].mean() / 2.2:.1f})")
+
+    ext = [s for s in main_ if s != "Curated"]
+    full = d[d.Source.isin(ext)].groupby("Gameweek").Source.nunique()
+    e = d[d.Source.isin(ext) & d.Gameweek.isin(full[full == len(ext)].index)]
+    who = e.groupby(["Gameweek", "Team", "Player"]).agg(
+        hit=("hit", "first"), picked=("Source", lambda s: " + ".join(x for x in ext if x in set(s))))
+    g = who.groupby("picked").hit.agg(started="mean", picks="size")
+    g[f"last {recent}"] = who[who.index.get_level_values(0).isin(weeks[-recent:])].groupby("picked").hit.mean()
+    g["started"], g[f"last {recent}"] = pct(g.started), pct(g[f"last {recent}"])
+    print("\nHow often a player started, by which external sites picked him")
+    print(g.sort_values("started", ascending=False).to_string())
+
+    c = pct(d[d.Gameweek.isin(weeks[-7:])].pivot_table(index="Team", columns="Source", values="hit")[main_])
+    c["avg"] = c.mean(axis=1).round(1)
+    print(f"\nBy club, GW{weeks[-7:][0]}-{weeks[-1]} (hardest to call first)\n{c.sort_values('avg').to_string()}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gw", type=int, required=True)
+    ap.add_argument("--gw", type=int, help="gameweek (needed for everything except --trust)")
     ap.add_argument("--season", default=config.SEASON)
     ap.add_argument("--seed-ffs", action="store_true")
     ap.add_argument("--seed-ours", action="store_true")
     ap.add_argument("--capture-csv", metavar="PATH", help="freeze external sources from a Source,Team,Player CSV")
     ap.add_argument("--score", action="store_true")
+    ap.add_argument("--trust", action="store_true", help="season-long summary of which source to trust")
     a = ap.parse_args()
+    if a.gw is None and (a.seed_ffs or a.seed_ours or a.capture_csv or a.score):
+        ap.error("--gw is required")
     if a.seed_ffs:
         seed_ffs(a.season, a.gw)
     if a.seed_ours:
@@ -308,8 +366,10 @@ def main():
         capture_csv(a.season, a.gw, a.capture_csv)
     if a.score:
         score(a.season, a.gw)
-    if not (a.seed_ffs or a.seed_ours or a.capture_csv or a.score):
-        ap.error("nothing to do — pass --seed-ffs / --seed-ours / --capture-csv / --score")
+    if a.trust:
+        trust(a.season)
+    if not (a.seed_ffs or a.seed_ours or a.capture_csv or a.score or a.trust):
+        ap.error("nothing to do — pass --seed-ffs / --seed-ours / --capture-csv / --score / --trust")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5,note
+Arsenal vs. Leeds,,Arsenal,Leeds,1.49,2.33,,,1.49,2.33,,,rebuilt from archive
+Arsenal vs. Leeds,,Leeds,Arsenal,4.4,1.15,,,4.4,1.15,,,rebuilt from archive
+Aston Villa vs. Brentford,,Aston Villa,Brentford,2.05,1.64,,,2.05,1.64,,,rebuilt from archive
+Aston Villa vs. Brentford,,Brentford,Aston Villa,1.97,1.69,,,1.97,1.69,,,rebuilt from archive
+Chelsea vs. Bournemouth,,Chelsea,Bournemouth,1.47,2.39,,,1.47,2.39,,,rebuilt from archive
+Chelsea vs. Bournemouth,,Bournemouth,Chelsea,2.48,1.44,,,2.48,1.44,,,rebuilt from archive
+Ipswich Town vs. Fulham,,Ipswich Town,Fulham,2.15,1.57,,,2.15,1.57,,,rebuilt from archive
+Ipswich Town vs. Fulham,,Fulham,Ipswich Town,2.01,1.66,,,2.01,1.66,,,rebuilt from archive
+Sunderland vs. Brighton,,Sunderland,Brighton,2.35,1.48,,,2.35,1.48,,,rebuilt from archive
+Sunderland vs. Brighton,,Brighton,Sunderland,1.94,1.71,,,1.94,1.71,,,rebuilt from archive
+Man Utd vs. Spurs,,Man Utd,Spurs,1.5,2.3,,,1.5,2.3,,,rebuilt from archive
+Man Utd vs. Spurs,,Spurs,Man Utd,2.48,1.44,,,2.48,1.44,,,rebuilt from archive
+Crystal Palace vs. Nott'm Forest,,Crystal Palace,Nott'm Forest,2.29,1.51,,,2.29,1.51,,,rebuilt from archive
+Crystal Palace vs. Nott'm Forest,,Nott'm Forest,Crystal Palace,2.24,1.53,,,2.24,1.53,,,rebuilt from archive
+Hull City vs. Everton,,Hull City,Everton,2.8,1.35,,,2.8,1.35,,,rebuilt from archive
+Hull City vs. Everton,,Everton,Hull City,2.03,1.64,,,2.03,1.64,,,rebuilt from archive
+Liverpool vs. Man City,,Liverpool,Man City,2.07,1.62,,,2.07,1.62,,,rebuilt from archive
+Liverpool vs. Man City,,Man City,Liverpool,1.75,1.89,,,1.75,1.89,,,rebuilt from archive
+Coventry City vs. Newcastle,,Coventry City,Newcastle,2.33,1.49,,,2.33,1.49,,,rebuilt from archive
+Coventry City vs. Newcastle,,Newcastle,Coventry City,1.78,1.86,,,1.78,1.86,,,rebuilt from archive

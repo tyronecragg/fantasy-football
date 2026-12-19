@@ -404,9 +404,9 @@ def main():
                          "- for a missed week after the window has already rolled on")
     ap.add_argument("--radar", action="store_true",
                     help="also print the forward F1..F8 chip radar (each fixture as a full-weight one-off)")
-    ap.add_argument("--min-f1-gain", type=float, default=0.5,
+    ap.add_argument("--min-f1-gain", type=float, default=0.1,
                     help="baseline keeps its free transfer only if the F1 XI (incl captain) improves by "
-                         ">= this, else holds (default 0.5; 0 = always transfer, old behaviour)")
+                         ">= this, else holds (default 0.1, same as the optimiser's min_f1_gain; 0 = always transfer, old behaviour)")
     ap.add_argument("--min-total-gain", type=float, default=1.0,
                     help="baseline keeps its free transfer only if the weighted optimiser-horizon total (incl "
                          "bench) improves by >= this (default 1.0; 0 = always transfer)")

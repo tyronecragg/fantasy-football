@@ -48,32 +48,53 @@ a provisional/empty XI, which rots the ledger. So: compile at the deadline, not 
 ## After the GW plays
 ```
 env/Scripts/python tools/source_history.py --score --gw <N>
+env/Scripts/python tools/source_history.py --trust        # season summary: start every sweep with this
 ```
 Prints each source's hit rate (of the 11 it predicted per team, how many actually started). The scorer
 derives actual starters from `player_gameweek_stats.csv` `starts==1` (the current FPL-Core-Insights
 dumps ship no `lineups.csv`).
 
-## How much to trust each source (after GW12, 2026-11-30)
-Season hit rates (GW1–12, scored weeks only):
+## How much to trust each source (after GW15, 2026-12-19)
+Refresh any time with `env/Scripts/python tools/source_history.py --trust` (prints all of this from the latest data).
 
-| Source | GW1 | GW2 | GW3 | GW4 | GW5 | GW6 | GW7 | GW8 | GW9 | GW10 | GW11 | GW12 | Season |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Curated | 88.6 | 87.7 | 90.9 | – | 90.9 | 85.9 | 85.9 | 86.4 | 88.6 | 90.5 | 85.9 | 83.2 | 87.7 |
-| FFS | 89.5 | 90.0 | 90.5 | 89.1 | 90.5 | 84.5 | 84.1 | 87.7 | 90.0 | 87.3 | 85.0 | 85.9 | 87.8 |
-| RotoWire | – | – | 89.1 | 88.2 | 90.0 | 84.1 | 84.5 | 85.0 | 89.5 | 89.1 | 85.5 | 84.5 | 87.0 |
-| FFP | – | 85.5 | 89.1 | – | – | 85.9 | 82.7 | 81.8 | 85.9 | 90.0 | 82.3 | 80.0 | 84.8 |
+Hit rates = % of predicted starters who started:
 
-- **Head to head (weeks both captured):** Curated = FFS (87.7 v 87.7, 6–5 in weeks). Curated beat RotoWire 7–2
-  and FFP 8–0–1. FFS beat RotoWire 7–3 and FFP 7–2. One point ≈ 2 players a week across 220.
-- **Agreement (GW3–12):** FFS + RotoWire both → 90% start (2,040 picks). When they split, FFS's pick 53%,
-  RotoWire's 46% (160 each) — closer than at GW8 (55/41). With FFP: all three 91%; FFS + RotoWire but not FFP
-  71%; FFS + FFP 66%; RotoWire + FFP 53%; one of three 33% — a lone FFP pick only **21%** (94), lone FFS 43%,
-  lone RotoWire 39%.
-- **Use:** FFS and RotoWire agree → ~0.9. Split → lean FFS only slightly (~0.53/0.47). FFP stays as a
-  tie-breaker (it moves a split ~10 pts toward the side it backs) but never on its own: a lone FFP pick ≈ 0.2.
-  FFP is consistently bottom (84.8), so it stays a cross-check, not a main source. Re-check ~GW19.
+| Source | GW1 | GW2 | GW3 | GW4 | GW5 | GW6 | GW7 | GW8 | GW9 | GW10 | GW11 | GW12 | GW13 | GW14 | GW15 | Season | Last 3 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| FFS | 89.5 | 90.0 | 90.5 | 89.1 | 90.5 | 84.5 | 84.1 | 87.7 | 90.0 | 87.3 | 85.0 | 85.9 | 83.6 | 85.9 | 90.0 | **87.6** | 86.5 |
+| Curated (ours) | 88.6 | 87.7 | 90.9 | – | 90.9 | 85.9 | 85.9 | 86.4 | 88.6 | 90.5 | 85.9 | 83.2 | 85.0 | 85.0 | 89.5 | **87.4** | 86.5 |
+| RotoWire | – | – | 89.1 | 88.2 | 90.0 | 84.1 | 84.5 | 85.0 | 89.5 | 89.1 | 85.5 | 84.5 | 78.6 | 79.5 | 86.4 | **85.7** | 81.5 |
+| FFP | – | 85.5 | 89.1 | – | – | 85.9 | 82.7 | 81.8 | 85.9 | 90.0 | 82.3 | 80.0 | 80.9 | 84.5 | 85.0 | **84.5** | 83.5 |
+
+- **Head to head (weeks won-drawn-lost):** Curated v FFS 7-0-7; Curated v RotoWire 10-0-2; Curated v FFP 11-1-0;
+  FFS v RotoWire 10-0-3; FFS v FFP 10-0-2; RotoWire v FFP 6-1-4.
+- **How often a player started, by which sites picked him (11 weeks with all three captured):**
+
+  | Picked by | Started | Picks |
+  |---|---|---|
+  | all three | 91% | 2,034 |
+  | FFS + FFP | 71% | 111 |
+  | FFS + RotoWire | 68% | 157 |
+  | FFS only | 49% | 118 |
+  | RotoWire + FFP, not FFS | 49% | 127 |
+  | RotoWire only | 33% | 102 |
+  | FFP only | 30% | 148 |
+
+  About 0.8 starters per team per week are picked by none of the three. When FFS and RotoWire split (GW3-15, FFP ignored),
+  FFS's player starts 59% and RotoWire's 42% (253 each); it was 53/46 after GW12.
+- **Hardest clubs to call (GW9-15, average of all four):** Spurs 75, Man Utd 79, Man City 81, Chelsea 82, Hull and Villa 83.
+  Easiest: Bournemouth 95, Sunderland 93, Liverpool 91. Spend the research time on the first group (about 77 picks per club
+  per source, so treat a few points' difference as noise).
+- **Do our own percentages come true? (GW1-15, start chances saved in the archive)** Yes from 20% to 80%: 36% -> 36%, 46% -> 46%, 56% -> 54%,
+  66% -> 72%, 76% -> 77%. The ends lean: 1-10% players (avg 6%) start 13%, 80-90% players (avg 87%) start **81%**,
+  and our 100%s start 94% (deliberate: 100% means "selected", see `curation_sources.md`).
+- **Use:** lean on **FFS** when sites split (it alone is worth as much as RotoWire and FFP together). RotoWire has slipped
+  to a cross-check (81.5 over the last three weeks); FFP is still never enough on its own. These are starting points: press
+  conferences and previews move them. Re-check ~GW19.
 
 ## History
+- **After GW12 (2026-11-30):** FFS 87.8, Curated 87.7, RotoWire 87.0, FFP 84.8; FFS/RotoWire splits went 53/46.
+- **GW13-15 scored (2026-12-19):** Curated 85.0 / 85.0 / 89.5, FFS 83.6 / 85.9 / 90.0, RotoWire 78.6 / 79.5 / 86.4, FFP 80.9 / 84.5 / 85.0.
 - **GW3 scored** (from the ledger): Curated 90.9%, FFS 90.5%, RotoWire 89.1%, FFP 89.1%.
 - **GW1** scored (2026-09-03): FFS 89.5%, Curated 88.6%, All About FPL 85.9%.
 - **GW2** scored (2026-09-03, FFS + FFP captured retroactively off their still-live GW2 pages):

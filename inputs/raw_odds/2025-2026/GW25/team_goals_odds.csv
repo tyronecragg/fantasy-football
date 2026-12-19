@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5,note
+Aston Villa vs. Leeds,,Aston Villa,Leeds,1.48,2.44,,,1.48,2.44,,,rebuilt from archive
+Aston Villa vs. Leeds,,Leeds,Aston Villa,2.93,1.34,27.0,1.01,2.93,1.34,27.0,1.01,rebuilt from archive
+Brentford vs. Brighton,,Brentford,Brighton,1.89,1.81,10.0,1.03,1.89,1.81,10.0,1.03,rebuilt from archive
+Brentford vs. Brighton,,Brighton,Brentford,1.74,1.97,,,1.74,1.97,,,rebuilt from archive
+Chelsea vs. Burnley,,Chelsea,Burnley,1.65,2.1,7.5,1.06,1.65,2.1,7.5,1.06,rebuilt from archive
+Chelsea vs. Burnley,,Burnley,Chelsea,3.52,1.24,,,3.52,1.24,,,rebuilt from archive
+Crystal Palace vs. Wolves,,Crystal Palace,Wolves,1.79,1.91,8.7,1.05,1.79,1.91,8.7,1.05,rebuilt from archive
+Crystal Palace vs. Wolves,,Wolves,Crystal Palace,4.8,1.14,,,4.8,1.14,,,rebuilt from archive
+Everton vs. Man Utd,,Everton,Man Utd,2.55,1.45,19.75,1.01,2.55,1.45,19.75,1.01,rebuilt from archive
+Everton vs. Man Utd,,Man Utd,Everton,2.42,1.49,18.5,1.01,2.42,1.49,18.5,1.01,rebuilt from archive
+Man City vs. Newcastle,,Man City,Newcastle,2.3,1.54,15.5,1.02,2.3,1.54,15.5,1.02,rebuilt from archive
+Man City vs. Newcastle,,Newcastle,Man City,4.3,1.17,,,4.3,1.17,,,rebuilt from archive
+Nott'm Forest vs. Liverpool,,Nott'm Forest,Liverpool,3.42,1.26,,,3.42,1.26,,,rebuilt from archive
+Nott'm Forest vs. Liverpool,,Liverpool,Nott'm Forest,3.92,1.2,,,3.92,1.2,,,rebuilt from archive
+Spurs vs. Arsenal,,Spurs,Arsenal,3.72,1.22,,,3.72,1.22,,,rebuilt from archive
+Spurs vs. Arsenal,,Arsenal,Spurs,1.83,1.87,9.4,1.04,1.83,1.87,9.4,1.04,rebuilt from archive
+Sunderland vs. Fulham,,Sunderland,Fulham,1.32,3.04,4.1,1.19,1.32,3.04,4.1,1.19,rebuilt from archive
+Sunderland vs. Fulham,,Fulham,Sunderland,1.76,1.94,8.6,1.05,1.76,1.94,8.6,1.05,rebuilt from archive
+West Ham vs. Bournemouth,,West Ham,Bournemouth,2.2,1.59,14.25,1.02,2.2,1.59,14.25,1.02,rebuilt from archive
+West Ham vs. Bournemouth,,Bournemouth,West Ham,1.49,2.43,5.9,1.09,1.49,2.43,5.9,1.09,rebuilt from archive

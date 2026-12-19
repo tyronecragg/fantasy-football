@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5,note
+Aston Villa vs. Man Utd,,Aston Villa,Man Utd,1.8,1.9,9.2,1.04,1.8,1.9,9.2,1.04,rebuilt from archive
+Aston Villa vs. Man Utd,,Man Utd,Aston Villa,2.39,1.5,17.0,1.01,2.39,1.5,17.0,1.01,rebuilt from archive
+Bournemouth vs. Burnley,,Bournemouth,Burnley,1.49,2.42,5.65,1.1,1.49,2.42,5.65,1.1,rebuilt from archive
+Bournemouth vs. Burnley,,Burnley,Bournemouth,3.76,1.22,,,3.76,1.22,,,rebuilt from archive
+Brighton vs. Sunderland,,Brighton,Sunderland,1.69,2.03,7.7,1.06,1.69,2.03,7.7,1.06,rebuilt from archive
+Brighton vs. Sunderland,,Sunderland,Brighton,3.7,1.22,,,3.7,1.22,,,rebuilt from archive
+Everton vs. Arsenal,,Everton,Arsenal,5.0,1.13,,,5.0,1.13,,,rebuilt from archive
+Everton vs. Arsenal,,Arsenal,Everton,1.74,1.98,8.3,1.05,1.74,1.98,8.3,1.05,rebuilt from archive
+Fulham vs. Nott'm Forest,,Fulham,Nott'm Forest,2.39,1.5,17.25,1.01,2.39,1.5,17.25,1.01,rebuilt from archive
+Fulham vs. Nott'm Forest,,Nott'm Forest,Fulham,2.65,1.41,22.0,1.01,2.65,1.41,22.0,1.01,rebuilt from archive
+Leeds vs. Crystal Palace,,Leeds,Crystal Palace,2.68,1.41,22.0,1.01,2.68,1.41,22.0,1.01,rebuilt from archive
+Leeds vs. Crystal Palace,,Crystal Palace,Leeds,2.6,1.43,20.5,1.01,2.6,1.43,20.5,1.01,rebuilt from archive
+Man City vs. West Ham,,Man City,West Ham,1.18,4.15,2.9,1.35,1.18,4.15,2.9,1.35,rebuilt from archive
+Man City vs. West Ham,,West Ham,Man City,4.8,1.14,,,4.8,1.14,,,rebuilt from archive
+Newcastle vs. Chelsea,,Newcastle,Chelsea,2.15,1.62,13.25,1.02,2.15,1.62,13.25,1.02,rebuilt from archive
+Newcastle vs. Chelsea,,Chelsea,Newcastle,2.04,1.69,12.25,1.02,2.04,1.69,12.25,1.02,rebuilt from archive
+Spurs vs. Liverpool,,Spurs,Liverpool,2.55,1.45,20.5,1.01,2.55,1.45,20.5,1.01,rebuilt from archive
+Spurs vs. Liverpool,,Liverpool,Spurs,1.78,1.92,8.8,1.04,1.78,1.92,8.8,1.04,rebuilt from archive
+Wolves vs. Brentford,,Wolves,Brentford,2.99,1.33,29.0,1.01,2.99,1.33,29.0,1.01,rebuilt from archive
+Wolves vs. Brentford,,Brentford,Wolves,2.08,1.67,12.5,1.02,2.08,1.67,12.5,1.02,rebuilt from archive

@@ -316,7 +316,7 @@ def split_teams(label):
 GROUPS = ("Player", "Goals", "Team", "Main")   # the ones carrying FPL-relevant markets
 
 
-def markets_for(event_id, take=250, groups=GROUPS, delay=0.6):
+def markets_for(event_id, take=250, groups=GROUPS, delay=0.5):
     """Fetch each market group separately and merge.
 
     A blank marketGroupId returns a TRUNCATED view — 134 markets when group-names reports
@@ -381,7 +381,7 @@ def _pool_scale(pairs_by_match, min_pairs=8):
     return pooled, len(allp), lo, hi
 
 
-def collect(fixture_rows, gw_of, delay=3.0):
+def collect(fixture_rows, gw_of, delay=1.5):
     """{pipeline key: DataFrame} for whichever markets Betway is currently pricing.
 
     Routes by gameweek (gw_of maps each match to 'f1'/'f2'): player props, saves and
@@ -983,8 +983,8 @@ if __name__ == "__main__":
                     help="write only what Betway priced; do not derive the gaps")
     ap.add_argument("--conversion", type=float, default=CONVERSION,
                     help="shots-on-target to goals rate used to anchor the saves model")
-    ap.add_argument("--delay", type=float, default=3.0,
-                    help="seconds between fixtures (default 3; this runs weekly, so be polite)")
+    ap.add_argument("--delay", type=float, default=1.5,
+                    help="seconds between fixtures (default 1.5; this runs weekly, so be polite)")
     args = ap.parse_args()
 
     if args.har:

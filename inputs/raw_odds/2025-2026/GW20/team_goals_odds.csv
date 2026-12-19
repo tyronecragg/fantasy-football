@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5,note
+Aston Villa vs. Nott'm Forest,,Aston Villa,Nott'm Forest,1.85,1.84,9.7,1.04,1.85,1.84,9.7,1.04,rebuilt from archive
+Aston Villa vs. Nott'm Forest,,Nott'm Forest,Aston Villa,3.18,1.3,,,3.18,1.3,,,rebuilt from archive
+Bournemouth vs. Arsenal,,Bournemouth,Arsenal,3.76,1.22,,,3.76,1.22,,,rebuilt from archive
+Bournemouth vs. Arsenal,,Arsenal,Bournemouth,1.45,2.54,5.35,1.11,1.45,2.54,5.35,1.11,rebuilt from archive
+Brighton vs. Burnley,,Brighton,Burnley,1.5,2.4,5.7,1.1,1.5,2.4,5.7,1.1,rebuilt from archive
+Brighton vs. Burnley,,Burnley,Brighton,4.15,1.18,,,4.15,1.18,,,rebuilt from archive
+Everton vs. Brentford,,Everton,Brentford,2.33,1.53,16.75,1.01,2.33,1.53,16.75,1.01,rebuilt from archive
+Everton vs. Brentford,,Brentford,Everton,2.94,1.34,28.0,1.01,2.94,1.34,28.0,1.01,rebuilt from archive
+Fulham vs. Liverpool,,Fulham,Liverpool,2.91,1.35,26.0,1.01,2.91,1.35,26.0,1.01,rebuilt from archive
+Fulham vs. Liverpool,,Liverpool,Fulham,1.94,1.76,11.0,1.03,1.94,1.76,11.0,1.03,rebuilt from archive
+Leeds vs. Man Utd,,Leeds,Man Utd,2.28,1.55,15.5,1.02,2.28,1.55,15.5,1.02,rebuilt from archive
+Leeds vs. Man Utd,,Man Utd,Leeds,2.3,1.54,15.75,1.02,2.3,1.54,15.75,1.02,rebuilt from archive
+Man City vs. Chelsea,,Man City,Chelsea,1.48,2.46,5.45,1.11,1.48,2.46,5.45,1.11,rebuilt from archive
+Man City vs. Chelsea,,Chelsea,Man City,2.83,1.37,26.0,1.01,2.83,1.37,26.0,1.01,rebuilt from archive
+Newcastle vs. Crystal Palace,,Newcastle,Crystal Palace,1.67,2.06,7.4,1.06,1.67,2.06,7.4,1.06,rebuilt from archive
+Newcastle vs. Crystal Palace,,Crystal Palace,Newcastle,3.66,1.23,,,3.66,1.23,,,rebuilt from archive
+Spurs vs. Sunderland,,Spurs,Sunderland,2.0,1.72,11.3,1.03,2.0,1.72,11.3,1.03,rebuilt from archive
+Spurs vs. Sunderland,,Sunderland,Spurs,3.98,1.19,,,3.98,1.19,,,rebuilt from archive
+Wolves vs. West Ham,,Wolves,West Ham,2.46,1.48,17.75,1.01,2.46,1.48,17.75,1.01,rebuilt from archive
+Wolves vs. West Ham,,West Ham,Wolves,2.62,1.42,21.0,1.01,2.62,1.42,21.0,1.01,rebuilt from archive

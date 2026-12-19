@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5,note
+Arsenal vs. Chelsea,,Arsenal,Chelsea,1.58,2.23,6.6,1.08,1.58,2.23,6.6,1.08,rebuilt from archive
+Arsenal vs. Chelsea,,Chelsea,Arsenal,3.58,1.24,,,3.58,1.24,,,rebuilt from archive
+Bournemouth vs. Sunderland,,Bournemouth,Sunderland,1.72,1.99,8.3,1.05,1.72,1.99,8.3,1.05,rebuilt from archive
+Bournemouth vs. Sunderland,,Sunderland,Bournemouth,3.22,1.29,,,3.22,1.29,,,rebuilt from archive
+Brighton vs. Nott'm Forest,,Brighton,Nott'm Forest,1.95,1.76,11.0,1.03,1.95,1.76,11.0,1.03,rebuilt from archive
+Brighton vs. Nott'm Forest,,Nott'm Forest,Brighton,2.74,1.39,23.0,1.01,2.74,1.39,23.0,1.01,rebuilt from archive
+Burnley vs. Brentford,,Burnley,Brentford,3.52,1.25,,,3.52,1.25,,,rebuilt from archive
+Burnley vs. Brentford,,Brentford,Burnley,1.75,1.95,8.5,1.05,1.75,1.95,8.5,1.05,rebuilt from archive
+Fulham vs. Spurs,,Fulham,Spurs,1.89,1.81,10.0,1.03,1.89,1.81,10.0,1.03,rebuilt from archive
+Fulham vs. Spurs,,Spurs,Fulham,2.68,1.41,22.0,1.01,2.68,1.41,22.0,1.01,rebuilt from archive
+Leeds vs. Man City,,Leeds,Man City,3.28,1.28,,,3.28,1.28,,,rebuilt from archive
+Leeds vs. Man City,,Man City,Leeds,1.59,2.2,6.65,1.08,1.59,2.2,6.65,1.08,rebuilt from archive
+Liverpool vs. West Ham,,Liverpool,West Ham,1.34,2.96,4.25,1.17,1.34,2.96,4.25,1.17,rebuilt from archive
+Liverpool vs. West Ham,,West Ham,Liverpool,3.44,1.26,,,3.44,1.26,,,rebuilt from archive
+Man Utd vs. Crystal Palace,,Man Utd,Crystal Palace,1.49,2.43,5.65,1.1,1.49,2.43,5.65,1.1,rebuilt from archive
+Man Utd vs. Crystal Palace,,Crystal Palace,Man Utd,3.64,1.23,,,3.64,1.23,,,rebuilt from archive
+Newcastle vs. Everton,,Newcastle,Everton,1.69,2.04,7.6,1.06,1.69,2.04,7.6,1.06,rebuilt from archive
+Newcastle vs. Everton,,Everton,Newcastle,3.28,1.28,,,3.28,1.28,,,rebuilt from archive
+Wolves vs. Aston Villa,,Wolves,Aston Villa,3.28,1.28,,,3.28,1.28,,,rebuilt from archive
+Wolves vs. Aston Villa,,Aston Villa,Wolves,1.77,1.94,,,1.77,1.94,,,rebuilt from archive

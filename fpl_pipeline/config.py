@@ -23,6 +23,16 @@ MARGIN_CARD = 1.10     # Bet365 "player to be booked" — higher overround than 
 # 2026-11-30 (holds). Next re-check ~GW19 (docs/TODO.md).
 YELLOW_CALIBRATION = 0.85
 
+# Midfielder goal trim (improved mode; Tyrone 2026-12-19): (cut, start, full). A MID's goal POINTS are scaled by
+# 1 - cut x ramp, the ramp running 0 -> 1 as his scoring chance goes from `start` to `full` (full = about 4.0 at
+# Betway), so ranking by price is kept. Applied only where chances become points, like YELLOW_CALIBRATION, so the
+# chances, the archive and the trained models stay on the market's scale. F1-F8.
+# Why: under 4.0, MIDs' xG ran 0.78x their own odds-implied goals (0.71-0.84; 629 starts, 2025-26 GW16-29 + 2026-27
+# GW1-15) and FWDs' 0.98x; MIDs were under in 25 of 28 weeks. 10% is about half the gap, on purpose. It improved
+# scorer log loss and xG error in both seasons and 2026-27 points error (P .96+). Pinnacle's few prices agree with
+# Betway's, so it looks like a market-wide lean. Re-check every ~5 GWs: tools/mid_goal_trim_check.py (docs/TODO.md). None = off.
+MID_GOAL_TRIM = (0.10, 0.12, 0.22)
+
 # 2+ assists as a fraction of the 1+ chance, measured on the CALIBRATED probabilities the fill
 # is applied to (i.e. after MARGIN_PLAYER and the longshot shrink, not the raw odds). Real 2+
 # assists sit at a roughly FLAT ~0.09x the 1+ chance in that space, while the Poisson tail used

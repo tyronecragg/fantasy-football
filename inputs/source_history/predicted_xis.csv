@@ -12099,3 +12099,883 @@ Season,Gameweek,Source,Team,Player
 2026-2027,15,RotoWire,Sunderland,Chris Rigg
 2026-2027,15,RotoWire,Sunderland,Nilson Angulo
 2026-2027,15,RotoWire,Sunderland,Wilson Isidor
+2026-2027,16,Curated,Arsenal,David Raya
+2026-2027,16,Curated,Arsenal,Declan Rice
+2026-2027,16,Curated,Arsenal,Gabriel Magalhaes
+2026-2027,16,Curated,Arsenal,Martin Odegaard
+2026-2027,16,Curated,Arsenal,Kai Havertz
+2026-2027,16,Curated,Arsenal,Riccardo Calafiori
+2026-2027,16,Curated,Arsenal,Noni Madueke
+2026-2027,16,Curated,Arsenal,Bruno Guimaraes
+2026-2027,16,Curated,Arsenal,William Saliba
+2026-2027,16,Curated,Arsenal,Christos Tzolis
+2026-2027,16,Curated,Arsenal,Ben White
+2026-2027,16,Curated,Aston Villa,Boubacar Kamara
+2026-2027,16,Curated,Aston Villa,Johan Manzambi
+2026-2027,16,Curated,Aston Villa,John McGinn
+2026-2027,16,Curated,Aston Villa,Nicolas Jackson
+2026-2027,16,Curated,Aston Villa,Zion Suzuki
+2026-2027,16,Curated,Aston Villa,Ian Maatsen
+2026-2027,16,Curated,Aston Villa,Joao Gomes
+2026-2027,16,Curated,Aston Villa,Taylor Harwood-Bellis
+2026-2027,16,Curated,Aston Villa,Matty Cash
+2026-2027,16,Curated,Aston Villa,Ibrahim Mbaye
+2026-2027,16,Curated,Aston Villa,Pau Torres
+2026-2027,16,Curated,Bournemouth,Adam Smith
+2026-2027,16,Curated,Bournemouth,Adrien Truffert
+2026-2027,16,Curated,Bournemouth,António João Pereira de Albuquerque Tavares da Silva
+2026-2027,16,Curated,Bournemouth,Djordje Petrovic
+2026-2027,16,Curated,Bournemouth,Evanilson
+2026-2027,16,Curated,Bournemouth,James Hill
+2026-2027,16,Curated,Bournemouth,Marcus Tavernier
+2026-2027,16,Curated,Bournemouth,Alex Scott
+2026-2027,16,Curated,Bournemouth,Rayan
+2026-2027,16,Curated,Bournemouth,Tyler Adams
+2026-2027,16,Curated,Bournemouth,Justin Kluivert
+2026-2027,16,Curated,Brentford,Caoimhin Kelleher
+2026-2027,16,Curated,Brentford,Igor Thiago
+2026-2027,16,Curated,Brentford,Keane Lewis-Potter
+2026-2027,16,Curated,Brentford,Michael Kayode
+2026-2027,16,Curated,Brentford,Vitaly Janelt
+2026-2027,16,Curated,Brentford,Sepp van den Berg
+2026-2027,16,Curated,Brentford,Dango Ouattara
+2026-2027,16,Curated,Brentford,Kristoffer Ajer
+2026-2027,16,Curated,Brentford,Jaidon Anthony
+2026-2027,16,Curated,Brentford,Mikkel Damsgaard
+2026-2027,16,Curated,Brentford,Mamadou Sangaré
+2026-2027,16,Curated,Brighton,Bart Verbruggen
+2026-2027,16,Curated,Brighton,Diego Gomez
+2026-2027,16,Curated,Brighton,Maxim De Cuyper
+2026-2027,16,Curated,Brighton,Pascal Gross
+2026-2027,16,Curated,Brighton,Olivier Boscagli
+2026-2027,16,Curated,Brighton,Luka Vušković
+2026-2027,16,Curated,Brighton,Ferdi Kadioglu
+2026-2027,16,Curated,Brighton,Jack Hinshelwood
+2026-2027,16,Curated,Brighton,José María Andrés Baixauli
+2026-2027,16,Curated,Brighton,Charalampos Kostoulas
+2026-2027,16,Curated,Brighton,Pascal Struijk
+2026-2027,16,Curated,Chelsea,Cole Palmer
+2026-2027,16,Curated,Chelsea,Emiliano Martinez
+2026-2027,16,Curated,Chelsea,Levi Samuels Colwill
+2026-2027,16,Curated,Chelsea,Morgan Rogers
+2026-2027,16,Curated,Chelsea,Pep Chavarría
+2026-2027,16,Curated,Chelsea,Pedro Neto
+2026-2027,16,Curated,Chelsea,Moises Caicedo
+2026-2027,16,Curated,Chelsea,Josh Acheampong
+2026-2027,16,Curated,Chelsea,Roméo Lavia
+2026-2027,16,Curated,Chelsea,Marco Palestra
+2026-2027,16,Curated,Chelsea,Estevao
+2026-2027,16,Curated,Coventry City,Carl Rushworth
+2026-2027,16,Curated,Coventry City,Ethan Pinnock
+2026-2027,16,Curated,Coventry City,Jack Rudoni
+2026-2027,16,Curated,Coventry City,Milan van Ewijk
+2026-2027,16,Curated,Coventry City,Stephen Mfuni
+2026-2027,16,Curated,Coventry City,Tatsuhiro Sakamoto
+2026-2027,16,Curated,Coventry City,Bobby Thomas
+2026-2027,16,Curated,Coventry City,Brandon Thomas-Asante
+2026-2027,16,Curated,Coventry City,Caleb Yirenkyi
+2026-2027,16,Curated,Coventry City,Victor Torp
+2026-2027,16,Curated,Coventry City,Yann Gboho
+2026-2027,16,Curated,Crystal Palace,Adam Wharton
+2026-2027,16,Curated,Crystal Palace,Chris Richards
+2026-2027,16,Curated,Crystal Palace,Dean Henderson
+2026-2027,16,Curated,Crystal Palace,Axel Disasi
+2026-2027,16,Curated,Crystal Palace,Daichi Kamada
+2026-2027,16,Curated,Crystal Palace,Yeremy Pino
+2026-2027,16,Curated,Crystal Palace,Jean-Philippe Mateta
+2026-2027,16,Curated,Crystal Palace,Jaydee Canvot
+2026-2027,16,Curated,Crystal Palace,Ben Chilwell
+2026-2027,16,Curated,Crystal Palace,Oscar Mingueza
+2026-2027,16,Curated,Crystal Palace,Darío Osorio
+2026-2027,16,Curated,Everton,James Garner
+2026-2027,16,Curated,Everton,James Tarkowski
+2026-2027,16,Curated,Everton,Jordan Pickford
+2026-2027,16,Curated,Everton,Kiernan Dewsbury-Hall
+2026-2027,16,Curated,Everton,Thierno Barry
+2026-2027,16,Curated,Everton,Jarrad Branthwaite
+2026-2027,16,Curated,Everton,Vitalii Mykolenko
+2026-2027,16,Curated,Everton,Merlin Röhl
+2026-2027,16,Curated,Everton,Jack Grealish
+2026-2027,16,Curated,Everton,Harrison Armstrong
+2026-2027,16,Curated,Everton,Tyler Dibling
+2026-2027,16,Curated,Fulham,Alex Iwobi
+2026-2027,16,Curated,Fulham,Antonee Robinson
+2026-2027,16,Curated,Fulham,Bernd Leno
+2026-2027,16,Curated,Fulham,David Affengruber
+2026-2027,16,Curated,Fulham,Rodrigo Muniz
+2026-2027,16,Curated,Fulham,Shea Charles
+2026-2027,16,Curated,Fulham,Sander Berge
+2026-2027,16,Curated,Fulham,Calvin Bassey
+2026-2027,16,Curated,Fulham,Kenny Tete
+2026-2027,16,Curated,Fulham,César Palacios
+2026-2027,16,Curated,Fulham,Kevin
+2026-2027,16,Curated,Hull City,Konstantinos Tzolakis
+2026-2027,16,Curated,Hull City,Nobel Mendy
+2026-2027,16,Curated,Hull City,Regan Slater
+2026-2027,16,Curated,Hull City,Sorba Thomas
+2026-2027,16,Curated,Hull City,Semi Ajayi
+2026-2027,16,Curated,Hull City,Matt Crooks
+2026-2027,16,Curated,Hull City,Lewie Coyle
+2026-2027,16,Curated,Hull City,John Egan
+2026-2027,16,Curated,Hull City,Brooke Norton-Cuffy
+2026-2027,16,Curated,Hull City,Lucas Gourna-Douath
+2026-2027,16,Curated,Hull City,Ilyas Ansah
+2026-2027,16,Curated,Ipswich Town,Christian Walton
+2026-2027,16,Curated,Ipswich Town,Dara O'Shea
+2026-2027,16,Curated,Ipswich Town,Leif Davis
+2026-2027,16,Curated,Ipswich Town,Julio Enciso
+2026-2027,16,Curated,Ipswich Town,Abdoul Ouattara
+2026-2027,16,Curated,Ipswich Town,Florentino
+2026-2027,16,Curated,Ipswich Town,Issa Diop
+2026-2027,16,Curated,Ipswich Town,Jacob Greaves
+2026-2027,16,Curated,Ipswich Town,Abdul Fatawu
+2026-2027,16,Curated,Ipswich Town,Sasa Lukic
+2026-2027,16,Curated,Ipswich Town,Zian Flemming
+2026-2027,16,Curated,Leeds,Ao Tanaka
+2026-2027,16,Curated,Leeds,Ethan Ampadu
+2026-2027,16,Curated,Leeds,Jayden Bogle
+2026-2027,16,Curated,Leeds,James Trafford
+2026-2027,16,Curated,Leeds,Tarik Muharemović
+2026-2027,16,Curated,Leeds,Nico Elvedi
+2026-2027,16,Curated,Leeds,Sean Longstaff
+2026-2027,16,Curated,Leeds,Harry Wilson
+2026-2027,16,Curated,Leeds,Dominic Calvert-Lewin
+2026-2027,16,Curated,Leeds,Gabriel Gudmundsson
+2026-2027,16,Curated,Leeds,James Justin
+2026-2027,16,Curated,Liverpool,Alexander Isak
+2026-2027,16,Curated,Liverpool,Alisson Becker
+2026-2027,16,Curated,Liverpool,Florian Wirtz
+2026-2027,16,Curated,Liverpool,Milos Kerkez
+2026-2027,16,Curated,Liverpool,Jeremy Jacquet
+2026-2027,16,Curated,Liverpool,Ronald Araujo
+2026-2027,16,Curated,Liverpool,Cody Gakpo
+2026-2027,16,Curated,Liverpool,Dominik Szoboszlai
+2026-2027,16,Curated,Liverpool,Alexis Mac Allister
+2026-2027,16,Curated,Liverpool,Bradley Barcola
+2026-2027,16,Curated,Liverpool,Joe Gomez
+2026-2027,16,Curated,Man City,Erling Haaland
+2026-2027,16,Curated,Man City,Gianluigi Donnarumma
+2026-2027,16,Curated,Man City,Elliot Anderson
+2026-2027,16,Curated,Man City,Marc Guehi
+2026-2027,16,Curated,Man City,Josko Gvardiol
+2026-2027,16,Curated,Man City,Enzo Fernandez
+2026-2027,16,Curated,Man City,Jeremy Doku
+2026-2027,16,Curated,Man City,Abduqodir Khusanov
+2026-2027,16,Curated,Man City,Ayyoub Bouaddi
+2026-2027,16,Curated,Man City,Iliman Ndiaye
+2026-2027,16,Curated,Man City,Matheus Nunes
+2026-2027,16,Curated,Man Utd,Bruno Fernandes
+2026-2027,16,Curated,Man Utd,Senne Lammens
+2026-2027,16,Curated,Man Utd,Harry Maguire
+2026-2027,16,Curated,Man Utd,Diogo Dalot
+2026-2027,16,Curated,Man Utd,Bryan Mbeumo
+2026-2027,16,Curated,Man Utd,Luke Shaw
+2026-2027,16,Curated,Man Utd,Youri Tielemans
+2026-2027,16,Curated,Man Utd,Mason Mount
+2026-2027,16,Curated,Man Utd,Kobbie Mainoo
+2026-2027,16,Curated,Man Utd,Matheus Cunha
+2026-2027,16,Curated,Man Utd,Matthijs de Ligt
+2026-2027,16,Curated,Newcastle,Harvey Barnes
+2026-2027,16,Curated,Newcastle,Lewis Hall
+2026-2027,16,Curated,Newcastle,Lukás Hornícek
+2026-2027,16,Curated,Newcastle,Malick Thiaw
+2026-2027,16,Curated,Newcastle,Dan Burn
+2026-2027,16,Curated,Newcastle,Matias Fernandez-Pardo
+2026-2027,16,Curated,Newcastle,Lewis Miley
+2026-2027,16,Curated,Newcastle,Jacob Murphy
+2026-2027,16,Curated,Newcastle,Joelinton
+2026-2027,16,Curated,Newcastle,Jacob Ramsey
+2026-2027,16,Curated,Newcastle,Nico Gonzalez
+2026-2027,16,Curated,Nott'm Forest,Daniel Munoz
+2026-2027,16,Curated,Nott'm Forest,Matz Sels
+2026-2027,16,Curated,Nott'm Forest,Liam Delap
+2026-2027,16,Curated,Nott'm Forest,Morgan Gibbs-White
+2026-2027,16,Curated,Nott'm Forest,Nikola Milenkovic
+2026-2027,16,Curated,Nott'm Forest,Xaver Schlager
+2026-2027,16,Curated,Nott'm Forest,Jair Paula da Cunha Filho
+2026-2027,16,Curated,Nott'm Forest,Neco Williams
+2026-2027,16,Curated,Nott'm Forest,Ousmane Diomande
+2026-2027,16,Curated,Nott'm Forest,Ryan Yates
+2026-2027,16,Curated,Nott'm Forest,Dan Ndoye
+2026-2027,16,Curated,Spurs,Antonín Kinský
+2026-2027,16,Curated,Spurs,Mohammed Kudus
+2026-2027,16,Curated,Spurs,Pedro Porro
+2026-2027,16,Curated,Spurs,Jan Paul van Hecke
+2026-2027,16,Curated,Spurs,Micky van de Ven
+2026-2027,16,Curated,Spurs,Sandro Tonali
+2026-2027,16,Curated,Spurs,Rodrigo Bentancur
+2026-2027,16,Curated,Spurs,Dominic Solanke
+2026-2027,16,Curated,Spurs,Mathys Tel
+2026-2027,16,Curated,Spurs,Andrew Robertson
+2026-2027,16,Curated,Spurs,James Maddison
+2026-2027,16,Curated,Sunderland,Reinildo Mandava
+2026-2027,16,Curated,Sunderland,Robin Roefs
+2026-2027,16,Curated,Sunderland,Trai Hume
+2026-2027,16,Curated,Sunderland,Nordi Mukiele
+2026-2027,16,Curated,Sunderland,Jules Ahoka
+2026-2027,16,Curated,Sunderland,Luke O'Nien
+2026-2027,16,Curated,Sunderland,Nilson Angulo
+2026-2027,16,Curated,Sunderland,Kevin Danso
+2026-2027,16,Curated,Sunderland,Brian Brobbey
+2026-2027,16,Curated,Sunderland,Chris Rigg
+2026-2027,16,Curated,Sunderland,Thomas Meunier
+2026-2027,16,FFS,Arsenal,David Raya
+2026-2027,16,FFS,Arsenal,Ben White
+2026-2027,16,FFS,Arsenal,William Saliba
+2026-2027,16,FFS,Arsenal,Gabriel Magalhaes
+2026-2027,16,FFS,Arsenal,Riccardo Calafiori
+2026-2027,16,FFS,Arsenal,Declan Rice
+2026-2027,16,FFS,Arsenal,Bruno Guimaraes
+2026-2027,16,FFS,Arsenal,Noni Madueke
+2026-2027,16,FFS,Arsenal,Martin Odegaard
+2026-2027,16,FFS,Arsenal,Christos Tzolis
+2026-2027,16,FFS,Arsenal,Kai Havertz
+2026-2027,16,FFS,Aston Villa,Zion Suzuki
+2026-2027,16,FFS,Aston Villa,Matty Cash
+2026-2027,16,FFS,Aston Villa,Taylor Harwood-Bellis
+2026-2027,16,FFS,Aston Villa,Pau Torres
+2026-2027,16,FFS,Aston Villa,Ian Maatsen
+2026-2027,16,FFS,Aston Villa,Boubacar Kamara
+2026-2027,16,FFS,Aston Villa,Joao Gomes
+2026-2027,16,FFS,Aston Villa,Ibrahim Mbaye
+2026-2027,16,FFS,Aston Villa,John McGinn
+2026-2027,16,FFS,Aston Villa,Johan Manzambi
+2026-2027,16,FFS,Aston Villa,Nicolas Jackson
+2026-2027,16,FFS,Bournemouth,Djordje Petrovic
+2026-2027,16,FFS,Bournemouth,Adam Smith
+2026-2027,16,FFS,Bournemouth,James Hill
+2026-2027,16,FFS,Bournemouth,António João Pereira de Albuquerque Tavares da Silva
+2026-2027,16,FFS,Bournemouth,Adrien Truffert
+2026-2027,16,FFS,Bournemouth,Lewis Cook
+2026-2027,16,FFS,Bournemouth,Alex Scott
+2026-2027,16,FFS,Bournemouth,Amine Adli
+2026-2027,16,FFS,Bournemouth,Justin Kluivert
+2026-2027,16,FFS,Bournemouth,Marcus Tavernier
+2026-2027,16,FFS,Bournemouth,Evanilson
+2026-2027,16,FFS,Brentford,Caoimhin Kelleher
+2026-2027,16,FFS,Brentford,Michael Kayode
+2026-2027,16,FFS,Brentford,Sepp van den Berg
+2026-2027,16,FFS,Brentford,Kristoffer Ajer
+2026-2027,16,FFS,Brentford,Keane Lewis-Potter
+2026-2027,16,FFS,Brentford,Yehor Yarmoliuk
+2026-2027,16,FFS,Brentford,Vitaly Janelt
+2026-2027,16,FFS,Brentford,Jaidon Anthony
+2026-2027,16,FFS,Brentford,Mikkel Damsgaard
+2026-2027,16,FFS,Brentford,Dango Ouattara
+2026-2027,16,FFS,Brentford,Igor Thiago
+2026-2027,16,FFS,Brighton,Bart Verbruggen
+2026-2027,16,FFS,Brighton,Ferdi Kadioglu
+2026-2027,16,FFS,Brighton,Luka Vušković
+2026-2027,16,FFS,Brighton,Michael Svoboda
+2026-2027,16,FFS,Brighton,Olivier Boscagli
+2026-2027,16,FFS,Brighton,José María Andrés Baixauli
+2026-2027,16,FFS,Brighton,Pascal Gross
+2026-2027,16,FFS,Brighton,Diego Gomez
+2026-2027,16,FFS,Brighton,Jack Hinshelwood
+2026-2027,16,FFS,Brighton,Maxim De Cuyper
+2026-2027,16,FFS,Brighton,Charalampos Kostoulas
+2026-2027,16,FFS,Chelsea,Emiliano Martinez
+2026-2027,16,FFS,Chelsea,Marco Palestra
+2026-2027,16,FFS,Chelsea,Josh Acheampong
+2026-2027,16,FFS,Chelsea,Levi Samuels Colwill
+2026-2027,16,FFS,Chelsea,Pep Chavarría
+2026-2027,16,FFS,Chelsea,Moises Caicedo
+2026-2027,16,FFS,Chelsea,Roméo Lavia
+2026-2027,16,FFS,Chelsea,Estevao
+2026-2027,16,FFS,Chelsea,Cole Palmer
+2026-2027,16,FFS,Chelsea,Pedro Neto
+2026-2027,16,FFS,Chelsea,Morgan Rogers
+2026-2027,16,FFS,Coventry City,Carl Rushworth
+2026-2027,16,FFS,Coventry City,Milan van Ewijk
+2026-2027,16,FFS,Coventry City,Jay Dasilva
+2026-2027,16,FFS,Coventry City,Ethan Pinnock
+2026-2027,16,FFS,Coventry City,Stephen Mfuni
+2026-2027,16,FFS,Coventry City,Gustavo Hamer
+2026-2027,16,FFS,Coventry City,Caleb Yirenkyi
+2026-2027,16,FFS,Coventry City,Tatsuhiro Sakamoto
+2026-2027,16,FFS,Coventry City,Jack Rudoni
+2026-2027,16,FFS,Coventry City,Ephron Mason-Clark
+2026-2027,16,FFS,Coventry City,Brandon Thomas-Asante
+2026-2027,16,FFS,Crystal Palace,Dean Henderson
+2026-2027,16,FFS,Crystal Palace,Chris Richards
+2026-2027,16,FFS,Crystal Palace,Axel Disasi
+2026-2027,16,FFS,Crystal Palace,Jaydee Canvot
+2026-2027,16,FFS,Crystal Palace,Oscar Mingueza
+2026-2027,16,FFS,Crystal Palace,Adam Wharton
+2026-2027,16,FFS,Crystal Palace,Daichi Kamada
+2026-2027,16,FFS,Crystal Palace,Ben Chilwell
+2026-2027,16,FFS,Crystal Palace,Darío Osorio
+2026-2027,16,FFS,Crystal Palace,Jean-Philippe Mateta
+2026-2027,16,FFS,Crystal Palace,Yeremy Pino
+2026-2027,16,FFS,Everton,Jordan Pickford
+2026-2027,16,FFS,Everton,Merlin Röhl
+2026-2027,16,FFS,Everton,James Tarkowski
+2026-2027,16,FFS,Everton,Jarrad Branthwaite
+2026-2027,16,FFS,Everton,Vitalii Mykolenko
+2026-2027,16,FFS,Everton,Harrison Armstrong
+2026-2027,16,FFS,Everton,James Garner
+2026-2027,16,FFS,Everton,Jake O'Brien
+2026-2027,16,FFS,Everton,Kiernan Dewsbury-Hall
+2026-2027,16,FFS,Everton,Jack Grealish
+2026-2027,16,FFS,Everton,Thierno Barry
+2026-2027,16,FFS,Fulham,Bernd Leno
+2026-2027,16,FFS,Fulham,Kenny Tete
+2026-2027,16,FFS,Fulham,David Affengruber
+2026-2027,16,FFS,Fulham,Calvin Bassey
+2026-2027,16,FFS,Fulham,Antonee Robinson
+2026-2027,16,FFS,Fulham,Sander Berge
+2026-2027,16,FFS,Fulham,Shea Charles
+2026-2027,16,FFS,Fulham,Alex Iwobi
+2026-2027,16,FFS,Fulham,César Palacios
+2026-2027,16,FFS,Fulham,Kevin
+2026-2027,16,FFS,Fulham,Rodrigo Muniz
+2026-2027,16,FFS,Hull City,Konstantinos Tzolakis
+2026-2027,16,FFS,Hull City,Semi Ajayi
+2026-2027,16,FFS,Hull City,John Egan
+2026-2027,16,FFS,Hull City,Nobel Mendy
+2026-2027,16,FFS,Hull City,Lewie Coyle
+2026-2027,16,FFS,Hull City,Matt Crooks
+2026-2027,16,FFS,Hull City,Lucas Gourna-Douath
+2026-2027,16,FFS,Hull City,Regan Slater
+2026-2027,16,FFS,Hull City,Brooke Norton-Cuffy
+2026-2027,16,FFS,Hull City,Ilyas Ansah
+2026-2027,16,FFS,Hull City,Sorba Thomas
+2026-2027,16,FFS,Ipswich Town,Christian Walton
+2026-2027,16,FFS,Ipswich Town,Dara O'Shea
+2026-2027,16,FFS,Ipswich Town,Issa Diop
+2026-2027,16,FFS,Ipswich Town,Jacob Greaves
+2026-2027,16,FFS,Ipswich Town,Abdoul Ouattara
+2026-2027,16,FFS,Ipswich Town,Azor Matusiwa
+2026-2027,16,FFS,Ipswich Town,Florentino
+2026-2027,16,FFS,Ipswich Town,Leif Davis
+2026-2027,16,FFS,Ipswich Town,Abdul Fatawu
+2026-2027,16,FFS,Ipswich Town,Julio Enciso
+2026-2027,16,FFS,Ipswich Town,Zian Flemming
+2026-2027,16,FFS,Leeds,James Trafford
+2026-2027,16,FFS,Leeds,James Justin
+2026-2027,16,FFS,Leeds,Nico Elvedi
+2026-2027,16,FFS,Leeds,Tarik Muharemović
+2026-2027,16,FFS,Leeds,Jayden Bogle
+2026-2027,16,FFS,Leeds,Ethan Ampadu
+2026-2027,16,FFS,Leeds,Ao Tanaka
+2026-2027,16,FFS,Leeds,Gabriel Gudmundsson
+2026-2027,16,FFS,Leeds,Sean Longstaff
+2026-2027,16,FFS,Leeds,Harry Wilson
+2026-2027,16,FFS,Leeds,Dominic Calvert-Lewin
+2026-2027,16,FFS,Liverpool,Alisson Becker
+2026-2027,16,FFS,Liverpool,Dominik Szoboszlai
+2026-2027,16,FFS,Liverpool,Jeremy Jacquet
+2026-2027,16,FFS,Liverpool,Ronald Araujo
+2026-2027,16,FFS,Liverpool,Milos Kerkez
+2026-2027,16,FFS,Liverpool,Trey Nyoni
+2026-2027,16,FFS,Liverpool,Alexis Mac Allister
+2026-2027,16,FFS,Liverpool,Cody Gakpo
+2026-2027,16,FFS,Liverpool,Florian Wirtz
+2026-2027,16,FFS,Liverpool,Bradley Barcola
+2026-2027,16,FFS,Liverpool,Alexander Isak
+2026-2027,16,FFS,Man City,Gianluigi Donnarumma
+2026-2027,16,FFS,Man City,Matheus Nunes
+2026-2027,16,FFS,Man City,Marc Guehi
+2026-2027,16,FFS,Man City,Abduqodir Khusanov
+2026-2027,16,FFS,Man City,Josko Gvardiol
+2026-2027,16,FFS,Man City,Elliot Anderson
+2026-2027,16,FFS,Man City,Ayyoub Bouaddi
+2026-2027,16,FFS,Man City,Iliman Ndiaye
+2026-2027,16,FFS,Man City,Enzo Fernandez
+2026-2027,16,FFS,Man City,Jeremy Doku
+2026-2027,16,FFS,Man City,Erling Haaland
+2026-2027,16,FFS,Man Utd,Senne Lammens
+2026-2027,16,FFS,Man Utd,Diogo Dalot
+2026-2027,16,FFS,Man Utd,Ayden Heaven
+2026-2027,16,FFS,Man Utd,Harry Maguire
+2026-2027,16,FFS,Man Utd,Luke Shaw
+2026-2027,16,FFS,Man Utd,Youri Tielemans
+2026-2027,16,FFS,Man Utd,Andrey Santos
+2026-2027,16,FFS,Man Utd,Mason Mount
+2026-2027,16,FFS,Man Utd,Bruno Fernandes
+2026-2027,16,FFS,Man Utd,Patrick Dorgu
+2026-2027,16,FFS,Man Utd,Bryan Mbeumo
+2026-2027,16,FFS,Newcastle,Lukás Hornícek
+2026-2027,16,FFS,Newcastle,Lewis Miley
+2026-2027,16,FFS,Newcastle,Malick Thiaw
+2026-2027,16,FFS,Newcastle,Dan Burn
+2026-2027,16,FFS,Newcastle,Lewis Hall
+2026-2027,16,FFS,Newcastle,Nico Gonzalez
+2026-2027,16,FFS,Newcastle,Joelinton
+2026-2027,16,FFS,Newcastle,Jacob Murphy
+2026-2027,16,FFS,Newcastle,Jacob Ramsey
+2026-2027,16,FFS,Newcastle,Harvey Barnes
+2026-2027,16,FFS,Newcastle,Matias Fernandez-Pardo
+2026-2027,16,FFS,Nott'm Forest,Matz Sels
+2026-2027,16,FFS,Nott'm Forest,Jair Paula da Cunha Filho
+2026-2027,16,FFS,Nott'm Forest,Nikola Milenkovic
+2026-2027,16,FFS,Nott'm Forest,Ousmane Diomande
+2026-2027,16,FFS,Nott'm Forest,Daniel Munoz
+2026-2027,16,FFS,Nott'm Forest,Ryan Yates
+2026-2027,16,FFS,Nott'm Forest,Xaver Schlager
+2026-2027,16,FFS,Nott'm Forest,Neco Williams
+2026-2027,16,FFS,Nott'm Forest,Dan Ndoye
+2026-2027,16,FFS,Nott'm Forest,Morgan Gibbs-White
+2026-2027,16,FFS,Nott'm Forest,Liam Delap
+2026-2027,16,FFS,Spurs,Antonín Kinský
+2026-2027,16,FFS,Spurs,Pedro Porro
+2026-2027,16,FFS,Spurs,Jan Paul van Hecke
+2026-2027,16,FFS,Spurs,Micky van de Ven
+2026-2027,16,FFS,Spurs,Destiny Udogie
+2026-2027,16,FFS,Spurs,Sandro Tonali
+2026-2027,16,FFS,Spurs,Rodrigo Bentancur
+2026-2027,16,FFS,Spurs,Mohammed Kudus
+2026-2027,16,FFS,Spurs,Lucas Bergvall
+2026-2027,16,FFS,Spurs,Mathys Tel
+2026-2027,16,FFS,Spurs,Dominic Solanke
+2026-2027,16,FFS,Sunderland,Robin Roefs
+2026-2027,16,FFS,Sunderland,Nordi Mukiele
+2026-2027,16,FFS,Sunderland,Kevin Danso
+2026-2027,16,FFS,Sunderland,Luke O'Nien
+2026-2027,16,FFS,Sunderland,Thomas Meunier
+2026-2027,16,FFS,Sunderland,Trai Hume
+2026-2027,16,FFS,Sunderland,Jules Ahoka
+2026-2027,16,FFS,Sunderland,Reinildo Mandava
+2026-2027,16,FFS,Sunderland,Habib Diarra
+2026-2027,16,FFS,Sunderland,Nilson Angulo
+2026-2027,16,FFS,Sunderland,Brian Brobbey
+2026-2027,16,FantasyFootballPundit,Arsenal,David Raya
+2026-2027,16,FantasyFootballPundit,Arsenal,Jurrien Timber
+2026-2027,16,FantasyFootballPundit,Arsenal,Riccardo Calafiori
+2026-2027,16,FantasyFootballPundit,Arsenal,Gabriel Magalhaes
+2026-2027,16,FantasyFootballPundit,Arsenal,William Saliba
+2026-2027,16,FantasyFootballPundit,Arsenal,Bruno Guimaraes
+2026-2027,16,FantasyFootballPundit,Arsenal,Declan Rice
+2026-2027,16,FantasyFootballPundit,Arsenal,Martin Odegaard
+2026-2027,16,FantasyFootballPundit,Arsenal,Noni Madueke
+2026-2027,16,FantasyFootballPundit,Arsenal,Christos Tzolis
+2026-2027,16,FantasyFootballPundit,Arsenal,Kai Havertz
+2026-2027,16,FantasyFootballPundit,Aston Villa,Zion Suzuki
+2026-2027,16,FantasyFootballPundit,Aston Villa,Taylor Harwood-Bellis
+2026-2027,16,FantasyFootballPundit,Aston Villa,Ian Maatsen
+2026-2027,16,FantasyFootballPundit,Aston Villa,Tyrone Mings
+2026-2027,16,FantasyFootballPundit,Aston Villa,Victor Lindelof
+2026-2027,16,FantasyFootballPundit,Aston Villa,Boubacar Kamara
+2026-2027,16,FantasyFootballPundit,Aston Villa,Joao Gomes
+2026-2027,16,FantasyFootballPundit,Aston Villa,John McGinn
+2026-2027,16,FantasyFootballPundit,Aston Villa,Alysson Edward Franco da Rocha dos Santos
+2026-2027,16,FantasyFootballPundit,Aston Villa,Johan Manzambi
+2026-2027,16,FantasyFootballPundit,Aston Villa,Nicolas Jackson
+2026-2027,16,FantasyFootballPundit,Bournemouth,Djordje Petrovic
+2026-2027,16,FantasyFootballPundit,Bournemouth,Adam Smith
+2026-2027,16,FantasyFootballPundit,Bournemouth,Adrien Truffert
+2026-2027,16,FantasyFootballPundit,Bournemouth,António João Pereira de Albuquerque Tavares da Silva
+2026-2027,16,FantasyFootballPundit,Bournemouth,James Hill
+2026-2027,16,FantasyFootballPundit,Bournemouth,Tyler Adams
+2026-2027,16,FantasyFootballPundit,Bournemouth,Alex Scott
+2026-2027,16,FantasyFootballPundit,Bournemouth,Justin Kluivert
+2026-2027,16,FantasyFootballPundit,Bournemouth,Rayan
+2026-2027,16,FantasyFootballPundit,Bournemouth,Marcus Tavernier
+2026-2027,16,FantasyFootballPundit,Bournemouth,Evanilson
+2026-2027,16,FantasyFootballPundit,Brentford,Caoimhin Kelleher
+2026-2027,16,FantasyFootballPundit,Brentford,Michael Kayode
+2026-2027,16,FantasyFootballPundit,Brentford,Keane Lewis-Potter
+2026-2027,16,FantasyFootballPundit,Brentford,Sepp van den Berg
+2026-2027,16,FantasyFootballPundit,Brentford,Kristoffer Ajer
+2026-2027,16,FantasyFootballPundit,Brentford,Mamadou Sangaré
+2026-2027,16,FantasyFootballPundit,Brentford,Vitaly Janelt
+2026-2027,16,FantasyFootballPundit,Brentford,Mikkel Damsgaard
+2026-2027,16,FantasyFootballPundit,Brentford,Dango Ouattara
+2026-2027,16,FantasyFootballPundit,Brentford,Jaidon Anthony
+2026-2027,16,FantasyFootballPundit,Brentford,Igor Thiago
+2026-2027,16,FantasyFootballPundit,Brighton,Bart Verbruggen
+2026-2027,16,FantasyFootballPundit,Brighton,Ferdi Kadioglu
+2026-2027,16,FantasyFootballPundit,Brighton,Olivier Boscagli
+2026-2027,16,FantasyFootballPundit,Brighton,Pascal Struijk
+2026-2027,16,FantasyFootballPundit,Brighton,Luka Vušković
+2026-2027,16,FantasyFootballPundit,Brighton,Mats Wieffer
+2026-2027,16,FantasyFootballPundit,Brighton,Pascal Gross
+2026-2027,16,FantasyFootballPundit,Brighton,Jack Hinshelwood
+2026-2027,16,FantasyFootballPundit,Brighton,Diego Gomez
+2026-2027,16,FantasyFootballPundit,Brighton,Maxim De Cuyper
+2026-2027,16,FantasyFootballPundit,Brighton,Charalampos Kostoulas
+2026-2027,16,FantasyFootballPundit,Chelsea,Emiliano Martinez
+2026-2027,16,FantasyFootballPundit,Chelsea,Marco Palestra
+2026-2027,16,FantasyFootballPundit,Chelsea,Pep Chavarría
+2026-2027,16,FantasyFootballPundit,Chelsea,Levi Samuels Colwill
+2026-2027,16,FantasyFootballPundit,Chelsea,Josh Acheampong
+2026-2027,16,FantasyFootballPundit,Chelsea,Moises Caicedo
+2026-2027,16,FantasyFootballPundit,Chelsea,Roméo Lavia
+2026-2027,16,FantasyFootballPundit,Chelsea,Morgan Rogers
+2026-2027,16,FantasyFootballPundit,Chelsea,Cole Palmer
+2026-2027,16,FantasyFootballPundit,Chelsea,Pedro Neto
+2026-2027,16,FantasyFootballPundit,Chelsea,Joao Pedro
+2026-2027,16,FantasyFootballPundit,Coventry City,Carl Rushworth
+2026-2027,16,FantasyFootballPundit,Coventry City,Milan van Ewijk
+2026-2027,16,FantasyFootballPundit,Coventry City,Stephen Mfuni
+2026-2027,16,FantasyFootballPundit,Coventry City,Ethan Pinnock
+2026-2027,16,FantasyFootballPundit,Coventry City,Bobby Thomas
+2026-2027,16,FantasyFootballPundit,Coventry City,Matt Grimes
+2026-2027,16,FantasyFootballPundit,Coventry City,Victor Torp
+2026-2027,16,FantasyFootballPundit,Coventry City,Jack Rudoni
+2026-2027,16,FantasyFootballPundit,Coventry City,Tatsuhiro Sakamoto
+2026-2027,16,FantasyFootballPundit,Coventry City,Yann Gboho
+2026-2027,16,FantasyFootballPundit,Coventry City,Brandon Thomas-Asante
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Dean Henderson
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Oscar Mingueza
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Ben Chilwell
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Jaydee Canvot
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Axel Disasi
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Chris Richards
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Adam Wharton
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Daichi Kamada
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Darío Osorio
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Yeremy Pino
+2026-2027,16,FantasyFootballPundit,Crystal Palace,Jean-Philippe Mateta
+2026-2027,16,FantasyFootballPundit,Everton,Jordan Pickford
+2026-2027,16,FantasyFootballPundit,Everton,Merlin Röhl
+2026-2027,16,FantasyFootballPundit,Everton,Vitalii Mykolenko
+2026-2027,16,FantasyFootballPundit,Everton,Jarrad Branthwaite
+2026-2027,16,FantasyFootballPundit,Everton,James Tarkowski
+2026-2027,16,FantasyFootballPundit,Everton,Harrison Armstrong
+2026-2027,16,FantasyFootballPundit,Everton,James Garner
+2026-2027,16,FantasyFootballPundit,Everton,Kiernan Dewsbury-Hall
+2026-2027,16,FantasyFootballPundit,Everton,Tyler Dibling
+2026-2027,16,FantasyFootballPundit,Everton,Jack Grealish
+2026-2027,16,FantasyFootballPundit,Everton,Thierno Barry
+2026-2027,16,FantasyFootballPundit,Fulham,Bernd Leno
+2026-2027,16,FantasyFootballPundit,Fulham,Kenny Tete
+2026-2027,16,FantasyFootballPundit,Fulham,Antonee Robinson
+2026-2027,16,FantasyFootballPundit,Fulham,Calvin Bassey
+2026-2027,16,FantasyFootballPundit,Fulham,David Affengruber
+2026-2027,16,FantasyFootballPundit,Fulham,Sander Berge
+2026-2027,16,FantasyFootballPundit,Fulham,Shea Charles
+2026-2027,16,FantasyFootballPundit,Fulham,Alex Iwobi
+2026-2027,16,FantasyFootballPundit,Fulham,César Palacios
+2026-2027,16,FantasyFootballPundit,Fulham,Kevin
+2026-2027,16,FantasyFootballPundit,Fulham,Rodrigo Muniz
+2026-2027,16,FantasyFootballPundit,Hull City,Konstantinos Tzolakis
+2026-2027,16,FantasyFootballPundit,Hull City,Lewie Coyle
+2026-2027,16,FantasyFootballPundit,Hull City,Ryan Giles
+2026-2027,16,FantasyFootballPundit,Hull City,Nobel Mendy
+2026-2027,16,FantasyFootballPundit,Hull City,John Egan
+2026-2027,16,FantasyFootballPundit,Hull City,Semi Ajayi
+2026-2027,16,FantasyFootballPundit,Hull City,Regan Slater
+2026-2027,16,FantasyFootballPundit,Hull City,Matt Crooks
+2026-2027,16,FantasyFootballPundit,Hull City,Mohamed Belloumi
+2026-2027,16,FantasyFootballPundit,Hull City,Sorba Thomas
+2026-2027,16,FantasyFootballPundit,Hull City,Ilyas Ansah
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Christian Walton
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Abdoul Ouattara
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Leif Davis
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Dara O'Shea
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Issa Diop
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Florentino
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Sasa Lukic
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Julio Enciso
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Abdul Fatawu
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Jack Clarke
+2026-2027,16,FantasyFootballPundit,Ipswich Town,Emersonn Correia da Silva
+2026-2027,16,FantasyFootballPundit,Leeds,James Trafford
+2026-2027,16,FantasyFootballPundit,Leeds,Jayden Bogle
+2026-2027,16,FantasyFootballPundit,Leeds,Gabriel Gudmundsson
+2026-2027,16,FantasyFootballPundit,Leeds,Tarik Muharemović
+2026-2027,16,FantasyFootballPundit,Leeds,James Justin
+2026-2027,16,FantasyFootballPundit,Leeds,Nico Elvedi
+2026-2027,16,FantasyFootballPundit,Leeds,Ethan Ampadu
+2026-2027,16,FantasyFootballPundit,Leeds,Ao Tanaka
+2026-2027,16,FantasyFootballPundit,Leeds,Sean Longstaff
+2026-2027,16,FantasyFootballPundit,Leeds,Harry Wilson
+2026-2027,16,FantasyFootballPundit,Leeds,Dominic Calvert-Lewin
+2026-2027,16,FantasyFootballPundit,Liverpool,Alisson Becker
+2026-2027,16,FantasyFootballPundit,Liverpool,Ronald Araujo
+2026-2027,16,FantasyFootballPundit,Liverpool,Milos Kerkez
+2026-2027,16,FantasyFootballPundit,Liverpool,Joe Gomez
+2026-2027,16,FantasyFootballPundit,Liverpool,Jeremy Jacquet
+2026-2027,16,FantasyFootballPundit,Liverpool,Alexis Mac Allister
+2026-2027,16,FantasyFootballPundit,Liverpool,Dominik Szoboszlai
+2026-2027,16,FantasyFootballPundit,Liverpool,Florian Wirtz
+2026-2027,16,FantasyFootballPundit,Liverpool,Cody Gakpo
+2026-2027,16,FantasyFootballPundit,Liverpool,Bradley Barcola
+2026-2027,16,FantasyFootballPundit,Liverpool,Alexander Isak
+2026-2027,16,FantasyFootballPundit,Man City,Gianluigi Donnarumma
+2026-2027,16,FantasyFootballPundit,Man City,Abduqodir Khusanov
+2026-2027,16,FantasyFootballPundit,Man City,Josko Gvardiol
+2026-2027,16,FantasyFootballPundit,Man City,Ruben Dias
+2026-2027,16,FantasyFootballPundit,Man City,Marc Guehi
+2026-2027,16,FantasyFootballPundit,Man City,Elliot Anderson
+2026-2027,16,FantasyFootballPundit,Man City,Ayyoub Bouaddi
+2026-2027,16,FantasyFootballPundit,Man City,Enzo Fernandez
+2026-2027,16,FantasyFootballPundit,Man City,Iliman Ndiaye
+2026-2027,16,FantasyFootballPundit,Man City,Jeremy Doku
+2026-2027,16,FantasyFootballPundit,Man City,Erling Haaland
+2026-2027,16,FantasyFootballPundit,Man Utd,Senne Lammens
+2026-2027,16,FantasyFootballPundit,Man Utd,Diogo Dalot
+2026-2027,16,FantasyFootballPundit,Man Utd,Luke Shaw
+2026-2027,16,FantasyFootballPundit,Man Utd,Matthijs de Ligt
+2026-2027,16,FantasyFootballPundit,Man Utd,Harry Maguire
+2026-2027,16,FantasyFootballPundit,Man Utd,Youri Tielemans
+2026-2027,16,FantasyFootballPundit,Man Utd,Kobbie Mainoo
+2026-2027,16,FantasyFootballPundit,Man Utd,Bruno Fernandes
+2026-2027,16,FantasyFootballPundit,Man Utd,Bryan Mbeumo
+2026-2027,16,FantasyFootballPundit,Man Utd,Matheus Cunha
+2026-2027,16,FantasyFootballPundit,Man Utd,Joshua Zirkzee
+2026-2027,16,FantasyFootballPundit,Newcastle,Lukás Hornícek
+2026-2027,16,FantasyFootballPundit,Newcastle,Amar Dedic
+2026-2027,16,FantasyFootballPundit,Newcastle,Lewis Hall
+2026-2027,16,FantasyFootballPundit,Newcastle,Dan Burn
+2026-2027,16,FantasyFootballPundit,Newcastle,Malick Thiaw
+2026-2027,16,FantasyFootballPundit,Newcastle,Joelinton
+2026-2027,16,FantasyFootballPundit,Newcastle,Jacob Ramsey
+2026-2027,16,FantasyFootballPundit,Newcastle,Lewis Miley
+2026-2027,16,FantasyFootballPundit,Newcastle,Jacob Murphy
+2026-2027,16,FantasyFootballPundit,Newcastle,Harvey Barnes
+2026-2027,16,FantasyFootballPundit,Newcastle,Matias Fernandez-Pardo
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Matz Sels
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Daniel Munoz
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Neco Williams
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Ousmane Diomande
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Nikola Milenkovic
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Jair Paula da Cunha Filho
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Xaver Schlager
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Ryan Yates
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Morgan Gibbs-White
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Dan Ndoye
+2026-2027,16,FantasyFootballPundit,Nott'm Forest,Liam Delap
+2026-2027,16,FantasyFootballPundit,Spurs,Antonín Kinský
+2026-2027,16,FantasyFootballPundit,Spurs,Pedro Porro
+2026-2027,16,FantasyFootballPundit,Spurs,Andrew Robertson
+2026-2027,16,FantasyFootballPundit,Spurs,Micky van de Ven
+2026-2027,16,FantasyFootballPundit,Spurs,Jan Paul van Hecke
+2026-2027,16,FantasyFootballPundit,Spurs,Sandro Tonali
+2026-2027,16,FantasyFootballPundit,Spurs,Rodrigo Bentancur
+2026-2027,16,FantasyFootballPundit,Spurs,James Maddison
+2026-2027,16,FantasyFootballPundit,Spurs,Mohammed Kudus
+2026-2027,16,FantasyFootballPundit,Spurs,Luca Williams-Barnett
+2026-2027,16,FantasyFootballPundit,Spurs,Dominic Solanke
+2026-2027,16,FantasyFootballPundit,Sunderland,Robin Roefs
+2026-2027,16,FantasyFootballPundit,Sunderland,Nordi Mukiele
+2026-2027,16,FantasyFootballPundit,Sunderland,Reinildo Mandava
+2026-2027,16,FantasyFootballPundit,Sunderland,Luke O'Nien
+2026-2027,16,FantasyFootballPundit,Sunderland,Kevin Danso
+2026-2027,16,FantasyFootballPundit,Sunderland,Noah Sadiki
+2026-2027,16,FantasyFootballPundit,Sunderland,Jules Ahoka
+2026-2027,16,FantasyFootballPundit,Sunderland,Chris Rigg
+2026-2027,16,FantasyFootballPundit,Sunderland,Trai Hume
+2026-2027,16,FantasyFootballPundit,Sunderland,Nilson Angulo
+2026-2027,16,FantasyFootballPundit,Sunderland,Brian Brobbey
+2026-2027,16,RotoWire,Arsenal,David Raya
+2026-2027,16,RotoWire,Arsenal,Riccardo Calafiori
+2026-2027,16,RotoWire,Arsenal,William Saliba
+2026-2027,16,RotoWire,Arsenal,Gabriel Magalhaes
+2026-2027,16,RotoWire,Arsenal,Jurrien Timber
+2026-2027,16,RotoWire,Arsenal,Declan Rice
+2026-2027,16,RotoWire,Arsenal,Bruno Guimaraes
+2026-2027,16,RotoWire,Arsenal,Christos Tzolis
+2026-2027,16,RotoWire,Arsenal,Martin Odegaard
+2026-2027,16,RotoWire,Arsenal,Noni Madueke
+2026-2027,16,RotoWire,Arsenal,Kai Havertz
+2026-2027,16,RotoWire,Aston Villa,Zion Suzuki
+2026-2027,16,RotoWire,Aston Villa,Ian Maatsen
+2026-2027,16,RotoWire,Aston Villa,Taylor Harwood-Bellis
+2026-2027,16,RotoWire,Aston Villa,Pau Torres
+2026-2027,16,RotoWire,Aston Villa,Matty Cash
+2026-2027,16,RotoWire,Aston Villa,Boubacar Kamara
+2026-2027,16,RotoWire,Aston Villa,Joao Gomes
+2026-2027,16,RotoWire,Aston Villa,Johan Manzambi
+2026-2027,16,RotoWire,Aston Villa,John McGinn
+2026-2027,16,RotoWire,Aston Villa,Ibrahim Mbaye
+2026-2027,16,RotoWire,Aston Villa,Nicolas Jackson
+2026-2027,16,RotoWire,Bournemouth,Djordje Petrovic
+2026-2027,16,RotoWire,Bournemouth,Adrien Truffert
+2026-2027,16,RotoWire,Bournemouth,James Hill
+2026-2027,16,RotoWire,Bournemouth,António João Pereira de Albuquerque Tavares da Silva
+2026-2027,16,RotoWire,Bournemouth,Adam Smith
+2026-2027,16,RotoWire,Bournemouth,Tyler Adams
+2026-2027,16,RotoWire,Bournemouth,Alex Scott
+2026-2027,16,RotoWire,Bournemouth,Marcus Tavernier
+2026-2027,16,RotoWire,Bournemouth,Justin Kluivert
+2026-2027,16,RotoWire,Bournemouth,Rayan
+2026-2027,16,RotoWire,Bournemouth,Evanilson
+2026-2027,16,RotoWire,Brentford,Caoimhin Kelleher
+2026-2027,16,RotoWire,Brentford,Keane Lewis-Potter
+2026-2027,16,RotoWire,Brentford,Sepp van den Berg
+2026-2027,16,RotoWire,Brentford,Kristoffer Ajer
+2026-2027,16,RotoWire,Brentford,Michael Kayode
+2026-2027,16,RotoWire,Brentford,Mamadou Sangaré
+2026-2027,16,RotoWire,Brentford,Vitaly Janelt
+2026-2027,16,RotoWire,Brentford,Jaidon Anthony
+2026-2027,16,RotoWire,Brentford,Mikkel Damsgaard
+2026-2027,16,RotoWire,Brentford,Dango Ouattara
+2026-2027,16,RotoWire,Brentford,Igor Thiago
+2026-2027,16,RotoWire,Brighton,Bart Verbruggen
+2026-2027,16,RotoWire,Brighton,Olivier Boscagli
+2026-2027,16,RotoWire,Brighton,Luka Vušković
+2026-2027,16,RotoWire,Brighton,Pascal Struijk
+2026-2027,16,RotoWire,Brighton,Ferdi Kadioglu
+2026-2027,16,RotoWire,Brighton,Pascal Gross
+2026-2027,16,RotoWire,Brighton,José María Andrés Baixauli
+2026-2027,16,RotoWire,Brighton,Maxim De Cuyper
+2026-2027,16,RotoWire,Brighton,Jack Hinshelwood
+2026-2027,16,RotoWire,Brighton,Diego Gomez
+2026-2027,16,RotoWire,Brighton,Charalampos Kostoulas
+2026-2027,16,RotoWire,Chelsea,Emiliano Martinez
+2026-2027,16,RotoWire,Chelsea,Levi Samuels Colwill
+2026-2027,16,RotoWire,Chelsea,Maxence Lacroix
+2026-2027,16,RotoWire,Chelsea,Josh Acheampong
+2026-2027,16,RotoWire,Chelsea,Pep Chavarría
+2026-2027,16,RotoWire,Chelsea,Moises Caicedo
+2026-2027,16,RotoWire,Chelsea,Roméo Lavia
+2026-2027,16,RotoWire,Chelsea,Marco Palestra
+2026-2027,16,RotoWire,Chelsea,Morgan Rogers
+2026-2027,16,RotoWire,Chelsea,Cole Palmer
+2026-2027,16,RotoWire,Chelsea,Pedro Neto
+2026-2027,16,RotoWire,Coventry City,Carl Rushworth
+2026-2027,16,RotoWire,Coventry City,Stephen Mfuni
+2026-2027,16,RotoWire,Coventry City,Ethan Pinnock
+2026-2027,16,RotoWire,Coventry City,Bobby Thomas
+2026-2027,16,RotoWire,Coventry City,Milan van Ewijk
+2026-2027,16,RotoWire,Coventry City,Victor Torp
+2026-2027,16,RotoWire,Coventry City,Caleb Yirenkyi
+2026-2027,16,RotoWire,Coventry City,Yann Gboho
+2026-2027,16,RotoWire,Coventry City,Jack Rudoni
+2026-2027,16,RotoWire,Coventry City,Tatsuhiro Sakamoto
+2026-2027,16,RotoWire,Coventry City,Brandon Thomas-Asante
+2026-2027,16,RotoWire,Crystal Palace,Dean Henderson
+2026-2027,16,RotoWire,Crystal Palace,Axel Disasi
+2026-2027,16,RotoWire,Crystal Palace,Chris Richards
+2026-2027,16,RotoWire,Crystal Palace,Jaydee Canvot
+2026-2027,16,RotoWire,Crystal Palace,Ben Chilwell
+2026-2027,16,RotoWire,Crystal Palace,Adam Wharton
+2026-2027,16,RotoWire,Crystal Palace,Daichi Kamada
+2026-2027,16,RotoWire,Crystal Palace,Oscar Mingueza
+2026-2027,16,RotoWire,Crystal Palace,Yeremy Pino
+2026-2027,16,RotoWire,Crystal Palace,Darío Osorio
+2026-2027,16,RotoWire,Crystal Palace,Jean-Philippe Mateta
+2026-2027,16,RotoWire,Everton,Jordan Pickford
+2026-2027,16,RotoWire,Everton,Vitalii Mykolenko
+2026-2027,16,RotoWire,Everton,James Tarkowski
+2026-2027,16,RotoWire,Everton,Jarrad Branthwaite
+2026-2027,16,RotoWire,Everton,Jake O'Brien
+2026-2027,16,RotoWire,Everton,Hayden Hackney
+2026-2027,16,RotoWire,Everton,James Garner
+2026-2027,16,RotoWire,Everton,Jack Grealish
+2026-2027,16,RotoWire,Everton,Kiernan Dewsbury-Hall
+2026-2027,16,RotoWire,Everton,Merlin Röhl
+2026-2027,16,RotoWire,Everton,Thierno Barry
+2026-2027,16,RotoWire,Fulham,Bernd Leno
+2026-2027,16,RotoWire,Fulham,Antonee Robinson
+2026-2027,16,RotoWire,Fulham,David Affengruber
+2026-2027,16,RotoWire,Fulham,Calvin Bassey
+2026-2027,16,RotoWire,Fulham,Kenny Tete
+2026-2027,16,RotoWire,Fulham,Sander Berge
+2026-2027,16,RotoWire,Fulham,Shea Charles
+2026-2027,16,RotoWire,Fulham,Kevin
+2026-2027,16,RotoWire,Fulham,Gonzalo García
+2026-2027,16,RotoWire,Fulham,Alex Iwobi
+2026-2027,16,RotoWire,Fulham,Rodrigo Muniz
+2026-2027,16,RotoWire,Hull City,Konstantinos Tzolakis
+2026-2027,16,RotoWire,Hull City,Brooke Norton-Cuffy
+2026-2027,16,RotoWire,Hull City,John Egan
+2026-2027,16,RotoWire,Hull City,Semi Ajayi
+2026-2027,16,RotoWire,Hull City,Nobel Mendy
+2026-2027,16,RotoWire,Hull City,Lewie Coyle
+2026-2027,16,RotoWire,Hull City,Lucas Gourna-Douath
+2026-2027,16,RotoWire,Hull City,Regan Slater
+2026-2027,16,RotoWire,Hull City,Matt Crooks
+2026-2027,16,RotoWire,Hull City,Sorba Thomas
+2026-2027,16,RotoWire,Hull City,Ilyas Ansah
+2026-2027,16,RotoWire,Ipswich Town,Christian Walton
+2026-2027,16,RotoWire,Ipswich Town,Issa Diop
+2026-2027,16,RotoWire,Ipswich Town,Dara O'Shea
+2026-2027,16,RotoWire,Ipswich Town,Jacob Greaves
+2026-2027,16,RotoWire,Ipswich Town,Leif Davis
+2026-2027,16,RotoWire,Ipswich Town,Sasa Lukic
+2026-2027,16,RotoWire,Ipswich Town,Florentino
+2026-2027,16,RotoWire,Ipswich Town,Abdoul Ouattara
+2026-2027,16,RotoWire,Ipswich Town,Julio Enciso
+2026-2027,16,RotoWire,Ipswich Town,Abdul Fatawu
+2026-2027,16,RotoWire,Ipswich Town,Zian Flemming
+2026-2027,16,RotoWire,Leeds,James Trafford
+2026-2027,16,RotoWire,Leeds,Joe Rodon
+2026-2027,16,RotoWire,Leeds,Tarik Muharemović
+2026-2027,16,RotoWire,Leeds,Nico Elvedi
+2026-2027,16,RotoWire,Leeds,Gabriel Gudmundsson
+2026-2027,16,RotoWire,Leeds,Ao Tanaka
+2026-2027,16,RotoWire,Leeds,Ethan Ampadu
+2026-2027,16,RotoWire,Leeds,Jayden Bogle
+2026-2027,16,RotoWire,Leeds,Sean Longstaff
+2026-2027,16,RotoWire,Leeds,Harry Wilson
+2026-2027,16,RotoWire,Leeds,Dominic Calvert-Lewin
+2026-2027,16,RotoWire,Liverpool,Alisson Becker
+2026-2027,16,RotoWire,Liverpool,Milos Kerkez
+2026-2027,16,RotoWire,Liverpool,Joe Gomez
+2026-2027,16,RotoWire,Liverpool,Jeremy Jacquet
+2026-2027,16,RotoWire,Liverpool,Ronald Araujo
+2026-2027,16,RotoWire,Liverpool,Alexis Mac Allister
+2026-2027,16,RotoWire,Liverpool,Dominik Szoboszlai
+2026-2027,16,RotoWire,Liverpool,Cody Gakpo
+2026-2027,16,RotoWire,Liverpool,Florian Wirtz
+2026-2027,16,RotoWire,Liverpool,Bradley Barcola
+2026-2027,16,RotoWire,Liverpool,Alexander Isak
+2026-2027,16,RotoWire,Man City,Gianluigi Donnarumma
+2026-2027,16,RotoWire,Man City,Josko Gvardiol
+2026-2027,16,RotoWire,Man City,Marc Guehi
+2026-2027,16,RotoWire,Man City,Abduqodir Khusanov
+2026-2027,16,RotoWire,Man City,Matheus Nunes
+2026-2027,16,RotoWire,Man City,Ayyoub Bouaddi
+2026-2027,16,RotoWire,Man City,Elliot Anderson
+2026-2027,16,RotoWire,Man City,Jeremy Doku
+2026-2027,16,RotoWire,Man City,Enzo Fernandez
+2026-2027,16,RotoWire,Man City,Iliman Ndiaye
+2026-2027,16,RotoWire,Man City,Erling Haaland
+2026-2027,16,RotoWire,Man Utd,Senne Lammens
+2026-2027,16,RotoWire,Man Utd,Luke Shaw
+2026-2027,16,RotoWire,Man Utd,Harry Maguire
+2026-2027,16,RotoWire,Man Utd,Matthijs de Ligt
+2026-2027,16,RotoWire,Man Utd,Diogo Dalot
+2026-2027,16,RotoWire,Man Utd,Kobbie Mainoo
+2026-2027,16,RotoWire,Man Utd,Youri Tielemans
+2026-2027,16,RotoWire,Man Utd,Marcus Rashford
+2026-2027,16,RotoWire,Man Utd,Bruno Fernandes
+2026-2027,16,RotoWire,Man Utd,Bryan Mbeumo
+2026-2027,16,RotoWire,Man Utd,Mason Mount
+2026-2027,16,RotoWire,Newcastle,Lukás Hornícek
+2026-2027,16,RotoWire,Newcastle,Lewis Hall
+2026-2027,16,RotoWire,Newcastle,Dan Burn
+2026-2027,16,RotoWire,Newcastle,Malick Thiaw
+2026-2027,16,RotoWire,Newcastle,Lewis Miley
+2026-2027,16,RotoWire,Newcastle,Jacob Ramsey
+2026-2027,16,RotoWire,Newcastle,Nico Gonzalez
+2026-2027,16,RotoWire,Newcastle,Harvey Barnes
+2026-2027,16,RotoWire,Newcastle,Joelinton
+2026-2027,16,RotoWire,Newcastle,Jacob Murphy
+2026-2027,16,RotoWire,Newcastle,Matias Fernandez-Pardo
+2026-2027,16,RotoWire,Nott'm Forest,Matz Sels
+2026-2027,16,RotoWire,Nott'm Forest,Nikola Milenkovic
+2026-2027,16,RotoWire,Nott'm Forest,Jair Paula da Cunha Filho
+2026-2027,16,RotoWire,Nott'm Forest,Ousmane Diomande
+2026-2027,16,RotoWire,Nott'm Forest,Neco Williams
+2026-2027,16,RotoWire,Nott'm Forest,Xaver Schlager
+2026-2027,16,RotoWire,Nott'm Forest,Ryan Yates
+2026-2027,16,RotoWire,Nott'm Forest,Daniel Munoz
+2026-2027,16,RotoWire,Nott'm Forest,Igor Jesus
+2026-2027,16,RotoWire,Nott'm Forest,Morgan Gibbs-White
+2026-2027,16,RotoWire,Nott'm Forest,Liam Delap
+2026-2027,16,RotoWire,Spurs,Antonín Kinský
+2026-2027,16,RotoWire,Spurs,Andrew Robertson
+2026-2027,16,RotoWire,Spurs,Jan Paul van Hecke
+2026-2027,16,RotoWire,Spurs,Micky van de Ven
+2026-2027,16,RotoWire,Spurs,Pedro Porro
+2026-2027,16,RotoWire,Spurs,Sandro Tonali
+2026-2027,16,RotoWire,Spurs,Rodrigo Bentancur
+2026-2027,16,RotoWire,Spurs,Omar Marmoush
+2026-2027,16,RotoWire,Spurs,James Maddison
+2026-2027,16,RotoWire,Spurs,Mohammed Kudus
+2026-2027,16,RotoWire,Spurs,Dominic Solanke
+2026-2027,16,RotoWire,Sunderland,Robin Roefs
+2026-2027,16,RotoWire,Sunderland,Reinildo Mandava
+2026-2027,16,RotoWire,Sunderland,Luke O'Nien
+2026-2027,16,RotoWire,Sunderland,Nordi Mukiele
+2026-2027,16,RotoWire,Sunderland,Thomas Meunier
+2026-2027,16,RotoWire,Sunderland,Jules Ahoka
+2026-2027,16,RotoWire,Sunderland,Noah Sadiki
+2026-2027,16,RotoWire,Sunderland,Nilson Angulo
+2026-2027,16,RotoWire,Sunderland,Chris Rigg
+2026-2027,16,RotoWire,Sunderland,Trai Hume
+2026-2027,16,RotoWire,Sunderland,Brian Brobbey

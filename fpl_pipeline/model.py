@@ -183,6 +183,18 @@ def poisson_score3(p1):
     return (1.0 - np.exp(-lam) * (1.0 + lam + lam ** 2 / 2.0)).where(p1.notna())
 
 
+def mid_goal_trim(pos, p1):
+    """Multiplier on goal points (config.MID_GOAL_TRIM): 1 for everyone but midfielders, easing from 1 to
+    1 - cut as a midfielder's scoring chance rises from `start` to `full`. 1 everywhere when off."""
+    trim = getattr(config, "MID_GOAL_TRIM", None)
+    out = pd.Series(1.0, index=p1.index)
+    if not trim:
+        return out
+    cut, start, full = trim
+    p = pd.to_numeric(p1, errors="coerce").fillna(0.0)
+    return out.where(pos != "MID", 1.0 - cut * ((p - start) / (full - start)).clip(0.0, 1.0))
+
+
 def score_tail(p1):
     """Expected goals beyond a hat-trick: P(4+) + P(5+) + ... under the Poisson curve implied by
     P(score 1+). Since E[goals] = lam = sum_k P(N >= k), the tail is lam minus the three tail

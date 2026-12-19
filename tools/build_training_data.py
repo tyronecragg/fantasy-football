@@ -118,19 +118,33 @@ def _dense_trailing(archive, col, windows=WINDOWS, key="Player Name"):
     a = archive[["Season", key, "Gameweek", col]].copy()
     a["Gameweek"] = pd.to_numeric(a["Gameweek"], errors="coerce")
     a[col] = pd.to_numeric(a[col], errors="coerce")
-    a = a.dropna(subset=["Gameweek"])
-    recs = []
-    for (s, p), g in a.groupby(["Season", key]):
-        ser = g.set_index("Gameweek")[col].sort_index()
-        ser = ser[~ser.index.duplicated()]
-        full = ser.reindex(range(int(ser.index.min()), int(ser.index.max()) + 1))  # gaps -> NaN slots
-        prior = full.shift(1)
-        rec = {"Season": s, key: p, "Gameweek": full.index}
+    a = a.dropna(subset=["Gameweek", "Season", key])
+    a = a.sort_values(["Season", key, "Gameweek"], kind="mergesort")
+    a = a.drop_duplicates(["Season", key, "Gameweek"], keep="first")
+    # Vectorised (2026-12-17; was a per-player loop): one wide GW x player grid per season, shifted
+    # one slot and rolled down the gameweeks, then cut back to each player's own first..last week.
+    # Slots before a player's first week are NaN, so they add nothing to a mean or count.
+    out = []
+    for s, g in a.groupby("Season", sort=True):
+        span = g.groupby(key)["Gameweek"].agg(["min", "max"])
+        wide = g.pivot(index="Gameweek", columns=key, values=col)
+        wide = wide.reindex(range(int(span["min"].min()), int(span["max"].max()) + 1))
+        prior = wide.shift(1)
+        n_gw, n_p = prior.shape
+        f = pd.DataFrame({"Gameweek": np.repeat(prior.index.values, n_p),     # row-major flatten
+                          key: np.tile(prior.columns.values, n_gw)})
         for w in windows:
-            rec[f"mean{w}"] = prior.rolling(w, min_periods=1).mean().values
-            rec[f"count{w}"] = prior.rolling(w, min_periods=1).count().values
-        recs.append(pd.DataFrame(rec))
-    return pd.concat(recs).set_index(["Season", key, "Gameweek"])
+            roll = prior.rolling(w, min_periods=1)
+            f[f"mean{w}"] = roll.mean().to_numpy().ravel()
+            f[f"count{w}"] = roll.count().to_numpy().ravel()
+        lo = f[key].map(span["min"]); hi = f[key].map(span["max"])
+        f = f[(f["Gameweek"] >= lo) & (f["Gameweek"] <= hi)]
+        f.insert(0, "Season", s)
+        out.append(f)
+    cols = ["Season", key, "Gameweek"] + [f"{m}{w}" for w in windows for m in ("mean", "count")]
+    res = pd.concat(out, ignore_index=True)[cols]
+    res["Gameweek"] = res["Gameweek"].astype(int)
+    return res.set_index(["Season", key, "Gameweek"]).sort_index()
 
 
 def load_real_gw():

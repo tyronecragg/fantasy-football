@@ -1929,8 +1929,7 @@ def load_league_ownership(league_id, my_entry=None):
         return {}, None
     if my_entry is None:
         try:
-            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
-            from league_differentials import DEFAULT_ENTRY as my_entry
+            from tools.league_differentials import DEFAULT_ENTRY as my_entry
         except Exception:
             my_entry = None
     ids = [str(e[0]) for e in ent.get("entries", []) if str(e[0]) != str(my_entry)]
@@ -2842,7 +2841,7 @@ def _live_run():   # the weekly call - edit the arguments below; runs only when 
         # tie_breaker="ownership",
         # tie_break_mode="differential",
         # xp_tolerance=1.0,
-        # ownership_league=284555,    # mini-league id: 284555 mZAnsi High Roller (92), 1758497 Harry Gray's Anatomy (3); None = global FPL. Refresh with tools/league_differentials.py --league ID
+        # ownership_league=284555,
         # plan_bench_boost=True,
         # plan_triple_captain=True,
         # wildcard_f1=True,

@@ -1,0 +1,21 @@
+Match,Date,Team,Opponent,Team_Over_1.5,Team_Under_1.5,Team_Over_3.5,Team_Under_3.5,Opponent_Concedes_Over_1.5,Opponent_Concedes_Under_1.5,Opponent_Concedes_Over_3.5,Opponent_Concedes_Under_3.5,note
+Arsenal vs. Man Utd,,Arsenal,Man Utd,1.55,2.28,,,1.55,2.28,,,rebuilt from archive
+Arsenal vs. Man Utd,,Man Utd,Arsenal,3.64,1.23,,,3.64,1.23,,,rebuilt from archive
+Bournemouth vs. Liverpool,,Bournemouth,Liverpool,2.48,1.47,20.0,1.01,2.48,1.47,20.0,1.01,rebuilt from archive
+Bournemouth vs. Liverpool,,Liverpool,Bournemouth,1.61,2.17,6.95,1.07,1.61,2.17,6.95,1.07,rebuilt from archive
+Brentford vs. Nott'm Forest,,Brentford,Nott'm Forest,1.91,1.79,10.5,1.03,1.91,1.79,10.5,1.03,rebuilt from archive
+Brentford vs. Nott'm Forest,,Nott'm Forest,Brentford,3.36,1.27,,,3.36,1.27,,,rebuilt from archive
+Burnley vs. Spurs,,Burnley,Spurs,3.24,1.29,,,3.24,1.29,,,rebuilt from archive
+Burnley vs. Spurs,,Spurs,Burnley,2.11,1.64,13.0,1.02,2.11,1.64,13.0,1.02,rebuilt from archive
+Crystal Palace vs. Chelsea,,Crystal Palace,Chelsea,2.78,1.38,24.0,1.01,2.78,1.38,24.0,1.01,rebuilt from archive
+Crystal Palace vs. Chelsea,,Chelsea,Crystal Palace,1.86,1.84,9.8,1.04,1.86,1.84,9.8,1.04,rebuilt from archive
+Everton vs. Leeds,,Everton,Leeds,2.58,1.44,21.0,1.01,2.58,1.44,21.0,1.01,rebuilt from archive
+Everton vs. Leeds,,Leeds,Everton,2.83,1.37,25.0,1.01,2.83,1.37,25.0,1.01,rebuilt from archive
+Fulham vs. Brighton,,Fulham,Brighton,2.2,1.59,14.0,1.02,2.2,1.59,14.0,1.02,rebuilt from archive
+Fulham vs. Brighton,,Brighton,Fulham,2.21,1.59,14.75,1.02,2.21,1.59,14.75,1.02,rebuilt from archive
+Man City vs. Wolves,,Man City,Wolves,1.25,3.48,3.54,1.24,1.25,3.48,3.54,1.24,rebuilt from archive
+Man City vs. Wolves,,Wolves,Man City,5.0,1.13,,,5.0,1.13,,,rebuilt from archive
+Newcastle vs. Aston Villa,,Newcastle,Aston Villa,1.78,1.93,8.6,1.05,1.78,1.93,8.6,1.05,rebuilt from archive
+Newcastle vs. Aston Villa,,Aston Villa,Newcastle,2.48,1.47,17.75,1.01,2.48,1.47,17.75,1.01,rebuilt from archive
+West Ham vs. Sunderland,,West Ham,Sunderland,2.47,1.47,18.75,1.01,2.47,1.47,18.75,1.01,rebuilt from archive
+West Ham vs. Sunderland,,Sunderland,West Ham,2.77,1.38,24.0,1.01,2.77,1.38,24.0,1.01,rebuilt from archive
